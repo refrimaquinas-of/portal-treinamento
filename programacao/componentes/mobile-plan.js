@@ -20,6 +20,8 @@
   for(const [href,label]of [['#social','Conecta'],['#atendimentos','Conversas']]){const item=dom.get(href);if(item)list.push({...item,key:href.slice(1),label,title:item.label});}
   list.push({more:true,key:'__more',label:'Mais',title:'Mais opções',svg:icon('menu')});return list;
  }
- function active(items,hash){const current=String(hash||'#inicio').split('?')[0];let best=-1,size=-1;items.forEach((item,i)=>{if(item.more)return;const matches=[item.href,...(item.home?['#inicio']:[])];for(const prefix of matches)if((current===prefix||current.startsWith(prefix+'/'))&&prefix.length>size){best=i;size=prefix.length;}});return best;}
+ function active(items,hash){const current=String(hash||'#inicio').split('?')[0];let best=-1,size=-1;items.forEach((item,i)=>{if(item.more)return;const matches=[item.href,...(item.home?['#inicio']:[])];for(const prefix of matches)if((current===prefix||current.startsWith(prefix+'/'))&&prefix.length>size){best=i;size=prefix.length;}});
+  // Tela de outro setor pertence a Setores quando esse atalho está na barra.
+  if(best<0){const d=base(current).slice(1);if((typeof window==='object'?window.PortalAccount:null)?.departments?.[d])best=items.findIndex(x=>x.href==='#departamentos');}return best;}
  return Object.freeze({pick,active});
 });

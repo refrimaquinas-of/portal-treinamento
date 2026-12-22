@@ -236,8 +236,8 @@ html:root body #commercial-unit[data-cm-open] .cm-side-header .cm-button{white-s
  .cm-topic[aria-expanded=true]:after{transform:rotate(225deg);margin-block:3px 0}
  html:root body #commercial-unit[data-cm-sales] .cm-topic-group.cm-folded > :is(.cu-routine-grid,.cu-handoff-note,.cu-work){display:none}
  html:root body #commercial-unit[data-cm-open] .cm-layout.cm-split .cm-shortcuts{display:none}
- html:root body #commercial-unit[data-cm-open]:not([data-rm-native]) .cm-workspace:has(.cm-split) > .cm-header,
- html:root body #commercial-unit[data-cm-open]:not([data-rm-native]) .cm-layout.cm-split > .cm-main{display:none}
+ html:root body #commercial-unit[data-cm-open]:not([data-rm-native]) .cm-workspace:has(.cm-split):not(:has(.cu-sales-frame)) > .cm-header,
+ html:root body #commercial-unit[data-cm-open]:not([data-rm-native]) .cm-layout.cm-split:not(:has(.cu-sales-frame)) > .cm-main{display:none}
  html:root body #commercial-unit[data-cm-open]:not([data-rm-native]) .cm-workspace .cm-layout.cm-split:has(.cu-sales-landing:not([hidden])){grid-template-rows:minmax(0,1fr);height:var(--cm-space);gap:0}
  html:root body #commercial-unit[data-cm-open] .cm-tools .cm-category{font-size:var(--font-support);padding-inline:6px;justify-content:center}
  html:root body #commercial-unit[data-cm-open] .cm-tools .cm-actions{max-height:55dvh;overflow:auto;overscroll-behavior:contain}

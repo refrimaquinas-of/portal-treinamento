@@ -14,6 +14,12 @@ html body .ps-toast[data-out]{opacity:0;translate:0 5px;transition:opacity .14s 
 html body .ps-offline{inset:max(12px,env(safe-area-inset-top,0px)) auto auto 50%;transform:translateX(-50%);width:max-content;max-width:min(660px,calc(100vw - 24px));padding:10px 12px;background:var(--color-amber-soft,var(--tom-yellow-soft));border-inline-start-color:var(--color-amber,var(--tom-amber));flex-wrap:wrap;justify-content:center}
 html body .ps-error{margin:10px 0;flex-wrap:wrap;border-inline-start:4px solid var(--color-red,var(--tom-red));background:var(--color-red-soft,var(--tom-red-soft));min-height:52px}
 html body .ps-error>span{flex:1 1 160px}
+html body .ps-error.ps-flutua{position:fixed;z-index:2147483644;inset:auto auto calc(18px + env(safe-area-inset-bottom,0px)) 50%;transform:translateX(-50%);margin:0;width:max-content;max-width:min(560px,calc(100vw - 24px));box-shadow:0 8px 32px var(--tom-base-f1fe22396);flex-wrap:nowrap;border:1px solid var(--color-red,var(--tom-red))}
+html body .ps-error.ps-flutua>span{flex:1 1 auto}
+html body .ps-error.ps-flutua .ps-action{flex:none}
+html body .ps-error.ps-flutua .ps-action:last-child{font-size:var(--ui-corpo-24);padding:3px;border:0;background:none}
+html body:has(.portal-update:not([hidden])) .ps-error.ps-flutua{display:none}
+@media(max-width:767px){html body .ps-error.ps-flutua{bottom:calc(94px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px)}}
 html body .ps-action,html body dialog .ps-action{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-raio-10);padding:6px 10px;border:1px solid var(--color-line-strong,var(--tom-line-strong));background:var(--color-surface,var(--tom-surface));color:var(--color-blue,var(--tom-blue));box-sizing:border-box;margin:0;min-width:44px;min-height:44px;font:inherit;font-size:var(--ui-corpo-14);line-height:1.2;font-weight:var(--ui-peso-600);cursor:pointer;flex:0 0 auto;white-space:normal}
 html body .ps-action[hidden]{display:none}
 html body .ps-toast .ps-action:last-child{font-size:var(--ui-corpo-24);padding:3px;border:0}

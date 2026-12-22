@@ -5,3 +5,7 @@ html body :is(.branch-row small,.unit-choice small,.quick-origin p,.unit-notes p
 html body :is(.stat p,.stat small,.route-info p){font-size:14px!important}
 html body .rotas-tabs button{font-size:14px!important}
 @media (max-width:480px){html body .rotas-tabs button{font-size:13px!important}}
+/* No celular cada aba tem a largura do seu texto, com folga dos dois lados */
+@media (max-width:760px){html body .rotas-tabs.rotas-tabs:has(button:nth-child(7)){display:flex;flex-wrap:wrap}html body .rotas-tabs.rotas-tabs:has(button:nth-child(7)) button{flex:1 1 auto;padding:6px 9px!important;white-space:nowrap}}
+/* Número no centro do contador. */
+span.count{display:inline-flex;align-items:center;justify-content:center;line-height:1!important;padding-block:0!important}

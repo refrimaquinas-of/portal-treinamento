@@ -26,6 +26,10 @@
   title=copy.querySelector('h1,h2');
   if((info.parentTitle||header.getRootNode()!==document||document.querySelector('[data-department-header]')&&!header.hasAttribute('data-department-header'))&&title.tagName==='H1'){const next=document.createElement('h2');for(const a of title.attributes)next.setAttribute(a.name,a.value);while(title.firstChild)next.append(title.firstChild);title.replaceWith(next);title=next;}
   header.classList.toggle('portal-section-header',title.tagName==='H2');breadcrumb(header,title.textContent.trim(),info);
+ 
+  // Ícone do setor dentro do título. Entrada é o mesmo setor de Recebimento.
+  const setor=title.tagName==='H1'&&parent===window&&header.closest('#main')?({'processos-padrao':'processos',entrada:'recebimento'}[info.route]||info.route):'',nomeIc=setor&&(info.account?.departments?.[setor]||setor==='marketing')&&window.PortalDepartmentIcons?.[setor];let marca=title.querySelector(':scope>.setor-ic');
+  if(nomeIc&&marca?.dataset.dept!==setor){marca?.remove();marca=document.createElement('span');marca.className='setor-ic';marca.dataset.dept=setor;marca.setAttribute('aria-hidden','true');marca.innerHTML=window.portalIcon(nomeIc);title.prepend(marca);}else if(!nomeIc&&marca)marca.remove();
   const preview=info.preview&&title.tagName==='H1';let badge=header.querySelector('.portal-preview');if(preview&&!badge){badge=document.createElement('span');badge.className='portal-preview';badge.textContent='Prévia';header.querySelector('.portal-page-title').append(badge);}else if(!preview&&badge)badge.remove();
   header.classList.toggle('portal-heading-no-actions',!actions.childElementCount);
   for(const pin of header.querySelectorAll('[data-page-pin]')){
