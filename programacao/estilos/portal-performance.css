@@ -1,0 +1,14 @@
+/* Reserve media space before image decoding; never change the source file or crop setting. */
+.p31-reserved-image{aspect-ratio:auto 16/9;max-width:100%;height:auto}
+#moments-strip{min-height:96px}
+.social-aside>.profile-card{min-height:300px}
+.p31-social-initializing{visibility:hidden}
+.p31-social-loading{min-height:300px}
+#moments-strip>.moments-strip{box-sizing:border-box;min-height:96px;height:96px;padding-block:var(--space-1);margin-bottom:0;align-items:start}
+#moments-strip>.moments-strip>button{position:relative;box-sizing:border-box;grid-template-rows:64px 18px;gap:var(--space-1);height:88px;min-height:88px;padding:0}
+#moments-strip>.moments-strip>button>small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.portal-avatar,.avatar-trigger,.post-head>.portal-avatar{flex-shrink:0}
+.library-thumb,.file-thumb,.mkt-file-preview{aspect-ratio:4/3}
+.p31-area-failure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-4);padding:var(--space-6);border-radius:var(--p31-radius-card,var(--radius));background:var(--surface);box-shadow:var(--shadow);text-align:center}
+.p31-area-failure>button{margin-top:var(--space-3)}
+@media print{.sidebar,.topbar,.p3-tabbar,#dede-guide,.dede-chat,.portal-tab-arrow,.no-print{display:none}:root body .workspace{margin:0}:root body #main{padding:0}:root body :is(.panel,.card,.request-card,.rt-panel,.profile-panel,.dash-section){box-shadow:none;background:var(--surface)}:root body iframe.server-frame{width:100%}}

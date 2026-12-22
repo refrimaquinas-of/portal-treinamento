@@ -1,0 +1,47 @@
+@layer screens{
+ #marketing-gifts{min-width:0;}
+ #marketing-gifts .mkt-tools-surface{box-shadow:none;}
+ .mkt-gifts-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--control-touch)*6));gap:var(--space-6);align-items:start;}
+ .mkt-gifts-cart{position:sticky;top:var(--space-6);padding:var(--space-5);background:var(--color-blue-soft);border-radius:var(--radius);min-width:0;}
+ .mkt-gifts-cart h3{font-size:var(--font-body);margin:0 0 var(--space-3);}
+ .mkt-gifts-cart p{margin-block:var(--space-3);}
+ #marketing-gifts .records-table td{vertical-align:middle;}
+ #marketing-gifts .records-table small{display:block;}
+ #marketing-gifts .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:var(--leading-body);height:auto;min-height:var(--control-touch);}
+ #marketing-gifts pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;}
+ @media(max-width:760px){.mkt-gifts-layout{grid-template-columns:minmax(0,1fr);}.mkt-gifts-cart{position:static;}.mkt-gifts-cart .mkt-tools-actions{display:grid;grid-template-columns:minmax(0,1fr);}}
+}
+
+@layer screens{.mkt-gifts-filters{padding-block:var(--space-4);margin-bottom:var(--space-5);border-bottom:var(--preserved-space-93e20626bf) solid var(--color-line);}.mkt-gifts-filters>label{min-width:0;}.mkt-gift-product{display:flex;align-items:center;gap:var(--space-3);min-width:0;}.mkt-gift-product img{width:var(--control-touch);height:var(--control-touch);object-fit:contain;border-radius:var(--radius-control);flex-shrink:0;}#marketing-gifts progress{width:100%;accent-color:var(--color-blue);}#marketing-gifts input,#marketing-gifts select,#marketing-gifts textarea{max-width:100%;box-sizing:border-box;}#marketing-gifts .mkt-tools-fields>label{min-width:0;}}
+
+@layer screens{.mkt-gift-metric{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-5);border:var(--preserved-space-93e20626bf) solid var(--color-line);border-radius:var(--radius);background:var(--color-surface);color:var(--color-navy);min-width:0;text-align:left;overflow-wrap:anywhere;}.mkt-gift-metric strong{font-size:var(--font-number);line-height:var(--leading-tight);}.mkt-gift-metric small{color:var(--color-muted);}.mkt-gifts-cart .mkt-tools-actions{flex-wrap:wrap;}#marketing-gifts .mkt-tools-grid{align-items:stretch;}.mkt-tools-dialog a{overflow-wrap:anywhere;} }
+
+@layer screens{#marketing-gifts .records-table .btn{white-space:nowrap;min-width:max-content;}#marketing-gifts .records-table td:last-child{min-width:max-content;}}
+/* Os controles antigos do portal usam regras fora das camadas; esta regra local mantém o texto da ação em uma linha dentro da tabela rolável. */
+#marketing-gifts .records-table button.btn{white-space:nowrap;min-width:max-content;}
+#marketing-gifts .mkt-gift-metric>strong{font-size:var(--font-title);font-weight:var(--weight-bold);line-height:var(--leading-tight);}
+ 
+#marketing-gifts .mkt-gift-metric>small{font-size:var(--font-support);font-weight:var(--weight-regular);} 
+@media(max-width:760px){#marketing-gifts .mkt-gift-metric>strong{font-size:var(--space-6);}}
+/* Resumo de Brindes: quantidades e reposição, restritos a esta área. */
+#marketing-gifts .mkt-stock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--space-4);margin-top:var(--space-4)}
+#marketing-gifts .mkt-stock-item{border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-5);min-width:0;background:var(--color-surface)}
+#marketing-gifts .mkt-stock-item[hidden]{display:none}
+#marketing-gifts .mkt-stock-item header{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4)}
+#marketing-gifts .mkt-stock-item h4{margin:0 0 var(--space-2);font:inherit;font-weight:var(--weight-bold);overflow-wrap:anywhere}
+#marketing-gifts .mkt-stock-item small,#marketing-gifts .mkt-stock-available span{color:var(--color-muted);font-size:var(--font-support)}
+#marketing-gifts .mkt-stock-available{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;font-variant-numeric:tabular-nums}
+#marketing-gifts .mkt-stock-available strong{font-size:var(--font-title);line-height:var(--leading-tight)}
+#marketing-gifts .mkt-stock-locations{margin-top:var(--space-3);padding:0;border:0;border-radius:0;background:transparent}
+#marketing-gifts .mkt-stock-locations summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--color-muted)}
+#marketing-gifts .mkt-stock-locations summary::after{content:'⌄';margin-left:auto}
+#marketing-gifts .mkt-stock-locations[open] summary::after{content:'⌃'}
+:is(html) #marketing-gifts .dash-kpi-label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+#marketing-gifts .mkt-stock-locations ul{list-style:none;padding:0;margin:0}
+#marketing-gifts .mkt-stock-locations li{display:flex;justify-content:space-between;gap:var(--space-3);padding-block:var(--space-2);font-variant-numeric:tabular-nums}
+#marketing-gifts .mkt-stock-replenish{display:flex;align-items:flex-end;gap:var(--space-3);margin-top:var(--space-3)}
+#marketing-gifts .mkt-stock-replenish label{flex:1;min-width:0;margin:0;display:grid;gap:var(--space-2);font-size:var(--font-support)}
+#marketing-gifts .mkt-stock-replenish input{width:100%;min-height:44px;font-variant-numeric:tabular-nums}
+#marketing-gifts .mkt-stock-replenish .btn{min-height:44px;flex-shrink:0}
+#marketing-gifts .mkt-stock-search{display:grid;gap:var(--space-2);max-width:28rem}
+#marketing-gifts .mkt-stock-search input{width:100%;min-height:44px}

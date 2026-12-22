@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/tokens.css?v=5b79e6553835a04d"><script defer src="/portal-pedidos.js?v=bad7cba8e238d81d"></script><script defer src="/portal-arquivos.js?v=321cf670aec75f00"></script><script defer src="/portal-continuidade.js?v=9939c287b277354a"></script><script defer src="/portal-estabilidade.js?v=dfe49c7cbdeb4888"></script><script defer src="/portal-interacoes.js?v=bdd4dd4ecdde4bd3"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pontuação e Ranking · Portal Refrimáquinas</title><link rel="stylesheet" href="/bundles/common.60eed6738cc1b6c2.css"><link rel="stylesheet" href="/pontuacao.css"><script defer src="/portal-fluxo.js"></script><script defer src="/pontuacao.js"></script><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" data-portal-actions-style href="/bundles/portal-actions.e29df1cc306f7b64.css"><script defer src="/bundles/portal-actions.88b204408496dd48.js"></script><link rel="stylesheet" href="/portal-layout.css"><link rel="stylesheet" href="/portal-fluxo.css"><link rel="stylesheet" href="/portal-estabilidade.css?v=c035a38eae9e93a8"><link rel="stylesheet" href="/portal-pedidos.css?v=acbe5e6b63f4553f"><link rel="stylesheet" href="/portal-arquivos.css?v=a9a84091143cff0c"><link rel="stylesheet" href="/portal-interacoes.css?v=af42366311a78140"><link rel="stylesheet" href="/bundles/acabamento.b5fac9771f060eba.css"></head><body>
+<main>
+  <header class="intro">
+    <div class="intro-title-row">
+      <h1>Pontuação e Ranking</h1>
+      <span class="v3-head-pill" id="ranking-period-pill" hidden></span>
+    </div>
+    <p>Desempenho dos colaboradores por reconhecimento e entregas, além da conformidade operacional das filiais.</p>
+  </header>
+
+  <div id="ranking-feedback"><p role="status">Carregando a pontuação…</p></div>
+
+  <div class="toolbar" hidden>
+    <div class="tabs" role="tablist" aria-label="Visão de pontuação">
+      <button type="button" role="tab" id="tab-social" aria-controls="social" aria-selected="true">Colaboradores</button>
+      <button type="button" role="tab" id="tab-branches" aria-controls="branches" aria-selected="false" tabindex="-1">Conformidade das Filiais</button>
+      <button type="button" role="tab" id="tab-work" aria-controls="work" aria-selected="false" tabindex="-1">Departamentos</button>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="period">Período</label><select id="period" disabled></select></div>
+      <div class="field" id="dept-filter" hidden><select aria-label="Departamento" id="department"></select></div>
+    </div>
+  </div>
+
+  <section id="social" role="tabpanel" aria-labelledby="tab-social" hidden>
+    <div id="social-hero"></div>
+    <dl class="cards" id="social-cards"></dl>
+    <div class="grid">
+      <article class="panel">
+        <div class="panel-head-row">
+          <div>
+            <h2>Classificação dos colaboradores</h2>
+            <p class="sub">Pódio e pontuação individual no Refri Conecta neste período.</p>
+          </div>
+          <span class="v3-tag neutral" id="social-count-pill"></span>
+        </div>
+        <div id="social-podium"></div>
+        <div id="social-rank"></div>
+      </article>
+      <div class="panel-stack">
+        <article class="panel box-blue">
+          <div class="box-blue-head">
+            <h2>Pontos por atividade</h2>
+            <span class="v3-tag blue">Critérios</span>
+          </div>
+          <div class="box-blue-body">
+            <p class="sub">Distribuição dos pontos registrados pelas pessoas exibidas.</p>
+            <div id="social-activities"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches" role="tabpanel" aria-labelledby="tab-branches" hidden>
+    <dl class="cards" id="branch-cards"></dl>
+    <div class="grid">
+      <article class="panel">
+        <div class="panel-head-row">
+          <div>
+            <h2>Quadro de conformidade por unidade</h2>
+            <p class="sub" id="branch-scope-note">Baseado nos checklists e rotinas com prazo no período (sem pontos).</p>
+          </div>
+          <span class="v3-tag">Sem pontuação</span>
+        </div>
+        <div id="branch-table"></div>
+        <details>
+          <summary>Como a conformidade das filiais é apurada</summary>
+          <p id="branch-criteria">Índice calculado pelas execuções concluídas no prazo frente ao total avaliado no período. Unidades com ≥ 90% e sem pendências vencidas ficam Conformes; entre 75% e 89% ficam Em atenção; abaixo de 75% ficam Não conformes.</p>
+        </details>
+      </article>
+      <div class="panel-stack" id="branch-detail"></div>
+    </div>
+  </section>
+
+  <section id="work" role="tabpanel" aria-labelledby="tab-work" hidden>
+    <dl class="cards" id="work-cards"></dl>
+    <div class="grid">
+      <article class="panel">
+        <h2>Demandas por semana</h2>
+        <p class="sub">Entradas e conclusões no período selecionado.</p>
+        <div id="work-chart"></div>
+      </article>
+      <article class="panel">
+        <h2>Pontualidade por departamento</h2>
+        <p class="sub">Índice de entregas no prazo entre 0% e 100%, com base nas conclusões com prazo registrado.</p>
+        <div id="dept-rows"></div>
+        <details>
+          <summary>Como os índices são calculados</summary>
+          <p>Percentual de entregas no prazo ÷ entregas concluídas com prazo. Menos de cinco entregas com prazo aparecem como amostra insuficiente. A classificação usa apenas as demandas que você pode consultar. No Marketing, o prazo é comparado com a data de envio da entrega aprovada.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+</main>
+</body></html>

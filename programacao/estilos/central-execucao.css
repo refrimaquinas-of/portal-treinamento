@@ -1,0 +1,10 @@
+html[data-queue-run] #routines {box-sizing:border-box;width:100%;padding:var(--space-4);margin:auto}
+html[data-queue-run] #routines .rt-head {margin:0 0 var(--space-3);padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2)}
+html[data-queue-run] #routines .rt-head h1 {overflow-wrap:anywhere}
+html[data-queue-run] #routines .rt-head [data-action=back] {display:none}
+html[data-queue-run] #routines:has(#rt-current-status):not(:has([data-action=submit])) > .rt-banner:not(.warn):not(:has(button)) {display:none}
+@media(max-width:600px){
+ html[data-queue-run] #routines {padding:var(--space-3)}
+ html[data-queue-run] #routines .rt-panel {padding:var(--space-3);margin-block:var(--space-2)}
+ html[data-queue-run] #routines .rt-head>div{min-width:0}
+}

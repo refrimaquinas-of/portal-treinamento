@@ -1,0 +1,60 @@
+/* Portal 3.0 · Marketing (iframe): escolhas em cartões, conversa como mensageiro e detalhe em painel lateral. */
+/* O <select> original continua no formulário (envio, validação e regras), só fica fora da vista. */
+.p3-select-hidden{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden}
+.p3-choice-label{grid-column:1/-1;margin-bottom:0}
+.p3-choices{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-2);margin:var(--space-2) 0 var(--space-1)}
+.p3-choices[hidden]{display:none}
+.p3-choice{white-space:normal;justify-content:flex-start;display:flex;align-items:center;gap:var(--space-3);min-height:56px;margin:0;padding:var(--space-3);border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface);color:var(--text);text-align:start;font:inherit;box-shadow:none;cursor:pointer;transition:border-color var(--fast) var(--ease-std),box-shadow var(--fast) var(--ease-std),transform var(--fast) var(--ease-back)}
+.p3-choice:hover{border-color:var(--faint)}
+.p3-choice:active{transform:scale(.98)}
+.p3-choice:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.p3-choice[aria-checked=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy),var(--shadow-card)}
+.p3-choice-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--radius-control);background:var(--blue-soft);color:var(--blue);transition:background var(--fast) var(--ease-std),color var(--fast) var(--ease-std)}
+.p3-choice-icon .icon{width:var(--icon-size-sm);height:var(--icon-size-sm)}
+.p3-choice[aria-checked=true] .p3-choice-icon{background:var(--navy);color:var(--yellow)}
+.p3-choice-text{display:grid;gap:2px;min-width:0}
+.p3-choice-text strong{font-size:var(--type-size-support);font-weight:var(--weight-semibold);line-height:var(--leading-tight);overflow-wrap:anywhere}
+.p3-choice-text small{font-size:var(--type-size-caption);color:var(--muted);line-height:var(--leading-tight)}
+.p3-invalid .p3-choice{border-color:var(--red)}
+.p3-choice-error{grid-column:1/-1;margin:0;color:var(--red);font-size:var(--type-size-caption);font-weight:var(--weight-semibold)}
+/* Conversa: separador de dia e campo de mensagem em barra única. */
+.p3-day{display:flex;align-items:center;justify-content:center;margin:var(--space-1) 0;flex-shrink:0}
+.p3-day span{padding:2px var(--space-3);border-radius:var(--radius-pill);background:var(--surface);color:var(--muted);font-size:var(--type-size-caption);font-weight:var(--weight-semibold);box-shadow:var(--shadow-card)}
+#chat-send{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--space-2);padding:var(--space-2);border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-card)}
+#chat-send .chat-compose{display:block;margin:0;font-size:var(--type-size-zero)}
+#chat-send .chat-compose textarea{display:block;width:100%;min-height:44px;max-height:180px;padding:var(--space-2) var(--space-3);border:0;border-radius:var(--radius-control);background:var(--transparent);font-size:var(--type-size-body);resize:none;box-shadow:none}
+#chat-send .chat-compose textarea:focus-visible{box-shadow:none;outline:0}
+#chat-send:focus-within{border-color:var(--blue);box-shadow:var(--focus-halo)}
+#chat-send>button{justify-self:end;min-height:44px;margin:0;border-radius:var(--radius-control)}
+.chat-bubble.chat-mine{box-shadow:var(--shadow-card)}
+/* Detalhe da solicitação no computador: painel solto à direita, a lista continua atrás. */
+@media (min-width:1100px){
+ dialog#dialog[open]:has(.request-summary){position:fixed;inset:var(--space-2) var(--space-2) var(--space-2) auto;width:min(600px,calc(100vw - 20px));height:auto;max-height:none;margin:0;border-radius:var(--radius-sheet);animation:p3-panel var(--slow) var(--ease-expo) both}
+}
+@keyframes p3-panel{from{opacity:0;transform:translateX(var(--space-6))}}
+@media (prefers-reduced-motion:reduce){dialog#dialog[open]:has(.request-summary){animation:none}.p3-choice,.p3-choice-icon{transition:none}}
+@media (max-width:760px){.p3-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.p3-choice{min-height:52px;padding:var(--space-2)}.p3-choice-icon{width:32px;height:32px}}
+
+/* Request details: centered at desktop sizes; full-screen reading surface on phones. */
+:root body dialog#dialog[open]:has(.request-detail-body){position:fixed;inset:0;margin:auto;display:flex;flex-direction:column;width:min(920px,calc(100vw - 48px));max-width:calc(100vw - 48px);height:min(90dvh,960px);max-height:min(90dvh,960px);padding:0;overflow:hidden;border-radius:var(--radius-sheet);animation:none;transform:none}
+:root body dialog#dialog:has(.request-detail-body)>header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-4) var(--space-6);margin:0;border-bottom:1px solid var(--line);background:var(--surface)}
+:root body dialog#dialog:has(.request-detail-body)>header h2{min-width:0;overflow-wrap:anywhere;line-height:var(--leading-tight);margin:0;font-size:var(--type-size-section)}
+:root body dialog#dialog:has(.request-detail-body)>header button{flex:none}
+:root body .request-detail-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:var(--space-5) var(--space-6);scrollbar-gutter:stable}
+:root body dialog#dialog>.request-primary-actions{flex:none;display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:var(--space-3) var(--space-6);border-top:1px solid var(--line);background:var(--surface)}
+:root body dialog#dialog>.request-primary-actions:empty{display:none}
+:root body dialog#dialog>.request-primary-actions button{flex:1 1 180px;min-height:var(--control-touch);height:auto;white-space:normal;line-height:var(--leading-body)}
+@media(max-width:760px){
+ :root body dialog#dialog[open]:has(.request-detail-body){width:100%;max-width:100%;height:100dvh;max-height:100dvh;inset:0;margin:0;border-radius:0;border:0}
+ :root body dialog#dialog:has(.request-detail-body)>header{padding:var(--space-3) var(--space-4)}
+ :root body .request-detail-body{padding:var(--space-4);scrollbar-gutter:auto}
+ :root body dialog#dialog>.request-primary-actions{padding:var(--space-3) var(--space-4);padding-bottom:max(var(--space-3),env(safe-area-inset-bottom))}
+}
+
+/* Settings surfaces keep the existing controls and portal spacing. */
+:root body .p31-folder-settings{padding:var(--space-4)}
+:root body .p31-folder-settings>article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-4);align-items:center;padding:var(--space-4) 0;border-bottom:1px solid var(--line)}
+:root body .p31-folder-settings>article:last-child{border-bottom:0}
+:root body .p31-folder-settings strong,:root body .p31-folder-settings small{display:block;overflow-wrap:anywhere}
+:root body .p31-folder-settings small{color:var(--muted);margin-top:var(--space-1)}
+@media(max-width:600px){:root body .p31-folder-settings>article{grid-template-columns:minmax(0,1fr)}:root body .p31-folder-settings button{height:auto;white-space:normal;min-height:44px}}

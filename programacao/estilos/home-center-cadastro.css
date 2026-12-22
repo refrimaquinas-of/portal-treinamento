@@ -1,0 +1,25 @@
+/* Ações do cadastro com o cliente aguardando no balcão. */
+.counter-actions, .counter-actions details > div {
+  display: grid;
+  gap: var(--space-3);
+}
+.counter-actions { max-width: 46rem; }
+.counter-actions > button, .counter-actions details button { justify-self: start; }
+.counter-actions details { min-width: 0; }
+.counter-actions details > div { padding-block-start: var(--space-3); }
+.counter-release {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+.counter-actions label, .counter-actions input, .counter-actions select, .counter-actions textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.counter-result p, [data-correction-note], [data-correction-slot] { overflow-wrap: anywhere; }
+[data-correction-slot] { margin-block: var(--space-2); }
+@media (max-width: 36rem) {
+  .counter-release { grid-template-columns: minmax(0,1fr); }
+  .counter-release button, .counter-actions details button { width: 100%; }
+}

@@ -1,0 +1,882 @@
+/* Componentes exibidos na página que contém a reunião. */
+.portal-call-dock[data-mode]{
+ --meet-call-bg:color-mix(in srgb,var(--navy) 56%,var(--tom-base-7b2817bf9));
+ --meet-call-ink:var(--surface);--meet-call-muted:var(--color-line-strong);
+ --meet-ctrl-bg:color-mix(in srgb,var(--navy) 70%,var(--surface));
+ --meet-call-elevated:var(--navy);--meet-ctrl-hover:var(--blue);
+ --meet-ctrl-divider:rgb(var(--color-navy-rgb) / .18);
+ --meet-red-hover:var(--color-red);--meet-active-pill:var(--yellow);
+ background:var(--meet-call-bg);
+}
+html[data-call-expanded] .portal-call-dock[data-mode=full]{z-index:188;border-radius:0}
+html:root[data-call-expanded] body #app .workspace>#main:has(iframe[data-reunioes-frame]){padding:0;overflow:clip;max-width:none;width:100%;margin:0}
+html[data-call-expanded] #main iframe[data-reunioes-frame]{pointer-events:none}
+@media(max-width:760px),(max-height:520px){
+ html[data-call-expanded] .portal-call-dock[data-mode=full]{border-radius:0;z-index:21000}
+ html[data-call-expanded],html[data-call-expanded] body{overscroll-behavior:contain;overflow:hidden}
+}
+@media(max-width:1024px),(pointer:coarse){
+ .portal-call-dock[data-mode=mini]>header {height:46px}
+ .portal-call-dock[data-mode=mini]>header>button,
+ .portal-call-dock[data-mode=mini]>header .call-mini-options>summary,
+ .portal-call-dock[data-mode=mini] .call-mini-menu button{min-height:44px;min-width:44px}
+ .portal-call-dock[data-mode=mini] .call-mini-menu{width:min(284px,calc(100vw - 30px));box-sizing:border-box}
+ .portal-call-dock[data-mode=mini] .call-mini-menu .call-mini-reactions {grid-template-columns:repeat(6,minmax(44px,1fr))}
+ .portal-call-dock[data-mode=mini]>header .call-mini-leave {background:var(--tom-transparente);isolation:isolate;position:relative}
+ .portal-call-dock[data-mode=mini]>header .call-mini-leave::before{content:"";position:absolute;inset:7px 3px;border-radius:var(--radius-pill);background:var(--color-red);z-index:-1}
+}
+@media(max-height:440px){.portal-call-dock[data-mode=mini]{height:clamp(90px,35dvh,172px)}}
+html body dialog.portal-room-check,html body dialog.portal-room-signed-out{
+ --accent:var(--blue);--ink:var(--navy);--weak:var(--color-muted);--paper:var(--surface);
+ --stage:color-mix(in srgb,var(--navy) 60%,var(--tom-base-7b2817bf9));
+ --plate:color-mix(in srgb,var(--navy) 88%,var(--surface));
+ padding:0;box-sizing:border-box;margin:auto;color:var(--ink);background:var(--paper);
+ border:1px solid var(--color-line);border-radius:var(--panel-lg);
+ box-shadow:0 12px 45px rgb(var(--color-navy-rgb) / .2);
+ font:var(--weight-regular) 15px/1.45 var(--font-family);text-align:start;overscroll-behavior:contain
+}
+html body dialog:is(.portal-room-check,.portal-room-signed-out)::backdrop{background:rgb(var(--color-navy-rgb) / .6)}
+html body dialog:is(.portal-room-check,.portal-room-signed-out) *{box-sizing:border-box}
+html body dialog:is(.portal-room-check,.portal-room-signed-out) button{
+ appearance:none;cursor:pointer;min-height:44px;min-width:44px;background:var(--paper);color:var(--ink);border-radius:var(--radius-pill);display:inline-flex;justify-content:center;align-items:center;
+ font:var(--weight-semibold) 14px/1.25 var(--font-family);padding:10px 16px;gap:8px;border:1px solid var(--color-line-strong);box-shadow:none;
+ transition:opacity .15s ease,transform .15s ease
+}
+html body dialog:is(.portal-room-check,.portal-room-signed-out) button:hover{background:var(--color-blue-soft)}
+html body dialog:is(.portal-room-check,.portal-room-signed-out) button:active{transform:scale(.97)}
+html body dialog:is(.portal-room-check,.portal-room-signed-out) button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html body dialog.portal-room-signed-out{padding:26px;width:min(550px,calc(100vw - 24px));max-height:calc(100dvh - 26px)}
+html body dialog.portal-room-signed-out h2{font:var(--weight-bold) 23px/1.25 var(--font-family);margin:0 0 10px;color:var(--navy)}
+html body dialog.portal-room-signed-out p{font-size:var(--font-field);margin:0 0 24px;overflow-wrap:anywhere;color:var(--weak)}
+html body dialog.portal-room-signed-out>div{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+html body dialog.portal-room-signed-out>div button:last-child,html body .portal-room-check footer .room-lobby-start{background:var(--accent);border-color:var(--tom-transparente);color:var(--surface)}
+html body dialog.portal-room-signed-out>div button:last-child:hover,html body .portal-room-check footer .room-lobby-start:hover{background:var(--ink)}
+html body dialog.portal-room-signed-out>div button.close-for-all{background:var(--color-red)}
+html body dialog.portal-room-check{
+ position:fixed;inset:0;transform:none;
+ margin:auto;min-width:0;width:min(1190px,calc(var(--room-width,100vw) - 40px));max-width:none;
+ max-height:calc(var(--room-window,100dvh) - 32px);overflow:hidden
+}
+html body dialog.portal-room-check[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+html body .portal-room-check svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+html body .portal-room-check button:disabled{cursor:wait;opacity:.7}
+.room-lobby-main{display:grid;align-items:center;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:clamp(24px,3vw,48px);min-width:0;overflow:auto;overscroll-behavior:contain;padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 22px}
+.room-lobby-devices,.room-lobby-copy{min-width:0}
+.room-lobby-image{max-width:740px;background:var(--stage);color:var(--paper);width:100%;aspect-ratio:16/9;min-height:198px;margin:auto;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:var(--radius);overflow:hidden;isolation:isolate}
+.room-lobby-image .room-lobby-avatar{border-radius:var(--v3-radius-circle);width:clamp(54px,8vw,104px);aspect-ratio:1;display:grid;place-items:center;color:var(--navy);background:var(--yellow);font-size:var(--room-big-letter,clamp(24px,3vw,38px));margin-bottom:6px}
+.room-lobby-image p.call-camera-off{color:var(--color-blue-soft);font:var(--room-medium,500) 14px/1.25 var(--font-family);margin:0 0 34px;padding:0}
+.room-lobby-image video.call-preview{position:absolute;inset:0;margin:0;width:100%;height:100%;max-height:none;object-fit:contain;transform:scaleX(-1)}
+.room-lobby-image>strong{position:absolute;top:12px;left:12px;max-width:calc(100% - 24px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--paper);font:var(--room-medium,500) 14px/1.4 var(--font-family);padding:4px 10px;background:rgb(var(--color-navy-rgb)/.85);border-radius:var(--radius-control)}
+.room-lobby-buttons{position:absolute;inset:auto 0 16px;display:flex;gap:12px;justify-content:center}
+html body .portal-room-check .room-lobby-buttons button{width:48px;height:48px;min-width:48px;padding:0;border:0;background:var(--plate);color:var(--surface)}
+html body .portal-room-check .room-lobby-buttons button[aria-pressed=false]{background:var(--color-red)}
+html body .portal-room-check .room-lobby-buttons button:hover{box-shadow:inset 0 0 0 2px var(--paper)}
+html body .portal-room-check .room-lobby-buttons button:focus-visible{outline-color:var(--yellow)}
+.room-lobby-tests{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding-top:10px}
+.room-lobby-tests>span,.room-lobby-tests .call-level {display:flex;align-items:center;gap:6px;color:var(--weak);font:var(--room-medium,500) 14px/1.4 var(--font-family)}
+.room-lobby-tests .call-level{flex:1 1 120px;flex-wrap:wrap;white-space:normal}
+.room-lobby-tests meter {width:96px}
+html body dialog.portal-room-check .room-lobby-tests button{padding:8px;border:0;font-size:var(--room-text,14px);color:var(--accent)}
+.room-lobby-copy{overflow-wrap:anywhere}
+.room-lobby-time,.room-lobby-meta{color:var(--weak);font-size:var(--font-body)}
+html body .portal-room-check .room-lobby-copy h2{color:var(--navy);font:var(--weight-semibold) clamp(22px,2.1vw,30px)/1.22 var(--font-family);margin:10px 0;letter-spacing:-.02em;outline:0}
+.room-lobby-copy p{margin:8px 0}
+.room-lobby-people{display:flex;align-items:center;gap:10px;margin:22px 0}
+.room-lobby-people>div{display:flex;padding-left:6px}
+.room-lobby-people>div span{width:36px;height:36px;border:2px solid var(--paper);border-radius:var(--v3-radius-circle);margin-left:-6px;color:var(--navy);background:var(--yellow);display:grid;place-items:center;font-weight:var(--weight-semibold)}
+.room-lobby-people>div span:nth-child(2n){color:var(--paper);background:var(--navy)}
+.room-lobby-help{color:var(--weak);line-height:1.42;font-size:var(--room-text,14px)}
+.room-lobby-error{border-radius:var(--radius-control);padding:10px 12px;margin:10px 0 0;color:var(--color-red);background:var(--color-red-soft)}
+.room-lobby-manual{width:100%;font-size:var(--font-field);min-height:44px}
+.room-lobby-copy .room-lobby-copy-button{margin:0 0 8px}
+html body .portal-room-check footer{background:var(--paper);padding:16px clamp(16px,3vw,36px);display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0;border-top:1px solid var(--color-line)}
+html body .portal-room-check footer button{min-height:48px}
+@media(max-width:760px){
+ html body dialog.portal-room-check{width:calc(var(--room-width,100vw) - 20px);max-height:calc(var(--room-window,100dvh) - 20px);border-radius:var(--radius)}
+ .room-lobby-main{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}
+ .room-lobby-image{min-height:214px}
+ .room-lobby-time,.room-lobby-meta{font-size:var(--room-text,14px)}
+ .room-lobby-people{margin:12px 0}
+ html body .portal-room-check footer{display:grid;grid-template-columns:1fr 1.15fr;gap:6px;padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+ html body .portal-room-check footer button{font-size:var(--room-text,14px);padding:8px;gap:6px}
+ html body .portal-room-check footer button svg{display:none}
+ html body .portal-room-signed-out>div button{flex:1 1 100%}
+}
+@media(max-height:460px) and (min-width:610px){.room-lobby-main{grid-template-columns:1.2fr 1fr;padding:14px}.room-lobby-image{min-height:185px}}
+@media(prefers-reduced-motion:reduce){html body dialog:is(.portal-room-check,.portal-room-signed-out) button{transition:none;transform:none}}
+
+/* O Atendimentos usa uma tela própria no celular. Preservar os controles acima dela. */
+body .portal-call-dock[data-mode=mini][data-dock-service]{z-index:61}
+.portal-call-dock[data-mode=mini] .call-mini-menu{max-height:min(270px,var(--room-menu-space,38dvh));overscroll-behavior:contain}
+.portal-call-dock[data-mode=mini][data-dock-above] .call-mini-menu{inset:calc(100% + 4px) 0 auto auto}
+.portal-call-dock[data-mode=mini]>header .call-mini-menu button{color:var(--meet-call-ink)}
+@media(max-height:420px){
+ .portal-call-dock[data-mode=mini]:not([data-dock-above]) .call-mini-menu{bottom:calc(100% - 40px);max-height:calc(var(--room-menu-space,36dvh) + 44px)}
+ .portal-call-dock[data-mode=mini][data-dock-above] .call-mini-menu{top:44px;max-height:calc(var(--room-menu-space,36dvh) + 44px)}
+}
+/* A barra pertence à sala e mantém a mesma aparência mesmo fora da agenda. */
+html body .portal-call-dock[data-mode=mini]>header :is(button,summary){
+ border:0;background:var(--tom-transparente);box-shadow:none;color:var(--meet-call-ink);margin:0;cursor:pointer
+}
+html body .portal-call-dock[data-mode=mini]>header .call-mini-menu{padding:6px;border-color:rgb(var(--color-navy-rgb) / .4)}
+html body .portal-call-dock[data-mode=mini]>header .call-mini-menu>button {border-radius:var(--radius-control);min-height:40px;padding:0 12px;font:var(--room-medium,500) 14px/1.3 var(--font-family)}
+html body .portal-call-dock[data-mode=mini]>header .call-mini-reactions{margin-top:4px;border-top:1px solid var(--meet-ctrl-bg);padding-top:4px}
+html body .portal-call-dock[data-mode=mini]>header .call-mini-reactions button{min-width:0;min-height:36px;padding:0;text-align:center;border-radius:var(--radius-control)}
+html body .portal-call-dock[data-mode=mini]>header :is(button,summary):is(:hover,:focus-visible){background:var(--meet-ctrl-hover);color:var(--meet-call-ink)}
+html body .portal-call-dock[data-mode=mini]>header .call-mini-leave{background:var(--meet-red-hover)}
+html body .portal-call-dock[data-mode=mini]>header .call-mini-leave:hover{background:var(--color-red);box-shadow:inset 0 0 0 2px var(--surface)}
+@media(max-width:1024px),(pointer:coarse){
+ html body .portal-call-dock[data-mode=mini]>header .call-mini-menu :is(button,summary){min-height:44px}
+ html body .portal-call-dock[data-mode=mini]>header .call-mini-leave{background:var(--tom-transparente)}
+ html body .portal-call-dock[data-mode=mini]>header .call-mini-leave:hover{box-shadow:none}
+}
+/* Agenda. Ações nativas do Portal, com a mesma autorização para agendar ou iniciar. */
+html:root body #reunioes{
+ --meet-blue:var(--blue);--meet-blue-hover:var(--navy);--meet-blue-tint:var(--color-blue-soft);
+ --meet-blue-ink:var(--navy);--meet-green:var(--color-green);--meet-green-tint:var(--color-green-soft);
+ --meet-green-ink:var(--color-green);--meet-surface:var(--surface);--meet-surface-subtle:var(--color-bg);
+ --meet-hover:var(--color-blue-soft);--meet-ink:var(--color-text);--meet-muted:var(--color-muted);
+ --meet-line:var(--color-line-strong);--meet-line-soft:var(--color-line);
+ --meet-brand-shadow:none;
+ --room-shadow:0 3px 14px rgb(var(--color-navy-rgb)/.07);
+ --room-base:color-mix(in srgb,var(--navy) 59%,var(--tom-base-7b2817bf9));
+ --room-plane:color-mix(in srgb,var(--navy) 70%,var(--color-muted));
+ --room-raised:color-mix(in srgb,var(--navy) 75%,var(--color-line));
+ --room-tint:color-mix(in srgb,var(--color-blue-soft) 79%,var(--blue));
+ --meet-call-bg:var(--room-base);--meet-call-ink:var(--surface);
+ --meet-call-elevated:var(--room-plane);--meet-call-muted:var(--color-line);
+ --meet-active-pill:var(--room-tint);--meet-ctrl-bg:var(--room-raised);
+ --meet-ctrl-hover:var(--blue);--meet-ctrl-divider:var(--room-raised);
+ --meet-red:var(--color-red);--meet-red-hover:color-mix(in srgb,var(--color-red) 85%,var(--tom-base-7b2817bf9));
+ --meet-ctrl-active:var(--room-tint);--meet-call-outline:var(--yellow);
+ font-family:var(--font-family)
+}
+#reunioes .room-find{display:flex;align-items:center;gap:8px;padding:0;flex-wrap:wrap;max-width:640px;margin:0 0 16px;min-width:0}
+#reunioes .room-find label{flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:var(--radius);padding:0 14px;border:1px solid var(--color-line-strong);color:var(--color-muted)}
+#reunioes .room-find label:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+#reunioes .room-find input{height:46px;min-width:0;width:100%;padding:0;border:0;outline:none;background:var(--tom-transparente);color:var(--text);font-size:var(--font-field);box-shadow:none}
+#reunioes .room-find input::placeholder{color:var(--color-muted)}
+#reunioes .room-find label svg{flex:none;width:20px;height:20px}
+#reunioes .room-find button{border-radius:var(--radius-control);border:1px solid var(--color-line-strong);color:var(--blue);background:var(--surface);padding:10px 14px;min-height:46px;font:var(--weight-semibold) 15px/1.4 var(--font-family);cursor:pointer}
+#reunioes .room-find button:enabled:hover{background:var(--color-blue-soft)}
+#reunioes .room-find button:disabled{color:var(--color-muted);cursor:default}
+#reunioes .room-find .room-find-error{color:var(--color-red);font-size:var(--room-text,14px);width:100%}
+#reunioes .meeting-card .meet-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#reunioes .meeting-card .meet-actions :is(a,button){min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere}
+#reunioes .panel.meeting-card{border:1px solid var(--color-line);border-radius:var(--radius);box-shadow:var(--room-shadow)}
+#reunioes .panel.meeting-card.live{border-color:var(--color-line-strong);box-shadow:inset 4px 0 var(--color-green),var(--room-shadow)}
+#reunioes .meeting-setup-warning{background:var(--color-yellow-soft);color:var(--color-yellow-ink);border:1px solid var(--yellow)}
+#reunioes .meet-home-brand .meet-home-badge{background:var(--navy);color:var(--surface);box-shadow:none}
+#reunioes .meet-home-brand .meet-home-badge svg,#reunioes .meet-home-search-wrap svg,#reunioes .meet-copy-btn svg{fill:none;stroke:currentColor}
+@media(max-width:480px){
+ #reunioes .room-find{gap:6px}
+ #reunioes .room-find label{padding:0 8px;gap:6px;flex-basis:104px}
+ #reunioes .room-find button{padding-inline:10px;font-size:var(--room-text,14px)}
+ #reunioes .meeting-card .meet-actions>*{justify-content:center;flex:1 1 auto}
+}
+@media(max-width:360px){#reunioes .room-find label>svg{display:none}}
+
+/* Chamada. Mantém o quadro principal dentro do Portal. */
+html:root body #root #reunioes .meeting-workspace:not([hidden]){
+ --bar-height:80px;--p:40px;--panel:360px;--u:8px;
+ background:var(--room-base);padding:0;gap:0;overflow:hidden;color:var(--surface);
+ font-family:var(--font-family);isolation:isolate;position:relative;min-height:0;max-width:none
+}
+html[data-call-mode] body #root #reunioes .meeting-workspace:not([hidden]){border-radius:0}
+#root #reunioes .meeting-work-head.modal-header{
+ padding:4px 14px;min-width:0;display:flex;gap:8px;align-items:center;justify-content:space-between;
+ flex-wrap:nowrap;position:static;min-height:52px;height:52px;background:var(--room-base);border:0;margin:0;flex:none
+}
+#root #reunioes .meeting-work-head h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:var(--weight-semibold) 15px/1.35 var(--font-family);color:var(--surface)}
+#root #reunioes .meeting-work-head .video-header-actions{display:flex;align-items:center;gap:10px;flex:none;flex-wrap:nowrap;padding:0;margin:0}
+#root #reunioes .meeting-work-head .meet-top-meta{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:var(--color-blue-soft);font:var(--weight-semibold) 13px/1.35 var(--font-family);font-variant-numeric:tabular-nums}
+#root #reunioes .meet-top-meta svg{width:17px;height:17px;fill:none;color:var(--room-tint)}
+#root #reunioes .meet-top-meta .meet-rec-dot{display:inline-block;background:var(--color-green-light);width:8px;height:8px;animation:none;box-shadow:none}
+#root #reunioes .meeting-work-head button{padding:0 10px;min-width:44px;min-height:44px;line-height:1.25;border-radius:var(--radius);color:var(--surface);background:var(--tom-transparente);border:1px solid var(--room-raised);font:var(--weight-semibold) 14px/1.25 var(--font-family)}
+#root #reunioes .meeting-work-head button:hover{background:var(--room-plane)}
+#root #reunioes .meeting-workspace:not(:has(.video-controls)) .meet-top-meta,
+#root #reunioes .meeting-workspace:not(:has(.video-controls)) .video-header-actions button:not(.meeting-leave-fallback),
+#root #reunioes .meeting-workspace:has(.call-connect-action) .meeting-leave-fallback{display:none}
+#root #reunioes .meeting-workspace .video-room{
+ flex:1 1 0;min-height:0;height:auto;display:flex;flex-direction:column;background:var(--room-base);
+ overflow:hidden;width:100%;padding:0;gap:0;margin:0;position:relative
+}
+#root #reunioes .video-room .video-content{
+ flex:1 1 0;min-height:0;max-height:none;display:flex;flex-direction:column;padding:0 var(--u);gap:0;overflow:hidden;position:relative;width:100%;background:var(--room-base);box-sizing:border-box
+}
+#root #reunioes .video-room .call-stage-split{
+ display:flex;flex-direction:row;align-items:stretch;gap:16px;min-width:0;min-height:0;width:100%;height:100%;flex:1 1 0;overflow:hidden;position:relative
+}
+#root #reunioes .video-room:not([data-room-connection=connected]) .video-content{
+ display:flex;align-items:center;justify-content:center;gap:12px;overflow:auto;text-align:center;padding:16px;font-size:var(--font-field);line-height:1.5;color:var(--surface)
+}
+#root #reunioes .video-room .video-content .call-connect-action{padding:12px 20px;border-radius:var(--radius-pill);min-height:46px;color:var(--navy);background:var(--surface);font:var(--weight-semibold) 15px/1.35 var(--font-family)}
+#root #reunioes .video-room .video-content .call-connect-action+.call-connect-action{background:var(--room-plane);color:var(--surface)}
+#root #reunioes .video-room .video-content>.notice[role=alert]{
+ position:relative;z-index:6;margin:6px auto;top:auto;bottom:auto;inset-inline:auto;
+ width:fit-content;max-width:min(530px,95%);padding:12px;border:0;background:var(--color-amber-soft);color:var(--color-orange-ink);
+ text-align:start;box-sizing:border-box;overflow-wrap:anywhere;font:var(--room-medium,500) 15px/1.4 var(--font-family);border-radius:var(--radius-control);flex:none
+}
+#root #reunioes .video-room[data-room-connection=connected] .video-content>.notice{position:absolute;top:0;left:50%;transform:translateX(-50%)}
+#root #reunioes .meeting-workspace :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+#root #reunioes .meeting-workspace :is(.people-panel,.meet-side-drawer,.call-settings-dialog) :focus-visible{outline-color:var(--blue)}
+#root #reunioes .meeting-workspace button{touch-action:manipulation}
+#root #reunioes .meeting-workspace .video-room svg{fill:none;stroke:currentColor}
+@media(max-width:1200px),(pointer:coarse){html:root body #root #reunioes .meeting-workspace:not([hidden]){--p:48px}}
+@media(max-width:760px),(max-height:500px){
+ #root #reunioes .meeting-work-head.modal-header{padding:2px 8px;padding-top:max(2px,env(safe-area-inset-top));height:auto;min-height:48px}
+ #root #reunioes .meeting-work-head .video-header-actions{gap:6px}
+ #root #reunioes .meeting-work-head button{font-size:var(--font-support);padding:0 9px;min-height:44px}
+ #root #reunioes .meeting-work-head h2{font-size:var(--room-text,14px)}
+}
+@media(max-width:370px){#root #reunioes .meeting-work-head .meet-top-meta .meet-rec-dot{display:none}}
+
+/* Até nove câmeras por página. As transmissões de áudio continuam montadas. */
+html:root body #root #reunioes .video-room .video-content .call-stage-split>.video-grid{
+ display:grid;flex:1 1 0;position:relative;grid-template-columns:repeat(var(--room-columns,1),minmax(0,1fr));grid-template-rows:repeat(var(--room-rows,1),minmax(0,1fr));grid-auto-rows:auto;grid-auto-flow:row;
+ align-content:center;justify-content:center;place-items:stretch;gap:8px;min-height:0;min-width:0;
+ width:100%;height:100%;max-height:none;max-width:none;padding:0;margin:0;overflow:hidden;box-sizing:border-box;
+ touch-action:pan-y pinch-zoom
+}
+html:root body #root #reunioes .video-room .video-content .call-stage-split>.video-grid:has(.room-pages){padding-bottom:52px}
+#root #reunioes .video-room .room-pages{
+ display:flex;position:absolute;inset:auto 0 2px;align-items:center;justify-content:center;gap:12px;
+ color:var(--surface);font-size:var(--room-text,14px);font-variant-numeric:tabular-nums
+}
+#root #reunioes .room-pages button,
+#root #reunioes .video-grid .room-tile-more,#root #reunioes .video-grid .room-shrink,
+#root #reunioes .room-tile-menu button{
+ flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;width:44px;height:44px;
+ border:0;border-radius:var(--v3-radius-circle);padding:0;background:var(--room-plane);color:var(--surface);gap:6px;
+ opacity:1;cursor:pointer;text-indent:0;box-shadow:none;font:var(--weight-semibold) 14px/1.2 var(--font-family)
+}
+#root #reunioes .room-pages button:disabled{opacity:.45;cursor:default}
+#root #reunioes .video-grid :is(button,span)>svg{width:19px;height:19px;flex:none;stroke:currentColor}
+html:root body #root #reunioes .video-room .video-content .video-grid .video-tile{
+ --room-letter:25cqh;
+ display:block;position:relative;inset:auto;margin:0;box-sizing:border-box;
+ width:100%;height:100%;max-width:none;max-height:none;min-width:0;min-height:0;
+ align-self:stretch;justify-self:stretch;grid-area:auto;aspect-ratio:auto;
+ border-radius:var(--radius-control);background:var(--room-plane);overflow:hidden;border:0;box-shadow:none;
+ order:0;padding:0;isolation:isolate;container-type:size
+}
+#root #reunioes .video-grid .video-tile .video-image{
+ display:grid;place-items:center;position:absolute;inset:0;min-width:0;min-height:0;max-width:none;max-height:none;
+ aspect-ratio:auto;width:100%;height:100%;overflow:hidden;background:var(--tom-transparente)
+}
+#root #reunioes .video-grid .video-tile .video-image video{
+ position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+ max-width:none;max-height:none;aspect-ratio:auto;background:color-mix(in srgb,var(--room-base) 80%,var(--tom-base-7b2817bf9))
+}
+#root #reunioes .room-monitor[data-mirror=false] video.call-preview{transform:none}
+#root #reunioes [data-mirror] .video-tile[data-self=true]:not(.presenting) video,
+#root #reunioes .room-monitor[data-mirror=true] video{transform:scaleX(-1)}
+#root #reunioes .video-room .video-grid .video-tile .video-initial{
+ --diameter:clamp(34px,min(var(--room-letter),57cqw),160px);
+ display:grid;place-items:center;width:var(--diameter);height:var(--diameter);min-width:0;min-height:0;
+ font-size:var(--room-avatar-size,clamp(17px,calc(var(--diameter)*.43),68px));line-height:1;font-weight:var(--weight-semibold);
+ color:var(--surface);background:var(--blue);border:0;border-radius:var(--v3-radius-circle);box-shadow:none
+}
+#root #reunioes .video-room .video-grid .video-tile[data-self=true] .video-initial{background:var(--yellow);color:var(--navy)}
+#root #reunioes .video-room .video-grid .video-tile:nth-child(3n):not([data-self=true]) .video-initial{background:var(--room-tint);color:var(--navy)}
+#root #reunioes .video-grid .video-tile>.meet-tile-name{
+ position:absolute;inset:auto auto 10px 10px;color:var(--surface);font:var(--room-medium,500) 14px/1.35 var(--font-family);text-shadow:none;
+ white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:calc(100% - 20px);background:rgb(var(--color-navy-rgb)/.87);
+ border-radius:var(--radius-control);padding:5px 9px;pointer-events:none;box-sizing:border-box;z-index:1
+}
+#root #reunioes .video-grid .video-tile>.meet-tile-status{
+ position:absolute;inset:8px 8px auto auto;background:rgb(var(--color-navy-rgb)/.85);color:var(--surface);height:32px;width:32px;
+ border-radius:var(--v3-radius-circle);padding:0;display:grid;place-items:center;pointer-events:none
+}
+#root #reunioes .video-grid .video-tile>.meet-tile-status[data-mode=open]{display:none}
+#root #reunioes .video-grid .video-tile>.meet-tile-status[data-mode=speaking]{background:var(--blue)}
+#root #reunioes .video-grid .video-tile>.meet-tile-status svg{width:18px;height:18px;color:var(--surface)}
+#root #reunioes .video-grid .video-tile .meet-eq i{background:var(--surface);height:13px;transform-origin:center;animation:h-voice .42s ease-in-out alternate infinite}
+#root #reunioes .video-grid .video-tile .meet-eq i:nth-child(2){animation-delay:-.18s}
+#root #reunioes .video-grid .video-tile .meet-eq i:nth-child(3){animation-delay:-.32s}
+#root #reunioes .video-grid .video-tile[data-speaking=true]::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--room-tint);pointer-events:none;z-index:2;animation:h-voice-edge .65s ease-out alternate infinite
+}
+#root #reunioes .video-grid .video-tile .meet-tile-hand{
+ display:flex;align-items:center;gap:6px;position:absolute;inset:9px auto auto 10px;
+ overflow:hidden;white-space:nowrap;max-width:calc(100% - 62px);background:var(--yellow);color:var(--navy);font:var(--weight-semibold) 14px/1.3 var(--font-family);
+ border-radius:var(--panel-lg);height:30px;padding:0 10px;animation:h-hand .19s ease-out both;pointer-events:none
+}
+#root #reunioes .video-grid .video-tile .meet-tile-hand svg{fill:none;width:18px;height:18px;flex:none}
+#root #reunioes .video-grid .room-tile-more,#root #reunioes .video-grid .room-shrink,#root #reunioes .video-grid .room-pin-on{
+ position:absolute;z-index:5;inset:3px 47px auto auto;border-radius:var(--v3-radius-circle);background:rgb(var(--color-navy-rgb)/.9);color:var(--surface);
+ transition:opacity 150ms ease
+}
+#root #reunioes .video-grid .room-pin-on{pointer-events:none;inset:auto 10px 10px auto;width:30px;height:30px;display:grid;place-items:center}
+#root #reunioes .video-grid .room-shrink{inset:auto 8px 8px auto;border-radius:var(--radius-pill);z-index:7;width:auto;padding:2px 14px}
+@media(hover:hover) and (pointer:fine){
+ #root #reunioes .video-grid .video-tile:not(:hover,:focus-within) .room-tile-more[aria-expanded=false]{opacity:0}
+}
+#root #reunioes .video-grid .room-tile-menu{position:absolute;display:flex;flex-direction:column;gap:4px;inset:50px 6px auto auto;background:var(--room-base);max-height:calc(100% - 56px);overflow:auto;max-width:calc(100% - 12px);width:max-content;z-index:9;padding:4px;box-sizing:border-box;border-radius:var(--radius)}
+#root #reunioes .video-grid .room-tile-menu button{position:static;display:flex;align-items:center;justify-content:flex-start;white-space:normal;min-width:44px;min-height:44px;width:100%;height:auto;margin:0;text-align:left;text-indent:0;padding:6px 12px;opacity:1;transform:none;border-radius:var(--radius-control);pointer-events:auto}
+#root #reunioes .video-grid .room-tile-menu button:hover,#root #reunioes .room-pages button:enabled:hover{background:var(--blue)}
+@container (width < 254px) or (height < 154px){
+ #root #reunioes .video-grid .video-tile>.meet-tile-name{inset:auto auto 4px 4px;padding:3px 6px;max-width:calc(100% - 8px)}
+ #root #reunioes .video-grid .video-tile>.meet-tile-status{width:24px;height:24px;inset:4px 4px auto auto}
+ #root #reunioes .video-grid .video-tile>.meet-tile-status svg{width:16px;height:16px}
+ #root #reunioes .video-grid .video-tile>.meet-tile-hand{font-size:var(--type-size-zero);max-width:30px;inset:4px auto auto 4px;gap:0;padding:0 6px}
+ #root #reunioes .video-grid .video-tile>.room-tile-more{inset:0 26px auto auto;background:var(--tom-transparente)}
+ #root #reunioes .video-grid .video-tile>.room-tile-menu{inset:0;max-width:100%;width:100%;height:100%;max-height:100%;padding:2px}
+ #root #reunioes .video-grid .video-tile>.room-tile-menu button{font-size:var(--font-support);padding:4px;justify-content:center}
+ #root #reunioes .video-grid .video-tile>.room-tile-menu button svg{display:none}
+}
+@container (height < 95px) or (width < 91px){
+ #root #reunioes .video-grid .video-tile>.meet-tile-name{font-size:var(--font-caption)}
+ #root #reunioes .video-grid .video-tile>.room-tile-more{inset:0 auto auto 0}
+ #root #reunioes .video-grid .video-tile>.room-pin-on{display:none}
+}
+
+/* Mosaico, destaque e apresentação com participantes na lateral. */
+html:root body #root #reunioes .video-room .video-content .video-grid[data-screen=true]{
+ grid-template:minmax(0,1fr)/minmax(0,1fr) clamp(146px,20%,254px)
+}
+html:root body #root #reunioes .video-room .video-content .video-grid .call-presentations,
+html:root body #root #reunioes .video-room .video-content .video-grid .call-filmstrip{
+ position:relative;display:grid;place-items:stretch;gap:var(--u);min-height:0;min-width:0;width:100%;height:100%;
+ padding:0;margin:0;overflow:auto;flex:none;grid-area:auto;
+ grid-template-columns:repeat(var(--room-columns),minmax(0,1fr));grid-template-rows:repeat(var(--room-rows),minmax(0,1fr))
+}
+html:root body #root #reunioes .video-room .video-content .video-grid .call-filmstrip{
+ grid-template:repeat(var(--room-strip-count),minmax(0,1fr))/minmax(0,1fr);align-content:center;overflow:hidden;
+ scrollbar-width:thin;overscroll-behavior:contain
+}
+html:root body #root #reunioes .video-room .video-content .call-filmstrip .video-tile{max-height:none;height:100%;align-self:center}
+html:root body #root #reunioes .video-room[data-call-layout=focus] .video-content .video-grid[data-screen=true]{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+html:root body #root #reunioes .video-room[data-call-layout=focus] .video-content .video-grid .call-filmstrip{display:none}
+html:root body #root #reunioes .video-room .video-content .video-grid[data-accent=true]{
+ grid-template-columns:minmax(0,1fr) clamp(134px,20%,240px);
+ grid-template-rows:repeat(var(--room-side),minmax(0,1fr))
+}
+html:root body #root #reunioes .video-room .video-content .video-grid[data-accent=true]>.video-tile[data-lead=true]{grid-column:1;grid-row:1/-1}
+html:root body #root #reunioes .video-room[data-meet-layout=spotlight] .video-content .video-grid[data-accent=true]{
+ grid-template-rows:minmax(0,1fr) clamp(94px,22%,162px);grid-template-columns:repeat(var(--room-side),minmax(0,1fr))
+}
+html:root body #root #reunioes .video-room[data-meet-layout=spotlight] .video-content .video-grid[data-accent=true]>.video-tile[data-lead=true]{grid-area:1/1/2/-1}
+#root #reunioes .call-screen-choice{display:flex;justify-content:flex-start;align-items:center;gap:8px;color:var(--surface);padding-bottom:8px}
+#root #reunioes .call-screen-choice label{display:flex;align-items:center;min-width:0;gap:8px}
+#root #reunioes .call-screen-choice select{min-height:44px;border-radius:var(--radius-control);background:var(--room-plane);color:var(--surface);min-width:0;font-size:var(--font-field)}
+@media(max-width:760px) and (orientation:portrait){
+ html:root body #root #reunioes .video-room .video-content .video-grid[data-screen=true]{grid-template:minmax(0,1fr) clamp(92px,25%,164px)/minmax(0,1fr)}
+ html:root body #root #reunioes .video-room .video-content .video-grid .call-filmstrip{
+  grid-template:minmax(0,1fr)/repeat(var(--room-strip-count),minmax(0,1fr));grid-auto-flow:column
+ }
+ html:root body #root #reunioes .video-room .video-content .video-grid[data-accent=true]{grid-template-columns:minmax(0,1fr) minmax(84px,29%)}
+}
+/* Doca reduzida. Ocupa o espaço de vídeo sem exibir a barra nem duplicar menus. */
+html[data-call-mode=mini]:root body #root #reunioes :is(.meeting-work-head,.video-controls,.meet-captions-bar,.call-screen-choice,.meet-side-drawer,.people-panel,.meet-reactions-tray,.meet-more-menu,.room-pages,.room-tile-more,.room-tip,.meet-tile-hand,.room-pin-on,.meet-toast,.room-tile-menu,.room-shrink,.notice){display:none}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-content{
+ padding:0;height:100%;min-height:0;overflow:hidden
+}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .call-stage-split>.video-grid,
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .call-stage-split>.video-grid .call-presentations{
+ display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);gap:0;padding:0;width:100%;height:100%;overflow:hidden;grid-area:auto
+}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .call-stage-split>.video-grid .call-filmstrip{display:none}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .call-stage-split>.video-grid .video-tile{
+ display:block;grid-area:1/1;max-width:none;max-height:none;min-width:0;min-height:0;width:100%;height:100%;z-index:0;pointer-events:auto;border-radius:0
+}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .video-grid .video-tile[data-self=false]{z-index:1}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .video-grid .video-tile[data-speaking=true]{z-index:2}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .video-grid .video-tile.presenting{z-index:3}
+html[data-call-mode=mini] #root #reunioes .video-room .video-tile.presenting :is(.meet-tile-name,.meet-tile-status){display:none}
+html[data-call-mode=mini] #root #reunioes .video-room .video-tile.presenting video{object-fit:contain}
+html[data-call-mode=mini] #root #reunioes .video-room .video-tile>.meet-tile-name{max-width:calc(100% - 16px);font-size:var(--font-caption)}
+
+/* Informações, controles e pessoas. Uma barra, sem sobrepor a área de conversa. */
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls{
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto;gap:10px;
+ align-items:center;align-content:center;position:relative;inset:auto;height:var(--bar-height);min-height:var(--bar-height);
+ box-sizing:border-box;width:100%;max-width:none;padding:8px 14px;border:0;border-radius:0;
+ background:var(--room-base);box-shadow:none;margin:0;flex:none;transform:none;z-index:8;color:var(--surface);
+ transition:opacity .16s ease,transform .16s ease
+}
+#root #reunioes .video-room .meet-dock-left{display:flex;min-width:0;align-items:center;justify-content:flex-start;gap:12px;max-width:100%;color:var(--surface);font:var(--room-medium,500) 14px/1.4 var(--font-family)}
+#root #reunioes .video-room .meet-dock-sep{color:var(--room-raised)}
+#root #reunioes .video-room .meet-dock-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--surface)}
+#root #reunioes .video-room .meet-dock-clock{font-size:var(--font-body);font-variant-numeric:tabular-nums}
+html:root body #root #reunioes .video-room .video-controls :is(.video-primary-controls,.video-secondary-controls){
+ display:flex;flex-flow:row nowrap;gap:8px;align-items:center;justify-content:center;position:static;
+ margin:0;padding:0;min-height:0;max-width:100%;background:var(--tom-transparente);border:0;box-shadow:none;overflow:visible
+}
+html:root body #root #reunioes .video-room .video-controls .video-secondary-controls{justify-self:end;justify-content:flex-end;gap:4px}
+html:root body #root #reunioes .video-room .video-controls .call-control-pair{display:flex;min-width:0;gap:0;background:var(--tom-transparente);border:0;border-radius:0;overflow:visible;box-shadow:none;flex:none}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls :is(button,.organizer-actions>summary){
+ position:relative;inset:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;flex-shrink:0;padding:0;box-sizing:border-box;
+ color:var(--surface);background:var(--room-raised);border:0;border-radius:var(--v3-radius-circle);overflow:visible;opacity:1;
+ width:var(--p);height:var(--p);min-width:var(--p);min-height:var(--p);max-width:none;margin:0;
+ cursor:pointer;font-size:var(--type-size-zero);line-height:1;list-style:none;text-indent:0;box-shadow:none;
+ transform:none;transition:transform 150ms ease,opacity 150ms ease
+}
+#root #reunioes .video-room .video-controls .meet-hand-btn span{display:none}
+#root #reunioes .video-room .organizer-actions summary::-webkit-details-marker{display:none}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls :is(button,summary)>svg{
+ width:21px;height:21px;display:block;position:static;transform:none;flex:none;
+ opacity:1;fill:none;color:inherit;stroke:currentColor;stroke-width:1.85
+}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls :is(button,summary)::before,
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls :is(button,summary)::after{display:none}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .call-control-pair>button[aria-pressed=false]{background:var(--color-red);color:var(--surface)}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .call-control-pair button.call-quick-settings{display:none}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .video-primary-controls .leave-call{
+ color:var(--surface);background:var(--color-red);width:56px;min-width:56px;border-radius:var(--radius-pill)
+}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .video-primary-controls .leave-call>svg{width:24px;height:24px}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .video-secondary-controls :is(button,summary){background:var(--tom-transparente)}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .video-secondary-controls .people-toggle{font:var(--weight-semibold) 14px/1 var(--font-family);min-width:var(--p);width:auto;padding:0 7px;gap:6px;border-radius:var(--radius-pill)}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .video-secondary-controls .call-settings-trigger,
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls button[hidden]{display:none}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls :is(.meet-ctrl-btn,.people-toggle,.share-screen,.organizer-actions>summary):is([aria-pressed=true],[aria-expanded=true]),
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .organizer-actions[open] summary{background:var(--room-tint);color:var(--navy)}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .organizer-actions{position:relative;display:block;flex:none;color:var(--surface);margin:0;overflow:visible}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls .organizer-actions .end-call{
+ position:absolute;z-index:10;inset:auto 0 calc(100% + 8px) auto;min-height:48px;
+ min-width:180px;width:auto;height:auto;padding:10px 14px;color:var(--color-red);background:var(--surface);
+ line-height:1.3;font:var(--weight-semibold) 14px/1.4 var(--font-family);border-radius:var(--radius);white-space:nowrap
+}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls :is(button,summary):hover{box-shadow:inset 0 0 0 2px var(--room-tint)}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls :is(button,summary):active{transform:scale(.94)}
+html:root body #root #reunioes .meeting-workspace .video-room .video-controls button:disabled{opacity:.6;cursor:wait}
+#root #reunioes .video-room .meet-chat-btn .meet-chat-badge:not([hidden]){
+ position:absolute;inset:-4px -3px auto auto;display:grid;place-items:center;border-radius:var(--panel-lg);
+ min-width:21px;height:21px;padding:0 5px;width:max-content;background:var(--yellow);color:var(--navy);border:2px solid var(--room-base);
+ font:var(--weight-bold) 13px/1 var(--font-family);font-variant-numeric:tabular-nums;z-index:2;box-sizing:border-box
+}
+#root #reunioes .video-room .meet-chat-badge[hidden]{display:none}
+#root #reunioes .video-room .room-tip:not([hidden]){position:absolute;z-index:17;background:var(--navy);border:1px solid var(--room-raised);color:var(--surface);border-radius:var(--radius-control);padding:7px 10px;font:var(--room-medium,500) 13px/1.35 var(--font-family);pointer-events:none;max-width:min(280px,85%);overflow-wrap:anywhere}
+#root #reunioes .video-room[data-inactive]{cursor:none}
+html:root body #root #reunioes .meeting-workspace .video-room[data-inactive] .video-controls{opacity:0;pointer-events:none;transform:translateY(5px)}
+html:root body #root #reunioes .meeting-workspace .video-room[data-inactive]:has(.call-settings-dialog[open]) .video-controls{opacity:1;pointer-events:auto;transform:none}
+@media(min-width:1201px) and (hover:hover) and (pointer:fine){
+ html:root body #root #reunioes .meeting-workspace .video-room .video-controls .call-control-pair button.call-quick-settings{
+  display:flex;background:var(--room-raised);font-size:var(--font-field);width:32px;min-width:32px;margin-left:2px;
+  border-radius:0 var(--radius-pill) var(--radius-pill) 0;padding-right:4px;padding-top:4px}
+ html:root body #root #reunioes .meeting-workspace .video-room .video-controls .call-control-pair:has(.call-quick-settings) button:first-child{border-radius:var(--radius-pill) 0 0 var(--radius-pill);padding-left:3px;width:46px}
+}
+@media(max-width:1040px){
+ html:root body #root #reunioes .meeting-workspace .video-room .video-controls{grid-template-columns:minmax(0,1fr) auto auto;padding-inline:8px}
+ html:root body #root #reunioes .meeting-workspace .video-room .video-controls :is(.video-primary-controls,.video-secondary-controls){gap:6px}
+}
+@media(max-width:815px),(max-height:500px){
+ html:root body #root #reunioes .meeting-workspace:not([hidden]){--bar-height:60px}
+ #root #reunioes .video-room .meet-dock-left{display:none}
+ html:root body #root #reunioes .meeting-workspace .video-room .video-controls{grid-template-columns:auto auto;justify-content:center;gap:18px;padding:4px 6px;min-height:60px;height:60px}
+}
+@media(max-width:609px){
+ html:root body #root #reunioes .meeting-workspace:not([hidden]){--bar-height:calc(112px + env(safe-area-inset-bottom))}
+ html:root body #root #reunioes .meeting-workspace .video-room .video-controls{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;justify-content:center;gap:4px;
+  height:calc(112px + env(safe-area-inset-bottom));min-height:calc(112px + env(safe-area-inset-bottom));padding:6px 4px calc(6px + env(safe-area-inset-bottom))
+ }
+ html:root body #root #reunioes .video-room .video-controls .video-secondary-controls{justify-self:center}
+ html:root body #root #reunioes .meeting-workspace .video-room .video-controls .video-primary-controls{gap:clamp(3px,calc(6vw - 16px),12px)}
+}
+@media(max-width:349px){
+ html:root body #root #reunioes .meeting-workspace .video-room .video-controls .video-primary-controls{gap:2px}
+}
+
+/* A apresentação fica fixa durante a paginação das câmeras. */
+#root #reunioes .video-grid .room-pages{gap:8px;height:46px;white-space:nowrap;container-type:inline-size;max-width:100%;box-sizing:border-box}
+#root #reunioes .video-grid .room-pages .room-jump{
+ flex:none;color:var(--surface);background:var(--room-plane);border:1px solid var(--room-raised);
+ border-radius:var(--radius-pill);padding:6px 8px;width:auto;min-width:82px;max-width:102px;min-height:44px;box-sizing:border-box;
+ font:var(--weight-semibold) 16px/1.25 var(--font-family);cursor:pointer;text-align:center;color-scheme:dark
+}
+#root #reunioes .video-grid .room-pages .room-rest{color:var(--room-tint);min-width:30px;text-align:center}
+#root #reunioes .video-room .video-grid .room-pages button.room-speaker{
+ position:absolute;inset:auto 4px auto auto;display:flex;padding:6px 12px;max-width:min(28%,190px);width:max-content;
+ background:var(--blue);border-radius:var(--radius-pill);z-index:2
+}
+#root #reunioes .room-pages .room-speaker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#root #reunioes .video-room[data-call-layout=focus] .video-grid[data-screen=true] .room-pages{display:none}
+html:root body #root #reunioes .video-room[data-call-layout=focus] .video-content .call-stage-split>.video-grid[data-screen=true]:has(.room-pages){padding:0}
+@container(max-width:590px){
+ #root #reunioes .room-pages button.room-speaker span{display:none}
+ #root #reunioes .video-room .video-grid .room-pages button.room-speaker{padding:0;width:44px}
+}
+@container(max-width:345px){
+ #root #reunioes .room-pages .room-rest{display:none}
+}
+@container (height < 96px) {
+ #root #reunioes .video-grid .video-tile>.room-tile-menu{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;inset:0;width:100%;height:100%;max-height:none;padding:0}
+ #root #reunioes .video-grid .video-tile>.room-tile-menu button{font-size:var(--type-size-zero);flex:0 0 44px;padding:0}
+ #root #reunioes .video-grid .video-tile>.room-tile-menu button svg{display:block}
+}
+
+/* Painéis de sessão. Uma superfície clara, com o cabeçalho e o compositor sempre visíveis. */
+html:root body #root #reunioes .video-room .call-stage-split>:is(.people-panel,.meet-side-drawer:not([hidden])){
+ display:flex;flex:0 0 var(--panel);flex-direction:column;align-self:stretch;align-items:stretch;gap:0;
+ width:var(--panel);min-width:0;min-height:0;height:100%;max-width:none;max-height:none;
+ position:relative;inset:auto;transform:none;background:var(--surface);color:var(--text);
+ border-radius:var(--radius-control);box-sizing:border-box;margin:0;padding:0;border:0;box-shadow:none;overflow:hidden;z-index:7;
+ animation:h-panel 250ms cubic-bezier(.2,.65,.28,1) both;text-align:left;font:var(--weight-regular) 15px/1.45 var(--font-family)
+}
+#root #reunioes .video-room .meet-side-drawer[hidden]{display:none}
+#root #reunioes .video-room .call-stage-split :is(.meet-drawer-header,.people-panel>header){display:flex;align-items:center;justify-content:space-between;flex:none;min-height:58px;gap:8px;background:var(--surface);padding:6px 10px 6px 18px;border-bottom:1px solid var(--color-line);box-sizing:border-box}
+#root #reunioes .video-room .call-stage-split :is(.meet-drawer-header,.people-panel>header) h3{
+ font:var(--weight-semibold) 17px/1.25 var(--font-family);letter-spacing:normal;margin:0;color:var(--navy);text-transform:none;text-align:start
+}
+#root #reunioes .video-room .call-stage-split :is(.meet-drawer-close,.people-panel header button,.people-panel button.people-pin,.meet-chat-form button){
+ display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;position:static;inset:auto;
+ border:0;border-radius:var(--v3-radius-circle);background:var(--color-bg);color:var(--navy);box-shadow:none;flex:none;
+ text-indent:0;transition:transform .15s ease;transform:none;padding:0;margin:0;cursor:pointer
+}
+#root #reunioes .video-room .call-stage-split :is(.meet-drawer-close,.people-panel button,.meet-chat-form button) svg{display:block;fill:none;stroke:currentColor;width:20px;height:20px;position:static}
+#root #reunioes .video-room .call-stage-split :is(.meet-drawer-close,.people-panel header button,.people-panel button.people-pin):hover{background:var(--color-blue-soft);color:var(--blue)}
+#root #reunioes .video-room .call-stage-split .people-panel button.people-pin[aria-pressed=true]{background:var(--blue);color:var(--surface)}
+#root #reunioes .video-room .call-stage-split .people-panel input[type=search],#root #reunioes .video-room .meet-chat-form input{
+ height:46px;min-height:46px;box-sizing:border-box;padding:10px 14px;background:var(--color-bg);color:var(--text);
+ min-width:0;max-width:none;border:1px solid var(--color-line);box-shadow:none;border-radius:var(--radius-pill);
+ font:var(--weight-regular) 16px/1.25 var(--font-family);margin:0;overflow:hidden
+}
+#root #reunioes .video-room .call-stage-split input::placeholder{color:var(--color-muted)}
+#root #reunioes .video-room .call-stage-split .people-panel input[type=search]{margin:12px;flex:none;width:calc(100% - 24px)}
+#root #reunioes .video-room .call-stage-split :is(.people-panel ul,.meet-drawer-body){
+ display:flex;flex:1 1 0;flex-direction:column;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px 16px;
+ gap:12px;list-style:none;margin:0;scrollbar-width:thin;box-sizing:border-box
+}
+#root #reunioes .video-room .call-stage-split .people-panel ul{gap:0;padding:0 12px 10px}
+#root #reunioes .video-room .call-stage-split .people-panel li{
+ display:flex;align-items:center;gap:8px;padding:12px 0;min-height:56px;height:auto;flex:none;
+ border-bottom:1px solid var(--color-line);border-radius:0;background:var(--tom-transparente)
+}
+#root #reunioes .video-room .people-panel .people-initial{
+ display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:var(--v3-radius-circle);color:var(--navy);background:var(--yellow);font:var(--weight-semibold) 16px/1 var(--font-family)
+}
+#root #reunioes .video-room .people-panel li:nth-child(2n) .people-initial{background:var(--navy);color:var(--surface)}
+#root #reunioes .video-room .people-panel .people-name{min-width:0;flex:1 1 auto;gap:4px;overflow-wrap:anywhere;text-align:left}
+#root #reunioes .video-room .people-panel .people-name strong{font:var(--weight-semibold) 15px/1.35 var(--font-family);color:var(--text);white-space:normal;display:block}
+#root #reunioes .video-room .people-panel .people-name small{color:var(--color-muted);font-size:var(--font-support);white-space:normal}
+#root #reunioes .video-room .people-panel .people-name [data-hand-order]{display:flex;align-items:center;gap:6px;color:var(--blue);font:var(--weight-semibold) 13px/1.35 var(--font-family)}
+#root #reunioes .video-room .people-panel .people-name [data-hand-order] svg{width:16px;height:16px;flex:none}
+#root #reunioes .video-room .meet-details-box{display:flex;flex:none;flex-direction:column;align-items:stretch;background:var(--color-bg);gap:10px;padding:16px;border:1px solid var(--color-line);border-radius:var(--radius);color:var(--text);font:var(--weight-regular) 15px/1.45 var(--font-family);overflow-wrap:anywhere}
+#root #reunioes .video-room .meet-details-box strong{color:var(--navy);font-size:var(--font-field)}
+#root #reunioes .video-room .meet-details-box code{white-space:normal;overflow-wrap:anywhere;font-size:var(--room-text,14px);color:var(--blue)}
+#root #reunioes .video-room .meet-details-copy,#root #reunioes .video-room .people-panel>button{
+ display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;height:auto;padding:8px 12px;
+ cursor:pointer;background:var(--blue);color:var(--surface);border:0;border-radius:var(--radius);font:var(--weight-semibold) 14px/1.35 var(--font-family)
+}
+#root #reunioes .video-room .meet-details-copy svg {width:18px;height:18px;flex:none;color:inherit;fill:none}
+#root #reunioes .video-room .people-panel>button{margin:10px}
+#root #reunioes .video-room .meet-chat-notice{
+ background:var(--color-blue-soft);padding:12px 14px;color:var(--navy);border-radius:var(--radius);
+ font:var(--weight-regular) 14px/1.45 var(--font-family);margin:0;flex:none;text-align:left
+}
+#root #reunioes .video-room .meet-chat-list{display:flex;flex:none;gap:0;flex-direction:column;min-height:0;max-height:none;overflow:visible;width:100%;background:none}
+#root #reunioes .video-room .meet-chat-item{display:flex;flex-direction:column;gap:4px;padding:10px 2px;border:0;border-bottom:1px solid var(--color-line);background:none;border-radius:0;color:var(--text);animation:h-appear 150ms ease both}
+#root #reunioes .video-room .meet-chat-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--color-muted);font:var(--weight-regular) 13px/1.35 var(--font-family)}
+#root #reunioes .video-room .meet-chat-meta strong{color:var(--navy);font:var(--weight-semibold) 15px/1.4 var(--font-family);overflow-wrap:anywhere}
+#root #reunioes .video-room .meet-chat-text{font:var(--weight-regular) 15px/1.48 var(--font-family);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}
+#root #reunioes .video-room .meet-chat-form{
+ display:flex;flex:none;margin:0;width:100%;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;
+ border:0;border-top:1px solid var(--color-line);background:var(--surface);padding:12px;min-width:0;z-index:1;position:static
+}
+#root #reunioes .video-room .meet-chat-form input{flex:1 1 0;width:auto}
+#root #reunioes .video-room .call-stage-split .meet-chat-form button{background:var(--blue);color:var(--surface)}
+@media(max-width:760px),(max-height:500px){
+ html:root body #root #reunioes .meeting-workspace:has(.people-panel,.meet-side-drawer:not([hidden])) :is(.video-controls,.meeting-work-head){display:none}
+ html:root body #root #reunioes .meeting-workspace .video-room:has(.people-panel,.meet-side-drawer:not([hidden])) .video-controls{display:none}
+ html:root body #root #reunioes .video-room .call-stage-split>:is(.people-panel,.meet-side-drawer:not([hidden])){
+   position:fixed;inset:0;width:100%;height:100%;min-height:0;padding:max(0px,env(safe-area-inset-top)) max(0px,env(safe-area-inset-right)) max(0px,env(safe-area-inset-bottom)) max(0px,env(safe-area-inset-left));
+   border-radius:0;z-index:35;margin:0;transform:none
+ }
+}
+@media(max-height:400px){
+ #root #reunioes .video-room .call-stage-split :is(.meet-drawer-header,.people-panel>header){min-height:46px;padding:1px 8px}
+ #root #reunioes .video-room .meet-chat-form{padding:6px 8px}
+ #root #reunioes .video-room .people-panel input[type=search]{margin-block:5px}
+}
+
+/* Preferências, reações e mensagens breves. */
+#root #reunioes .meeting-workspace .video-room .meet-more-menu:not([hidden]),
+#root #reunioes .meeting-workspace .video-room .meet-reactions-tray:not([hidden]){
+ display:flex;position:absolute;inset:auto 50% calc(var(--bar-height) + 4px) auto;z-index:16;
+ width:min(344px,calc(100% - 24px));max-width:none;height:auto;min-width:0;min-height:0;
+ max-height:calc(100% - var(--bar-height) - 18px);padding:12px;gap:4px;
+ box-sizing:border-box;flex-direction:column;justify-content:flex-start;
+ overflow:auto;overscroll-behavior:contain;border-radius:var(--panel-lg);transform:translateX(50%);
+ background:var(--surface);color:var(--text);border:1px solid var(--color-line-strong);
+ box-shadow:0 10px 32px rgb(var(--color-navy-rgb)/.2);animation:h-appear .15s ease both
+}
+#root #reunioes .video-room .meet-more-section{color:var(--color-muted);font:var(--weight-semibold) 13px/1.35 var(--font-family);letter-spacing:normal;padding:6px 8px;margin:0;text-transform:none}
+#root #reunioes .video-room .meet-layout-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;flex:none;padding:0 0 6px}
+html:root body #root #reunioes .video-room .meet-more-menu button{
+ display:flex;position:static;flex:none;align-items:center;justify-content:flex-start;gap:10px;overflow:visible;text-indent:0;
+ color:var(--navy);background:var(--surface);border:0;border-radius:var(--radius-control);box-shadow:none;
+ font:var(--room-medium,500) 15px/1.3 var(--font-family);min-height:44px;height:auto;min-width:0;max-width:none;width:100%;
+ padding:10px 12px;white-space:normal;text-align:left;cursor:pointer
+}
+html:root body #root #reunioes .video-room .meet-layout-grid button{justify-content:center;background:var(--color-bg);font-size:var(--room-text,14px);text-align:center;padding:9px}
+html:root body #root #reunioes .video-room .meet-more-menu button:hover{background:var(--color-blue-soft)}
+html:root body #root #reunioes .video-room .meet-more-menu button[aria-pressed=true]{color:var(--surface);background:var(--blue)}
+#root #reunioes .video-room .meet-more-menu button svg{fill:none;stroke:currentColor;width:18px;height:18px;flex:none}
+#root #reunioes .video-room .meet-more-menu button:focus-visible{outline:2px solid var(--navy);outline-offset:-3px}
+#root #reunioes .meeting-workspace .video-room .meet-reactions-tray:not([hidden]){
+ width:max-content;max-width:calc(100% - 12px);padding:6px;flex-direction:row;align-items:center;justify-content:center;gap:2px;border-radius:var(--radius-pill)
+}
+#root #reunioes .video-room .meet-reactions-tray button{width:44px;min-width:44px;height:44px;min-height:44px;border-radius:var(--v3-radius-circle);background:var(--surface);border:0;font-size:var(--room-type-22px,22px);padding:0;transition:transform .14s ease}
+#root #reunioes .video-room .meet-reactions-tray button:hover{background:var(--color-bg);transform:scale(1.12)}
+/* A área de reações ocupa o vídeo, inclusive no modo compacto. */
+#root #reunioes .video-room .meet-reactions-stage{
+ position:absolute;inset:0;width:auto;height:auto;display:block;overflow:hidden;pointer-events:none;z-index:9;
+ --reaction-rise:clamp(16px,25vh,230px);--reaction-size:clamp(40px,4vw,64px);
+}
+#root #reunioes .video-room .meet-reaction-bubble{
+ position:absolute;display:grid;place-items:center;inset:auto auto clamp(8px,6vh,64px) calc(4% + var(--reaction-slot,0) * (var(--reaction-size) + 14px));
+ margin:0;padding:0;width:1.35em;height:1.35em;border-radius:var(--radius-pill);border:0;background:none;color:var(--surface);
+ animation:h-reaction 2.8s ease-out both;opacity:1;font-size:var(--reaction-size);
+ line-height:1;font-family:var(--emoji-family,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif);
+ filter:drop-shadow(0 3px 4px rgb(var(--color-navy-rgb)/.4));box-shadow:none;
+}
+html[data-call-mode=mini] #root #reunioes .video-room .meet-reactions-stage{
+ display:block;--reaction-size:26px;--reaction-rise:clamp(22px,30vh,70px)
+}
+html[data-call-mode=mini] #root #reunioes .video-room .meet-reaction-bubble{bottom:6px}
+@media(max-height:350px){#root #reunioes .video-room .meet-reactions-stage{--reaction-rise:clamp(14px,9vh,34px)}}
+@media(prefers-reduced-motion:reduce){#root #reunioes .video-room .meet-reaction-bubble{bottom:15%;animation:none}}
+#root #reunioes .video-room .meet-toast:not([hidden]){
+ position:absolute;inset:auto auto calc(var(--bar-height) + 12px) 16px;display:block;pointer-events:none;z-index:18;
+ max-width:min(310px,calc(100% - 32px));box-sizing:border-box;margin:0;text-align:left;
+ background:var(--navy);color:var(--surface);box-shadow:0 6px 18px rgb(var(--color-navy-rgb)/.2);
+ font:var(--room-medium,500) 14px/1.4 var(--font-family);border:1px solid var(--room-raised);border-radius:var(--radius);
+ padding:11px 16px;animation:h-toast 4s ease both;transform:none;overflow-wrap:anywhere
+}
+#root #reunioes .video-room .meet-captions-bar:not([hidden]){min-height:42px;padding:8px 14px;border-radius:var(--radius-control);background:var(--room-base);color:var(--surface);gap:4px;max-width:92%;overflow-wrap:anywhere}
+#root #reunioes .meet-captions-bar .meet-caption-status,#root #reunioes .meet-captions-bar .meet-captions-speaker{color:var(--room-tint)}
+#root #reunioes .video-room .meet-captions-bar .meet-captions-text{color:var(--surface)}
+#root #reunioes .video-room :is(.meet-captions-bar,.meet-toast,.meet-reactions-tray,.meet-more-menu,.room-tip)[hidden]{display:none}
+@media(max-width:815px),(max-height:500px){
+ html:root body #root #reunioes .meeting-workspace:not([hidden]){--bar-height:60px}
+}
+@media(max-width:609px){
+ html:root body #root #reunioes .meeting-workspace:not([hidden]){--bar-height:calc(112px + env(safe-area-inset-bottom))}
+}
+@media(max-height:520px){
+ #root #reunioes .meeting-workspace .video-room .meet-more-menu:not([hidden]){inset:6px 50% 6px auto;max-height:none}
+ #root #reunioes .video-room .meet-toast:not([hidden]){bottom:calc(var(--bar-height) + 4px)}
+}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .call-stage-split>:is(.people-panel,.meet-side-drawer,.meet-side-drawer:not([hidden])),
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room :is(.video-controls,.meet-more-menu:not([hidden]),.meet-reactions-tray:not([hidden]),.meet-toast:not([hidden]),.meet-captions-bar:not([hidden]),.room-pages,.room-tile-more,.room-shrink,.room-tile-menu,.room-pin-on){display:none}
+html[data-call-mode=mini]:root body #root #reunioes .meeting-workspace .video-room .video-content .call-stage-split>.video-grid:has(.room-pages){padding:0}
+@keyframes h-appear{from{opacity:0}to{opacity:1}}
+@keyframes h-voice{from{transform:scaleY(.24)}to{transform:scaleY(1)}}
+@keyframes h-voice-edge{from{opacity:.74}to{opacity:1}}
+@keyframes h-hand{from{opacity:0;transform:scale(.74)}to{opacity:1;transform:scale(1)}}
+@keyframes h-panel{from{opacity:.12;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes h-toast{0%{opacity:0;transform:translateX(-14px)}6%,93%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(-8px)}}
+@keyframes h-reaction{0%{transform:translateY(0) scale(.76);opacity:0}10%{transform:translateY(-8px);opacity:1}74%{opacity:1}100%{transform:translateY(calc(-1 * var(--reaction-rise))) scale(.97);opacity:0}}
+#root #reunioes .meeting-workspace .video-room .video-content .call-stage-split{animation:h-appear .3s ease both}
+
+
+/* Ajustes de áudio e vídeo, fora da barra que é recolhida por inatividade. */
+#root #reunioes .video-room .meet-chat-form{flex-wrap:wrap;row-gap:4px}
+#root #reunioes .video-room .meet-chat-form small.room-count{color:var(--color-muted);font-size:var(--font-support);flex:1 0 100%;text-align:right}
+#root #reunioes .video-room .call-settings-dialog[open]{
+ display:flex;flex-direction:column;position:fixed;inset:0;box-sizing:border-box;margin:auto;padding:0;overflow:hidden;
+ background:var(--surface);color:var(--text);box-shadow:var(--room-shadow);border:1px solid var(--color-line-strong);
+ width:min(720px,calc(100vw - 32px));height:min(536px,calc(100dvh - 32px));max-height:none;max-width:none;
+ border-radius:var(--panel-lg);font:var(--weight-regular) 15px/1.45 var(--font-family);text-align:left;animation:h-appear .18s ease both
+}
+#root #reunioes .video-room .call-settings-dialog::backdrop{background:rgb(var(--color-navy-rgb)/.56)}
+#root #reunioes .video-room .call-settings-dialog *{box-sizing:border-box}
+#root #reunioes .video-room .call-settings-dialog>header{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:8px 16px;background:var(--surface);flex:none;border-bottom:1px solid var(--color-line);gap:8px}
+#root #reunioes .video-room .call-settings-dialog>header h2{font:var(--weight-semibold) 18px/1.3 var(--font-family);color:var(--navy);margin:0;text-align:start}
+#root #reunioes .video-room .call-settings-dialog .call-settings-body{display:grid;grid-template-columns:186px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;flex:1 1 0;width:100%;min-width:0;min-height:0;padding:0;overflow:hidden}
+#root #reunioes .video-room .call-settings-dialog .call-settings-tabs{
+ display:flex;flex-direction:column;gap:6px;align-items:stretch;overflow:auto;min-width:0;min-height:0;max-width:100%;
+ padding:16px 10px;background:var(--color-bg);border:0;overscroll-behavior:contain;scrollbar-width:thin
+}
+#root #reunioes .video-room .call-settings-dialog button{
+ display:flex;align-items:center;justify-content:center;flex:none;max-width:100%;width:auto;height:auto;min-height:44px;min-width:44px;
+ border-radius:var(--radius);padding:10px 15px;margin:0;font:var(--weight-semibold) 15px/1.35 var(--font-family);text-indent:0;text-align:center;cursor:pointer;
+ box-shadow:none;border:1px solid var(--color-line-strong);color:var(--blue);background:var(--surface);white-space:normal
+}
+#root #reunioes .video-room .call-settings-dialog button[role=tab]{text-align:left;justify-content:flex-start;white-space:nowrap;background:var(--tom-transparente);border:0;color:var(--text)}
+#root #reunioes .video-room .call-settings-dialog button:enabled:hover{background:var(--color-blue-soft);color:var(--navy)}
+#root #reunioes .video-room .call-settings-dialog button[aria-selected=true],
+#root #reunioes .video-room .call-settings-dialog button[aria-selected=true]:enabled:hover{color:var(--surface);background:var(--navy)}
+#root #reunioes .video-room .call-settings-dialog #call-settings-panel{
+ display:flex;flex-direction:column;align-items:stretch;gap:16px;min-height:0;max-height:none;min-width:0;margin:0;padding:20px;
+ overflow:auto;overscroll-behavior:contain;color:var(--text);background:var(--surface)
+}
+#root #reunioes .call-settings-dialog #call-settings-panel>*{flex:none;min-width:0;max-width:100%}
+#root #reunioes .call-settings-dialog #call-settings-panel :is(label,legend,p,strong){font:var(--room-medium,500) 15px/1.4 var(--font-family);color:var(--text);margin:0;overflow-wrap:anywhere}
+#root #reunioes .call-settings-dialog #call-settings-panel label.call-field{display:grid;gap:6px}
+#root #reunioes .call-settings-dialog #call-settings-panel :is(strong,legend){font-weight:var(--weight-semibold);color:var(--navy)}
+#root #reunioes .call-settings-dialog #call-settings-panel p[role=alert]{color:var(--color-red)}
+#root #reunioes .call-settings-dialog #call-settings-panel small{display:block;font:var(--weight-regular) 14px/1.45 var(--font-family);color:var(--color-muted)}
+#root #reunioes .call-settings-dialog #call-settings-panel select{
+ width:100%;min-height:46px;min-width:0;max-width:100%;font:var(--weight-regular) 16px/1.25 var(--font-family);border:1px solid var(--color-line-strong);
+ background:var(--surface);color:var(--text);border-radius:var(--radius-control);padding:8px
+}
+#root #reunioes .call-settings-dialog #call-settings-panel .call-layout-options{display:grid;gap:8px;border:0;padding:0;margin:0}
+#root #reunioes .call-settings-dialog #call-settings-panel .call-layout-options legend{padding:0;margin:0 0 12px}
+#root #reunioes .call-settings-dialog #call-settings-panel :is(.room-check-row,.call-layout-options label){
+ display:flex;align-items:center;min-height:46px;background:var(--color-bg);color:var(--navy);gap:12px;padding:10px 12px;border-radius:var(--radius-control);cursor:pointer
+}
+#root #reunioes .call-settings-dialog #call-settings-panel :is([type=checkbox],[type=radio]){height:20px;width:20px;flex:none;accent-color:var(--blue);margin:0}
+#root #reunioes .call-settings-dialog .room-monitor{position:relative;display:grid;place-items:center;min-height:128px;width:100%;background:var(--room-base);border-radius:var(--radius);overflow:hidden}
+#root #reunioes .call-settings-dialog #call-settings-panel .room-monitor .call-camera-off{color:var(--surface);background:none}
+#root #reunioes .call-settings-dialog .room-monitor video{display:block;width:100%;min-width:0;height:auto;max-height:176px;object-fit:contain}
+#root #reunioes .call-settings-dialog .call-level meter{display:block;width:100%}
+@media(max-width:760px),(max-height:500px){
+ #root #reunioes .video-room .call-settings-dialog[open]{height:100dvh;width:100vw;margin:0;border:0;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ #root #reunioes .video-room .call-settings-dialog>header{padding:4px 12px;min-height:54px}
+ #root #reunioes .video-room .call-settings-dialog>header h2{font-size:var(--font-field)}
+ #root #reunioes .video-room .call-settings-dialog .call-settings-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #root #reunioes .video-room .call-settings-dialog .call-settings-tabs{flex-direction:row;gap:4px;padding:6px;scrollbar-width:none}
+ #root #reunioes .video-room .call-settings-dialog .call-settings-tabs button{font-size:var(--room-text,14px);padding:8px 12px}
+ #root #reunioes .video-room .call-settings-dialog #call-settings-panel{padding:16px}
+}
+
+@media(max-width:460px){
+ #root #reunioes .video-room .call-settings-dialog .call-settings-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+ #root #reunioes .video-room .call-settings-dialog .call-settings-tabs button[role=tab]{
+   grid-column:span 2;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;justify-content:center;padding:6px 2px
+ }
+ #root #reunioes .video-room .call-settings-dialog .call-settings-tabs button[role=tab]:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(prefers-reduced-motion:reduce){
+ html:root body #root #reunioes .meeting-workspace .video-room:is(:not([hidden]),[hidden]) :is(.call-stage-split > .meet-side-drawer:not([hidden]),.people-panel,.call-settings-dialog[open],*),
+ html:root body #root #reunioes .meeting-workspace .video-room:is(:not([hidden]),[hidden]) *::before,
+ html:root body #root #reunioes .meeting-workspace .video-room:is(:not([hidden]),[hidden]) *::after{
+  transition:none;animation:none;scroll-behavior:auto
+ }
+}
+#root #reunioes .video-room:has(.room-pages) .meet-toast:not([hidden]){bottom:calc(var(--bar-height) + 62px)}
+#root #reunioes .video-room .meet-toast:not([hidden]){max-height:4.8em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:9px 12px}
+@media(max-height:420px){#root #reunioes .video-room:has(.room-pages) .meet-toast:not([hidden]){
+ top:6px;bottom:auto;max-width:min(70%,320px);max-height:3.4em;-webkit-line-clamp:1
+}}
+/* Conexão, permissões e saída. O convidado não recebe a ação de encerramento. */
+#root #reunioes .meeting-work-head button.room-end-all{
+ background:var(--color-red);color:var(--surface);border:0;font-weight:var(--weight-semibold);
+ white-space:nowrap;min-height:44px;padding-inline:14px
+}
+#root #reunioes .meeting-work-head button.room-end-all:hover{background:var(--meet-red-hover)}
+@media(max-width:510px){
+ #root #reunioes .meeting-work-head .video-header-actions{gap:5px}
+ #root #reunioes .meeting-work-head .video-header-actions button{padding-inline:7px}
+ #root #reunioes .meeting-work-head .video-header-actions:has(.room-end-all) .meet-top-meta svg{display:none}
+}
+@media(max-width:374px){
+ #root #reunioes .meeting-work-head .video-header-actions:has(.room-end-all) .meet-top-meta{display:none}
+}
+html body #root #reunioes .meeting-connecting{
+ background:var(--room-base,var(--navy));color:var(--surface);width:100%;height:100%;margin:0;min-height:0;box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:14px
+}
+html body #root #reunioes .meeting-connecting p,
+html body #root #reunioes .meeting-workspace .video-room .video-content>p[role=status],
+html body #root #reunioes .meeting-workspace>p[role=status]{
+ color:var(--surface);font:var(--weight-semibold) 16px/1.45 var(--font-family);margin:0;opacity:1;
+ display:flex;align-items:center;justify-content:center;gap:12px;max-width:38em;flex:1 0 100%
+}
+html body #root #reunioes .meeting-workspace .video-room .video-content>p[role=status]{flex:0 1 auto}
+#root #reunioes .meeting-connecting>button{
+ background:var(--surface);color:var(--navy);font:var(--weight-semibold) 15px/1.4 var(--font-family);
+ border:0;border-radius:var(--radius);min-height:44px;padding:10px 16px
+}
+#root #reunioes .meeting-workspace .video-room .video-content>p[role=status]::before{
+ content:"";width:20px;height:20px;flex:none;box-sizing:border-box;border-radius:var(--radius-pill);
+ border:3px solid var(--room-raised);border-top-color:var(--yellow);animation:h-dial .95s linear infinite
+}
+@keyframes h-dial{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#root #reunioes .meeting-workspace .video-room .video-content>p[role=status]::before{animation:none}}
+#root #reunioes .video-room .call-settings-dialog .room-grant{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+ border:1px solid var(--color-line-strong);border-radius:var(--radius);padding:12px;background:var(--color-bg)
+}
+#root #reunioes .video-room .call-settings-dialog .room-grant>div{flex:1 1 145px;min-width:0}
+#root #reunioes .video-room .call-settings-dialog .room-grant small{display:block;margin-top:4px;color:var(--text)}
+#root #reunioes .video-room .call-settings-dialog .call-permit{background:var(--blue);color:var(--surface);border-color:var(--tom-transparente)}
+#root #reunioes .video-room .call-settings-dialog .call-permit:enabled:hover{background:var(--navy);color:var(--surface)}
+@media(max-width:490px){#root #reunioes .video-room .call-settings-dialog .call-permit{flex:1 0 100%}}
+
+/* Entrada, convites e histórico das salas do Portal */
+#root #reunioes .meeting-work-head button.room-end-all span{margin-inline-start:4px}
+@media(max-width:700px){#root #reunioes .meeting-work-head button.room-end-all span{display:none}}
+#root #reunioes .call-stage-split{position:relative}
+#root #reunioes :is(.room-ask-notice,.room-history-launch,.room-close-now){
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:auto;height:auto;
+ border:1px solid var(--color-line);border-radius:var(--radius-control);padding:8px 14px;
+ background:var(--surface);color:var(--blue);font:var(--weight-semibold) 14px/1.35 var(--font-family);text-align:center;
+ cursor:pointer;white-space:normal;box-shadow:none
+}
+#root #reunioes .meeting-card .meet-actions .room-close-now{color:var(--color-red);border-color:color-mix(in srgb,var(--color-red) 40%,var(--surface))}
+#root #reunioes .meeting-card .meet-actions .room-close-now:hover{color:var(--surface);background:var(--color-red)}
+#root #reunioes .room-history-launch{justify-self:start;margin-block:0 12px}
+#root #reunioes .room-history-launch:hover{background:var(--color-bg)}
+html:root body #root #reunioes .video-room .call-stage-split .room-ask-notice{
+ position:absolute;z-index:6;top:10px;right:10px;display:flex;justify-content:space-between;max-width:min(425px,calc(100% - 20px));
+ padding:9px 12px;color:var(--navy);background:var(--surface);border:1px solid var(--color-line);
+ box-shadow:var(--room-shadow);border-radius:var(--radius-control);gap:12px;text-align:left
+}
+#root #reunioes .room-ask-notice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#root #reunioes .room-ask-notice strong{white-space:nowrap;color:var(--blue)}
+html:root body #root #reunioes .call-stage-split .people-panel:has(.room-invite-tools){overflow:auto;overscroll-behavior:contain}
+html:root body #root #reunioes .call-stage-split .people-panel:has(.room-invite-tools) ul{min-height:85px}
+#root #reunioes .people-panel .room-invite-tools{display:flex;flex-direction:column;gap:6px;flex:none;padding:12px 14px 8px}
+#root #reunioes .people-panel :is(.room-invite-tools,.room-ask-queue) p{font:var(--weight-regular) 13px/1.42 var(--font-family);color:var(--color-muted);text-align:left;margin:0}
+#root #reunioes .people-panel .room-invite-tools input{width:100%;min-height:44px;color:var(--navy);background:var(--surface);border:1px solid var(--color-line);border-radius:var(--radius-control);padding:6px;font-size:var(--font-field)}
+html:root body #root #reunioes .video-room .people-panel :is(.room-invite-copy,.room-people-end,.room-ask-row button){
+ display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;width:auto;flex:none;
+ border:1px solid var(--color-line);border-radius:var(--radius-control);background:var(--surface);color:var(--navy);
+ font:var(--weight-semibold) 14px/1.3 var(--font-family);padding:9px;cursor:pointer;text-indent:0;white-space:normal;
+ box-shadow:none;transform:none;position:static;margin:0;height:auto;
+}
+html:root body #root #reunioes .video-room .call-stage-split .people-panel :is(button.room-invite-copy,button.room-ask-allow){
+ background:var(--blue);color:var(--surface);border-color:var(--blue)
+}
+html:root body #root #reunioes .video-room .call-stage-split .people-panel button.room-people-end{
+ color:var(--color-red);margin:8px 14px 12px
+}
+#root #reunioes .people-panel .room-ask-queue{flex:none;margin:6px 12px;border:1px solid var(--color-line);border-radius:var(--radius-control);padding:9px 10px;max-height:min(34vh,285px);min-height:98px;overflow:auto;background:var(--color-bg)}
+#root #reunioes .room-ask-queue h4{margin:0 0 6px;display:flex;justify-content:space-between;color:var(--navy);font:var(--weight-semibold) 14px/1.4 var(--font-family)}
+#root #reunioes .room-ask-queue h4 span{color:var(--blue);font-variant-numeric:tabular-nums}
+#root #reunioes .room-ask-row{padding-block:6px;display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--color-line)}
+#root #reunioes .room-ask-row strong{overflow-wrap:anywhere;line-height:1.4;color:var(--navy)}
+#root #reunioes .room-ask-row>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#root #reunioes .room-ask-row button:disabled{opacity:.65}
+@media(max-height:470px){
+ #root #reunioes .people-panel .room-ask-queue{max-height:180px}
+ #root #reunioes .people-panel:has(.room-ask-queue) .room-invite-tools{order:3}
+}
+html[data-call-mode=mini]:root body #root #reunioes .video-room .call-stage-split .room-ask-notice{
+ top:4px;right:5px;padding:5px 9px;min-height:44px;font-size:var(--font-caption);gap:5px
+}
+html[data-call-mode=mini] #root #reunioes .room-ask-notice strong{display:none}
+html:root body dialog.portal-room-history[open]{
+ display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;
+ width:min(610px,calc(100vw - 20px));height:min(710px,calc(100dvh - 32px));max-width:none;max-height:calc(100dvh - 20px);
+ border:none;border-radius:var(--radius);box-shadow:var(--room-shadow);overflow:auto;padding:18px;gap:12px;
+ box-sizing:border-box;color:var(--navy);background:var(--surface);font:var(--weight-regular) 15px/1.45 var(--font-family)
+}
+html:root body dialog.portal-room-history::backdrop{background:rgb(var(--color-navy-rgb) / .45)}
+html:root body dialog.portal-room-history :is(header,nav,footer,.rh-find,.rh-all){display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;box-sizing:border-box;padding:0;margin:0;background:none;border:none}
+html:root body dialog.portal-room-history h2{font:var(--weight-bold) 20px/1.3 var(--font-family);letter-spacing:-.3px;margin:0;color:var(--navy)}
+html:root body dialog.portal-room-history button{min-height:44px;width:auto;padding:8px 12px;border-radius:var(--radius-control);color:var(--navy);background:var(--surface);border:1px solid var(--color-line);font:var(--weight-semibold) 14px/1.35 var(--font-family);cursor:pointer}
+html:root body dialog.portal-room-history button:disabled{opacity:.6;cursor:default}
+html:root body dialog.portal-room-history nav button{flex:1}
+html:root body dialog.portal-room-history button[aria-pressed=true],html:root body dialog.portal-room-history .rh-next{background:var(--blue);color:var(--surface);border-color:var(--blue)}
+html:root body dialog.portal-room-history .rh-find input{min-width:0;flex:1;background:var(--surface);color:var(--navy);padding:8px 12px;font-size:var(--font-field);min-height:44px;border:1px solid var(--color-line);border-radius:var(--radius-control)}
+html:root body dialog.portal-room-history .rh-remove{background:var(--color-red);color:var(--surface);border-color:var(--color-red)}
+html:root body dialog.portal-room-history .rh-list{overflow:auto;flex:1;min-height:77px;overscroll-behavior:contain;border-block:1px solid var(--color-line)}
+html:root body dialog.portal-room-history .rh-list :is(label,div){display:flex;align-items:center;gap:12px;padding:12px;min-height:44px}
+html:root body dialog.portal-room-history .rh-list label{cursor:pointer}
+html:root body dialog.portal-room-history .rh-list :is(label,div)+:is(label,div){border-top:1px solid var(--color-line)}
+html:root body dialog.portal-room-history .rh-list label:has(:checked){background:var(--color-bg)}
+html:root body dialog.portal-room-history .rh-list input{accent-color:var(--blue);width:20px;height:20px;min-width:20px;min-height:20px;margin:0}
+html:root body dialog.portal-room-history .rh-list strong{display:block;color:var(--navy);overflow-wrap:anywhere}
+html:root body dialog.portal-room-history :is(.rh-all,small,.rh-info){line-height:1.45;color:var(--color-muted);font-size:var(--font-support)}
+html:root body dialog.portal-room-history .rh-info{margin:0;padding:10px;background:var(--color-bg);border-radius:var(--radius-control)}
+html:root body dialog.portal-room-history footer{justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:540px){
+ html:root body dialog.portal-room-history[open]{padding:12px;gap:8px;width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding-block:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom))}
+ html:root body dialog.portal-room-history button{font-size:var(--font-support);padding:6px 9px}
+ html:root body dialog.portal-room-history h2{font-size:var(--font-section)}
+}

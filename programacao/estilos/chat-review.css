@@ -1,0 +1,80 @@
+/* Consulta restrita. A janela não usa o cache de mensagens de Atendimentos. */
+dialog#portal-chat-review {
+ box-sizing:border-box;inset:0;margin:auto;padding:0;
+ width:min(620px,90vw);max-width:100%;height:min(740px,90dvh);max-height:100dvh;
+ border:1px solid var(--color-line);border-radius:var(--panel-lg,var(--radius));background:var(--color-surface);
+ color:var(--color-navy);box-shadow:var(--shadow);overflow:hidden;line-height:1.48;container-type:inline-size
+}
+#portal-chat-review[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+#portal-chat-review::backdrop{background:rgba(var(--color-navy-rgb),.3)}
+#portal-chat-review *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere;text-align:start}
+#portal-chat-review :is(header,footer,.rc-tools,.rc-line,#rc-query){
+ display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)
+}
+#portal-chat-review :is(header,footer){padding:var(--space-3) var(--space-4);background:var(--color-surface)}
+#portal-chat-review header{border-bottom:1px solid var(--color-line);grid-row:1}
+#portal-chat-review footer{border-top:1px solid var(--color-line);grid-row:4;justify-content:flex-end;flex-wrap:wrap}
+#portal-chat-review :is([hidden],footer:empty,.rc-tools:empty){display:none}
+#portal-chat-review .rc-body{
+ grid-row:2;min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--space-4);
+ display:block;scrollbar-gutter:stable;scroll-padding:var(--space-4)
+}
+#portal-chat-review .rc-alert{grid-row:3;max-height:22dvh;overflow:auto;color:var(--color-red);padding:var(--space-3) var(--space-4)}
+#portal-chat-review h2{font-size:var(--font-section);margin:0;flex:1;line-height:1.24;font-weight:var(--weight-bold)}
+#portal-chat-review p{margin:0 0 var(--space-3);color:var(--color-muted);white-space:pre-wrap}
+#portal-chat-review :is(article,.rc-list li){padding:var(--space-3) 0;border-bottom:1px solid var(--color-line)}
+#portal-chat-review article p{margin:var(--space-2) 0 0;color:var(--color-text)}
+#portal-chat-review :is(button,input,select,textarea,summary){
+ min-height:44px;padding:var(--space-2) var(--space-3);border:1px solid var(--color-line-strong);
+ border-radius:var(--radius-control);color:var(--color-navy);background:var(--color-surface);
+ font:inherit;line-height:1.35;max-width:100%
+}
+#portal-chat-review :is(button,summary){cursor:pointer;font-size:var(--font-support);font-weight:var(--weight-semibold);text-align:center}
+#portal-chat-review :is(input,select,textarea){width:100%;font-size:var(--font-field,var(--font-section));font-weight:var(--weight-regular);min-inline-size:0}
+#portal-chat-review :is(input,textarea)::placeholder{color:var(--color-muted)}
+#portal-chat-review :is(input[type=date],select){text-overflow:ellipsis}
+#portal-chat-review :is(.rc-open,.rc-save,.rc-close){color:var(--color-surface);border-color:var(--tom-transparente)}
+#portal-chat-review .rc-open{background:var(--color-blue)}
+#portal-chat-review .rc-save{background:var(--color-green)}
+#portal-chat-review .rc-close{background:var(--color-red)}
+#portal-chat-review button:hover{border-color:var(--color-blue)}
+#portal-chat-review :focus-visible{outline:2px solid var(--color-blue);outline-offset:2px}
+#portal-chat-review h2:focus{outline:none}
+#portal-chat-review .rc-list{list-style:none;padding:0;margin:0}
+#portal-chat-review .rc-list button{
+ display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-1) var(--space-2);
+ border:0;box-shadow:none;padding:var(--space-2);font-size:var(--font-body)
+}
+#portal-chat-review .rc-list button:hover{background:var(--color-blue-soft)}
+#portal-chat-review .rc-list button strong{grid-area:1/1}
+#portal-chat-review .rc-list button small{grid-area:2/1}
+#portal-chat-review .rc-list .rc-state{grid-area:1/2/3/3;align-self:center}
+#portal-chat-review .rc-state{border-radius:var(--radius-control);font-size:var(--font-support);font-weight:var(--weight-semibold);padding:var(--space-1) var(--space-2);background:var(--color-blue-soft)}
+#portal-chat-review .rc-state[data-state=approved]{background:var(--color-green-soft);color:var(--color-green)}
+#portal-chat-review .rc-state[data-state=denied]{background:var(--color-red-soft);color:var(--color-red)}
+#portal-chat-review :is(.rc-muted,dt,small){font-size:var(--font-support);font-weight:var(--weight-regular);color:var(--color-muted)}
+#portal-chat-review .rc-muted{padding:var(--space-4);background:var(--color-bg);border-radius:var(--radius)}
+#portal-chat-review :is(dl,dd){margin:0}
+#portal-chat-review dt{margin-top:var(--space-3)}
+#portal-chat-review dd{margin-bottom:var(--space-3);white-space:pre-wrap}
+#portal-chat-review :is(#rc-request,label,.rc-dates){display:grid;gap:var(--space-3);grid-template-columns:minmax(0,1fr);margin:0;align-items:start}
+#portal-chat-review label{gap:var(--space-1);font-weight:var(--weight-semibold)}
+#portal-chat-review .rc-dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+#portal-chat-review .rc-invalid{color:var(--color-red)}
+#portal-chat-review summary{text-align:left;margin-top:var(--space-3)}
+#portal-chat-review .rc-line{flex-wrap:wrap}
+@media(max-width:599px),(max-height:480px){
+ dialog#portal-chat-review{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ #portal-chat-review :is(header,footer){padding:var(--space-2)}
+ #portal-chat-review footer{padding-bottom:max(var(--space-2),env(safe-area-inset-bottom))}
+ #portal-chat-review :is(header,footer) button{padding-inline:var(--space-2)}
+ #portal-chat-review h2{font-size:var(--font-field,var(--font-section))}
+ #portal-chat-review footer button{flex:1}
+}
+@container(max-width:455px){
+ #portal-chat-review .rc-list button{grid-template-columns:minmax(0,1fr)}
+ #portal-chat-review .rc-list .rc-state{grid-area:3/1;justify-self:start}
+}
+@container(max-width:355px){#portal-chat-review .rc-dates{grid-template-columns:minmax(0,1fr)}}
+
+html:root.portal-embedded:not([data-wa-fullscreen]):has(#v3-atendimentos-view) body{padding-bottom:0;min-height:0}

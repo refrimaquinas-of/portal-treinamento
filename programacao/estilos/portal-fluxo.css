@@ -1,0 +1,72 @@
+/* Respostas locais. Não altera o contêiner ou a largura das telas em repouso. */
+html:root body form .pf-field-error,
+html:root body form [data-pf-limit] {
+  display:block;min-width:0;max-width:100%;grid-column:1/-1;
+  margin:var(--space-1) 0;line-height:1.35;font:inherit;font-size:var(--type-size-support);
+  color:var(--v3-red-deep);font-weight:var(--weight-semibold);white-space:normal;overflow-wrap:anywhere;
+}
+html:root body form [data-pf-limit]{font-weight:var(--weight-regular);color:var(--color-muted);text-align:end}
+html:root body form [data-pf-limit][hidden]{display:none}
+html:root body [data-pf-invalid]:is(input,textarea,select){border-color:var(--v3-red-deep)}
+html:root .pf-feedback:not(:empty) {
+  display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);color:var(--v3-red-deep);
+  overflow-wrap:anywhere;scroll-margin:var(--space-3);padding:var(--space-3);
+  background:var(--color-red-soft);border-radius:var(--radius-control,var(--space-2));text-align:start;
+}
+.pf-feedback>span {flex:1 1 15rem;min-width:0;white-space:normal}
+html:root body button.pf-action {
+  width:auto;min-height:44px;max-width:100%;padding:var(--space-2) var(--space-3);
+  color:var(--color-surface);background:var(--color-blue);border:1px solid var(--color-blue);
+  border-radius:var(--radius-control,var(--space-2));font:inherit;font-weight:var(--weight-semibold);white-space:normal;
+}
+html:root body button.pf-action:hover {text-decoration:underline}
+html:root body [data-pf-session][open]{
+  width:min(560px,96vw);max-height:96dvh;padding:var(--space-3);margin:auto;display:grid;
+  gap:var(--space-2);grid-template-rows:minmax(0,1fr) auto;box-sizing:border-box;
+}
+html:root [data-pf-session] iframe {display:block;height:min(76dvh,700px);width:100%;border:0}
+html:root .pf-page {display:grid;justify-items:center;text-align:center;gap:var(--space-2);padding:var(--space-4)}
+.pf-task-skeleton{display:grid;gap:var(--space-3);padding:var(--space-4)}
+.pf-task-skeleton::before,.pf-task-skeleton::after{content:"";display:block;height:var(--space-4);border-radius:var(--radius-inner,var(--space-1));background:var(--color-line)}
+.pf-task-skeleton::before{width:48%}.pf-task-skeleton::after{width:78%}
+
+html:root body #dialog[open] .request-detail-body>div.pf-owner{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-3);min-width:0;
+ padding-block:var(--space-2);margin:0;overflow-wrap:anywhere;color:var(--color-muted);
+ font-size:var(--type-size-support);line-height:1.4
+}
+html:root body #dialog[open] .pf-owner strong{color:var(--color-navy);font-weight:var(--weight-semibold)}
+html:root body #dialog[open] .pf-owner span{font-size:inherit}
+
+/* Estado temporário. Sem mover os filtros do Histórico nem alterar o botão de origem. */
+html:root body .pex-hub {
+ display:grid;gap:var(--space-2);position:fixed;z-index:1997;
+ inset-inline:0;margin-inline:auto;justify-content:center;pointer-events:none;
+ bottom:calc(2 * var(--space-4) + env(safe-area-inset-bottom));
+ width:fit-content;max-width:100%;
+}
+html:root body .pex-result {
+ display:grid;gap:var(--space-2);width:fit-content;min-width:min(13rem,80vw);margin-inline:auto;max-width:min(28rem,calc(100vw - 2 * var(--space-4)));
+ box-sizing:border-box;pointer-events:none;overflow-wrap:anywhere;
+ background:var(--color-surface);color:var(--color-text);border:1px solid var(--v3-track);
+ border-inline-start:var(--space-1) solid var(--color-blue);box-shadow:var(--shadow);
+ padding:var(--space-3) var(--space-4);border-radius:var(--radius);
+ font-size:var(--type-size-support);font-weight:var(--weight-semibold);line-height:1.4;
+}
+html:root body .pex-result progress {display:block;width:100%;block-size:var(--space-2);margin:0;accent-color:var(--color-blue)}
+html:root body .pex-result[data-result=error] {border-inline-start-color:var(--color-red);color:var(--v3-red-deep)}
+html:root body .pex-result[data-result=done] {border-inline-start-color:var(--color-green)}
+html:root body .pex-result[data-result=cancelled] {display:none}
+@media (max-width:932px){html:root body .pex-hub {bottom:calc(6.75rem + env(safe-area-inset-bottom));inset-inline:var(--space-4);margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){html:root body .pex-result progress{display:none}}
+html:root body>dialog#rm-queue#rm-queue[open]:modal{height:min(720px,calc(100dvh - 24px));overflow:hidden}
+html:root body>dialog#rm-queue#rm-queue[open] [data-q-list]{flex:1 1 0;min-height:min(7rem,24dvh);overflow:auto}
+@media(max-width:600px){html:root body>dialog#rm-queue#rm-queue[open]:modal{height:calc(100dvh - 24px)}}
+@media(max-height:535px){html:root body>dialog#rm-queue#rm-queue[open]:modal{overflow:auto}html:root body>dialog#rm-queue#rm-queue[open] [data-q-list]{flex:none;overflow:visible}}
+html:root body dialog.portal-sheet[open][data-mobile="false"]:not([data-cu-expanded]):has(iframe.cu-registration-frame[data-ff-wide]){width:min(1500px,93vw)!important;max-width:93vw!important}
+html:root body dialog.portal-sheet[open]:not([data-cu-expanded]) iframe.cu-registration-frame[data-ff-wide]{height:min(76dvh,calc(100dvh - 164px))}
+@media(min-width:761px){
+ html:root[data-fin-queue] body #app#app .workspace main#main:has(>#finance-service) div.portal-tab-strip.fin-types{height:auto;min-height:34px}
+ html:root[data-fin-queue] body #app#app .workspace main#main:has(>#finance-service) div.portal-tab-strip.fin-types>nav.tabs.finance-process-tabs{flex-wrap:wrap;overflow:visible;row-gap:2px}
+ html:root[data-fin-queue] body #app#app .workspace main#main:has(>#finance-service) div.portal-tab-strip.fin-types>button.icon-button.portal-tab-arrow{display:none}
+}

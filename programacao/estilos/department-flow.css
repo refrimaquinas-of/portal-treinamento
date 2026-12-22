@@ -1,0 +1,919 @@
+/* Fluxos por departamento (Kanban WIP, Sprint Scrum, Pipeline RH e Fila de Procedimentos) · Padrão V3 */
+
+/* 1. Painel colapsável Kanban e Scrum do setor (#security-tasks) */
+html:root body #security-tasks .dept-flow {
+  margin-block: var(--space-3);
+  padding: 0;
+  min-width: 0;
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-panel);
+  background: var(--v3-surface);
+  box-shadow: var(--v3-shadow-card);
+  overflow: hidden;
+}
+
+html:root body #security-tasks .dept-flow > summary.dept-flow-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  min-height: var(--control-touch);
+  padding: var(--space-3) var(--space-4);
+  background: var(--v3-surface);
+  color: var(--v3-navy);
+  font-weight: var(--v3-weight-bold);
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+html:root body #security-tasks .dept-flow > summary.dept-flow-summary::-webkit-details-marker {
+  display: none;
+}
+
+html:root body #security-tasks .dept-flow > summary.dept-flow-summary:hover {
+  background: var(--v3-search-bg);
+}
+
+html:root body #security-tasks .dept-flow[open] > summary.dept-flow-summary {
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+}
+
+html:root body #security-tasks .dept-flow-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+html:root body #security-tasks .dept-flow-title svg {
+  color: var(--v3-blue);
+  flex: none;
+}
+
+html:root body #security-tasks .dept-flow-summary-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+html:root body #security-tasks .dept-flow-chevron {
+  display: inline-grid;
+  place-items: center;
+  color: var(--v3-muted);
+  transition: transform var(--fast) ease;
+}
+
+html:root body #security-tasks .dept-flow[open] > summary .dept-flow-chevron {
+  transform: rotate(180deg);
+}
+
+html:root body #security-tasks .dept-flow-pill,
+html:root body #security-tasks .dept-flow-badge,
+html:root body #security-tasks .st-col-wip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-chip);
+  background: var(--v3-search-bg);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-small);
+  font-weight: var(--v3-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+html:root body #security-tasks .dept-flow-pill.is-sprint {
+  background: var(--v3-green-tint);
+  border-color: var(--v3-green-border);
+  color: var(--v3-green-deep);
+}
+
+html:root body #security-tasks :is(.dept-flow-pill, .dept-flow-badge, .st-col-wip)[data-wip-state="limit"] {
+  background: var(--v3-yellow-tint);
+  border-color: var(--v3-yellow-border);
+  color: var(--v3-yellow-deep);
+}
+
+html:root body #security-tasks :is(.dept-flow-pill, .dept-flow-badge, .st-col-wip)[data-wip-state="over"] {
+  background: var(--v3-red-tint);
+  border-color: var(--v3-red-border);
+  color: var(--v3-red-deep);
+}
+
+html:root body #security-tasks .dept-flow-body {
+  padding: var(--space-4);
+  background: var(--v3-search-bg);
+  display: grid;
+  gap: var(--space-3);
+}
+
+html:root body #security-tasks .dept-flow-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+html:root body #security-tasks .dept-flow-card {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: var(--space-4);
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-top: var(--space-1) solid var(--v3-blue);
+  border-radius: var(--v3-radius-panel);
+  box-shadow: var(--v3-shadow-card);
+  display: grid;
+  gap: var(--space-3);
+}
+
+html:root body #security-tasks .dept-flow-card.is-sprint {
+  border-top-color: var(--v3-green);
+}
+
+html:root body #security-tasks .dept-flow-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+html:root body #security-tasks .dept-flow-eyebrow {
+  display: block;
+  color: var(--v3-muted);
+  font-size: var(--v3-font-micro);
+  font-weight: var(--v3-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+html:root body #security-tasks .dept-flow-head h3 {
+  margin: 0;
+  color: var(--v3-navy);
+  font-size: var(--v3-font-h2);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #security-tasks .dept-flow-period {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--v3-radius-chip);
+  background: var(--v3-blue-tint);
+  border: var(--v3-border-1) solid var(--v3-blue-soft-border);
+  color: var(--v3-blue);
+  font-size: var(--v3-font-small);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+html:root body #security-tasks .dept-flow-meter {
+  height: var(--space-2);
+  width: 100%;
+  border-radius: var(--v3-radius-pill);
+  background: var(--v3-bar-track);
+  overflow: hidden;
+}
+
+html:root body #security-tasks .dept-flow-meter > i {
+  display: block;
+  height: 100%;
+  width: var(--flow-pct, 0%);
+  border-radius: var(--v3-radius-pill);
+  background: var(--v3-blue);
+  transition: width var(--medium) ease;
+}
+
+html:root body #security-tasks .dept-flow-meter[data-wip-state="limit"] > i {
+  background: var(--v3-yellow-line);
+}
+
+html:root body #security-tasks .dept-flow-meter[data-wip-state="over"] > i {
+  background: var(--v3-red);
+}
+
+html:root body #security-tasks .dept-flow-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--v3-border-1) solid var(--v3-yellow-border);
+  border-inline-start: var(--space-1) solid var(--v3-yellow-line);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-yellow-tint);
+  color: var(--v3-yellow-deep);
+  font-size: var(--v3-font-small);
+}
+
+html:root body #security-tasks .dept-flow-alert.is-over {
+  border-color: var(--v3-red-border);
+  border-inline-start-color: var(--v3-red);
+  background: var(--v3-red-tint);
+  color: var(--v3-red-deep);
+}
+
+html:root body #security-tasks .dept-flow-alert > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+html:root body #security-tasks .dept-flow-alert strong,
+html:root body #security-tasks .dept-flow-alert span {
+  display: block;
+}
+
+html:root body #security-tasks .dept-flow-metric {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: var(--v3-border-1) solid var(--v3-blue-soft-border);
+  border-radius: var(--v3-radius-card);
+  background: var(--v3-blue-tint);
+}
+
+html:root body #security-tasks .dept-flow-metric-label {
+  color: var(--v3-blue);
+  font-size: var(--v3-font-micro);
+  font-weight: var(--v3-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+html:root body #security-tasks .dept-flow-metric strong {
+  color: var(--v3-navy);
+  font-size: var(--v3-font-h2);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #security-tasks .dept-flow-metric small {
+  color: var(--v3-muted);
+  font-size: var(--v3-font-small);
+}
+
+html:root body #security-tasks .dept-flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+html:root body #security-tasks .dept-flow-goal {
+  margin: 0;
+  color: var(--v3-navy);
+  font-size: var(--v3-font-card);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #security-tasks .dept-flow-progress {
+  display: grid;
+  gap: var(--space-1);
+}
+
+html:root body #security-tasks .dept-flow-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--v3-font-small);
+  color: var(--v3-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+html:root body #security-tasks .dept-flow-progress-top strong {
+  color: var(--v3-navy);
+}
+
+html:root body #security-tasks .dept-flow-progress-bar {
+  display: flex;
+  height: var(--space-2);
+  width: 100%;
+  border-radius: var(--v3-radius-pill);
+  background: var(--v3-bar-track);
+  overflow: hidden;
+}
+
+html:root body #security-tasks .dept-flow-progress-bar > .is-done {
+  width: var(--seg-done, 0%);
+  background: var(--v3-green);
+}
+
+html:root body #security-tasks .dept-flow-progress-bar > .is-doing {
+  width: var(--seg-doing, 0%);
+  background: var(--v3-blue);
+}
+
+html:root body #security-tasks .dept-flow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--v3-font-small);
+  color: var(--v3-muted);
+}
+
+html:root body #security-tasks .dept-flow-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+html:root body #security-tasks .dept-flow-legend b {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--v3-radius-circle);
+  background: var(--v3-line-strong);
+}
+
+html:root body #security-tasks .dept-flow-legend span:nth-child(1) b {
+  background: var(--v3-green);
+}
+
+html:root body #security-tasks .dept-flow-legend span:nth-child(2) b {
+  background: var(--v3-blue);
+}
+
+html:root body #security-tasks .dept-flow-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+  overflow: hidden;
+}
+
+html:root body #security-tasks .dept-flow-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+}
+
+html:root body #security-tasks .dept-flow-item:last-child {
+  border-bottom: 0;
+}
+
+html:root body #security-tasks .dept-flow-item:hover {
+  background: var(--v3-search-bg);
+}
+
+html:root body #security-tasks .dept-flow-item > button.dept-flow-item-link,
+html:root body #security-tasks .dept-flow-item > button.dept-flow-item-link[data-portal-intent] {
+  --intent-bg: var(--tom-transparente);
+  --intent-edge: var(--tom-transparente);
+  --intent-ink: var(--v3-navy);
+  min-height: var(--control-touch);
+  padding: var(--space-1) 0;
+  border: 0;
+  border-radius: var(--v3-radius-inset);
+  background: var(--tom-transparente);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-card);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+
+html:root body #security-tasks .dept-flow-item > button.dept-flow-item-link:hover {
+  color: var(--v3-blue);
+  background: var(--tom-transparente);
+}
+
+html:root body #security-tasks .dept-flow-item-remove {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--v3-font-small);
+}
+
+@media (max-width: 520px) {
+  html:root body #security-tasks .dept-flow-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html:root body #security-tasks .dept-flow-item > button.dept-flow-item-link {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+html:root body #security-tasks .dept-flow-empty,
+html:root body #security-tasks .dept-flow-hint {
+  margin: 0;
+  color: var(--v3-muted);
+  font-size: var(--v3-font-small);
+}
+
+html:root body #security-tasks .dept-flow-sub,
+html:root body #security-tasks .dept-flow-history {
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+  overflow: hidden;
+}
+
+html:root body #security-tasks :is(.dept-flow-sub, .dept-flow-history) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-touch);
+  padding: var(--space-2) var(--space-3);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-tab);
+  font-weight: var(--v3-weight-bold);
+  list-style: none;
+  cursor: pointer;
+}
+
+html:root body #security-tasks :is(.dept-flow-sub, .dept-flow-history) > summary::-webkit-details-marker {
+  display: none;
+}
+
+html:root body #security-tasks :is(.dept-flow-sub, .dept-flow-history) > summary:hover {
+  background: var(--v3-search-bg);
+}
+
+html:root body #security-tasks :is(.dept-flow-sub, .dept-flow-history)[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+html:root body #security-tasks .dept-flow form {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-top: var(--v3-border-1) solid var(--v3-line);
+  min-width: 0;
+}
+
+html:root body #security-tasks .dept-flow label {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+html:root body #security-tasks .dept-flow form :is(input, textarea) {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+html:root body #security-tasks .dept-flow-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-2);
+}
+
+html:root body #security-tasks .dept-flow-hist-list {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: var(--v3-border-1) solid var(--v3-line);
+  background: var(--v3-search-bg);
+}
+
+html:root body #security-tasks .dept-flow-hist-item {
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+  overflow: hidden;
+}
+
+html:root body #security-tasks .dept-flow-hist-item > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: var(--control-touch);
+  padding: var(--space-2) var(--space-3);
+  color: var(--v3-navy);
+  font-weight: var(--weight-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+html:root body #security-tasks .dept-flow-hist-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+html:root body #security-tasks .dept-flow-hist-item > summary small {
+  margin-inline-start: auto;
+  color: var(--v3-muted);
+  font-size: var(--v3-font-small);
+  font-variant-numeric: tabular-nums;
+}
+
+html:root body #security-tasks .dept-flow-hist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-top: var(--v3-border-1) solid var(--v3-line);
+}
+
+html:root body #security-tasks .dept-flow-hist-grid strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-small);
+}
+
+html:root body #security-tasks .dept-flow-hist-grid p {
+  margin: 0;
+  color: var(--v3-ink);
+  font-size: var(--v3-font-small);
+}
+
+/* 1.2 Pipeline ATS de Recrutamento RH e Sprint no detalhe da tarefa */
+html:root body dialog .dept-flow-task {
+  display: grid;
+  gap: var(--space-3);
+}
+
+html:root body dialog .dept-flow-task:empty {
+  display: none;
+}
+
+html:root body dialog .dept-flow-vacancy {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  background: var(--v3-search-bg);
+}
+
+html:root body dialog .dept-flow-vacancy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+html:root body dialog .dept-flow-vacancy-head strong {
+  color: var(--v3-navy);
+  font-size: var(--v3-font-card);
+}
+
+html:root body dialog .dept-flow-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 560px) {
+  html:root body dialog .dept-flow-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html:root body dialog .dept-flow-stepper li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+  color: var(--v3-muted);
+  font-size: var(--v3-font-small);
+  font-weight: var(--weight-semibold);
+}
+
+html:root body dialog .dept-flow-stepper li[data-step-state="done"] {
+  background: var(--v3-green-tint);
+  border-color: var(--v3-green-border);
+  color: var(--v3-green-deep);
+}
+
+html:root body dialog .dept-flow-stepper li[data-step-state="current"] {
+  background: var(--v3-blue-tint);
+  border-color: var(--v3-blue-border);
+  color: var(--v3-blue);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body dialog .dept-flow-step-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--v3-radius-circle);
+  background: var(--v3-track);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-micro);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body dialog .dept-flow-stepper li[data-step-state="done"] .dept-flow-step-num {
+  background: var(--v3-green);
+  color: var(--v3-surface);
+}
+
+html:root body dialog .dept-flow-stepper li[data-step-state="current"] .dept-flow-step-num {
+  background: var(--v3-blue);
+  color: var(--v3-surface);
+}
+
+html:root body dialog .dept-flow-vacancy > .st-btn {
+  justify-self: start;
+}
+
+html:root body dialog .dept-flow-sprint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+}
+
+html:root body dialog .dept-flow-sprint-row.is-linked {
+  background: var(--v3-green-tint);
+  border-color: var(--v3-green-border);
+  color: var(--v3-green-deep);
+}
+
+html:root body dialog .dept-flow-sprint-row > span {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html:root body dialog .dept-flow-sprint-row > span svg {
+  margin-top: 2px;
+}
+
+/* 2. Quadro Kanban de Tarefas (#security-tasks .st-board) */
+html:root body #security-tasks .st-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  html:root body #security-tasks .st-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+html:root body #security-tasks .st-column {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--v3-search-bg);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-top: var(--space-1) solid var(--v3-blue);
+  border-radius: var(--v3-radius-panel);
+  display: grid;
+  gap: var(--space-2);
+}
+
+html:root body #security-tasks .st-column[data-board-status="in_progress"] {
+  border-top-color: var(--v3-yellow-line);
+}
+
+html:root body #security-tasks .st-column > h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  color: var(--v3-navy);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #security-tasks .st-column > h3 > span {
+  padding: 2px var(--space-2);
+  border-radius: var(--v3-radius-chip);
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-small);
+}
+
+html:root body #security-tasks .st-column > h3 > .st-col-wip {
+  margin-inline-start: auto;
+}
+
+html:root body #security-tasks .st-column .st-task {
+  margin: 0;
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  box-shadow: var(--v3-shadow-card);
+  transition: border-color var(--fast) ease, box-shadow var(--fast) ease;
+}
+
+html:root body #security-tasks .st-column .st-task:hover {
+  border-color: var(--v3-blue-border);
+  background: var(--v3-surface);
+}
+
+html:root body #security-tasks .st-column .st-task[data-priority="urgent"] {
+  border-inline-start: var(--space-1) solid var(--v3-red);
+}
+
+html:root body #security-tasks .st-column .st-task[data-priority="high"] {
+  border-inline-start: var(--space-1) solid var(--v3-yellow-line);
+}
+
+html:root body #security-tasks .st-vacancy-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: var(--space-1);
+  padding: 2px var(--space-2);
+  border: var(--v3-border-1) solid var(--v3-purple-border);
+  border-radius: var(--v3-radius-chip);
+  background: var(--v3-purple-tint);
+  color: var(--v3-purple-deep);
+  font-size: var(--v3-font-micro);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #security-tasks .st-column-empty {
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  border: var(--v3-border-1) dashed var(--v3-line-strong);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+  color: var(--v3-muted);
+  text-align: center;
+  font-size: var(--v3-font-small);
+}
+
+/* 3. Fila Kanban de Procedimentos e Busca (#manual-app) */
+html:root body #manual-app .manual-queues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+html:root body #manual-app .manual-queues > button[data-queue] {
+  min-height: var(--control-touch);
+  padding: var(--space-1) var(--space-3);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-chip);
+  background: var(--v3-surface);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-tab);
+  font-weight: var(--weight-semibold);
+}
+
+html:root body #manual-app .manual-queues > button[data-queue]:hover:not([aria-pressed="true"]) {
+  background: var(--v3-blue-tint);
+  border-color: var(--v3-blue-soft-border);
+  color: var(--v3-blue);
+}
+
+html:root body #manual-app .manual-queues > button[data-queue][aria-pressed="true"] {
+  background: var(--v3-blue);
+  border-color: var(--v3-blue);
+  color: var(--v3-surface);
+  font-weight: var(--v3-weight-bold);
+  box-shadow: var(--v3-shadow-primary);
+}
+
+html:root body #manual-app label:has(> #manual-record-search) {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-small);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #manual-app #manual-record-search {
+  min-height: var(--control-touch);
+  padding: var(--space-2) var(--space-3);
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  border-radius: var(--v3-radius-card);
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+  font-weight: var(--weight-regular);
+}
+
+html:root body #manual-app #manual-record-search:focus-visible {
+  border-color: var(--v3-blue);
+  box-shadow: var(--v3-shadow-blue-focus);
+  outline: none;
+}
+
+html:root body #manual-app .manual-flow {
+  margin-top: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  min-width: 0;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  html:root body #manual-app .manual-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+html:root body #manual-app .manual-flow > section {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--v3-search-bg);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-top: var(--space-1) solid var(--v3-blue);
+  border-radius: var(--v3-radius-panel);
+}
+
+html:root body #manual-app .manual-flow > section:nth-child(2) {
+  border-top-color: var(--v3-yellow-line);
+}
+
+html:root body #manual-app .manual-flow > section:nth-child(3) {
+  border-top-color: var(--v3-purple);
+}
+
+html:root body #manual-app .manual-flow > section > h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-tab);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #manual-app .manual-flow > section > h3::before {
+  content: "";
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--v3-radius-circle);
+  background: var(--v3-blue);
+  flex: none;
+}
+
+html:root body #manual-app .manual-flow > section:nth-child(2) > h3::before {
+  background: var(--v3-yellow-line);
+}
+
+html:root body #manual-app .manual-flow > section:nth-child(3) > h3::before {
+  background: var(--v3-purple);
+}
+
+html:root body #manual-app .manual-flow .manual-record {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  box-shadow: var(--v3-shadow-card);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: border-color var(--fast) ease, box-shadow var(--fast) ease;
+}
+
+html:root body #manual-app .manual-flow .manual-record:hover {
+  border-color: var(--v3-blue-border);
+  background: var(--v3-surface);
+}
+
+html:root body #manual-app .manual-flow .manual-record > small:last-child {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding-top: var(--space-1);
+  margin-top: var(--space-1);
+  border-top: var(--v3-border-1) dashed var(--v3-line);
+  color: var(--v3-muted);
+  font-size: var(--v3-font-small);
+}
+
+html:root body #manual-app .manual-flow > section > small {
+  padding: var(--space-4) var(--space-3);
+  border: var(--v3-border-1) dashed var(--v3-line-strong);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+  color: var(--v3-muted);
+  text-align: center;
+}

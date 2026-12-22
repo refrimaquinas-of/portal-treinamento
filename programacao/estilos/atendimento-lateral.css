@@ -1,0 +1,95 @@
+html:root body #rm-conversas{
+ position:fixed;z-index:1600;top:var(--at-top,0);right:0;bottom:auto;left:auto;
+ height:var(--at-h,100dvh);width:min(100%,clamp(440px,34vw,570px));max-width:none;
+ margin:0;padding:0;background:var(--tom-transparente);box-shadow:none;border:0;display:block;isolation:isolate;
+ font:inherit;color:var(--color-navy);--at-line:1px solid var(--color-line);--at-focus:var(--color-blue)
+}
+html:root body #rm-conversas *,html:root body #rm-conversas{box-sizing:border-box}
+html:root body #rm-conversas>section{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:100%;width:100%;padding:0;margin:0;
+ background:var(--color-surface);box-shadow:-9px 0 36px rgba(var(--color-navy-rgb),.17);border:0;border-left:var(--at-line);
+ overflow:hidden;border-radius:0;animation:rm-at-in .21s cubic-bezier(.2,.7,.15,1) both
+}
+html:root body #rm-conversas>section>header{
+ position:static;display:flex;align-items:center;gap:4px;padding:calc(4px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) 4px max(14px,env(safe-area-inset-left,0px));border-bottom:var(--at-line);background:var(--color-navy);color:var(--color-surface);margin:0
+}
+html:root body #rm-conversas>section>header strong{font-size:var(--font-field);color:inherit;flex:auto;line-height:1.25}
+html:root body #rm-conversas .rm-chat-mark{display:grid;place-items:center;color:var(--color-yellow);margin-right:6px}
+html:root body #rm-conversas button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;height:auto;line-height:1.26;margin:0;border:none;
+ color:inherit;background:var(--tom-transparente);font:inherit;font-size:var(--font-body);font-weight:var(--weight-semibold);cursor:pointer;box-shadow:none;padding:6px;border-radius:var(--radius-control)
+}
+html:root body #rm-conversas>section>header button:is(:hover,:focus-visible){background:var(--tom-base-fd3259d37)}
+html:root body #rm-conversas button:focus-visible{outline:2px solid var(--color-yellow);outline-offset:-3px}
+html:root body #rm-conversas .rm-chat-body{position:relative;min-height:0;height:100%;width:100%;overflow:hidden;isolation:isolate}
+html:root body #rm-conversas iframe[data-portal-talk-frame]{
+ display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;min-height:0;max-width:none;min-width:0;padding:0;margin:0;border:none;box-shadow:none;background:var(--color-surface)
+}
+html:root body #rm-conversas [data-state]:not([hidden]){position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;background:var(--color-surface);padding:20px;gap:12px;z-index:2}
+html:root body #rm-conversas [data-state] p{margin:0}
+html:root body #rm-conversas [data-state]:not([data-error]) span{width:28px;height:28px;border:3px solid var(--color-blue-soft);border-top-color:var(--color-blue);border-radius:var(--radius-circle);animation:rm-at-spin .8s linear infinite}
+html:root body #rm-conversas [data-warn]{color:var(--color-yellow-ink);background:var(--color-yellow-soft);font-size:var(--preserved-control-font);padding:12px;line-height:1.45}
+html:root body #rm-conversas[data-small]{height:auto;width:auto;top:auto;bottom:max(22px,env(safe-area-inset-bottom,0px));right:max(16px,env(safe-area-inset-right,0px))}
+html:root body #rm-conversas :is([data-resume],[data-retry]){padding:10px 16px;border-radius:var(--radius-pill);background:var(--color-blue);color:var(--color-surface);box-shadow:0 6px 18px rgba(var(--color-navy-rgb),.22)}
+html:root body #rm-conversas [data-resume]:hover{background:var(--color-navy)}
+html:root body #rm-conversas [data-resume] svg{color:var(--color-yellow)}
+@media(max-width:960px){
+ html:root body #rm-conversas[data-small]{bottom:calc(91px + env(safe-area-inset-bottom,0px));right:12px}
+}
+@media(max-width:760px){
+ html:root body #rm-conversas:not([data-small]){width:100%}
+ html:root body #rm-conversas>section{border-left:none}
+ html:root body #rm-conversas>section>header{padding-block:env(safe-area-inset-top,0px) 0}
+ html:root:has(#rm-conversas[aria-modal=true]),html:root body:has(#rm-conversas[aria-modal=true]){overflow:hidden;overscroll-behavior:none}
+}
+@keyframes rm-at-in{from{transform:translateX(22px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes rm-at-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html:root body #rm-conversas>section,html:root body #rm-conversas [data-state]:not([data-error]) span{animation:none}}
+html:root body #rm-conversas :is([data-state],section,button,[data-warn])[hidden]{display:none}
+html:root body #rm-conversas [data-state][data-error] span{display:none}
+
+html:root body #rm-dock{
+ position:fixed;inset:auto 18px 16px auto;padding:0;margin:0;border:0;overflow:visible;
+ background:none;color:var(--color-navy);width:max-content;height:auto;max-width:none;max-height:none;
+ font:inherit;z-index:2147483000;box-shadow:none;isolation:isolate;transform:none
+}
+html:root body #rm-dock[hidden],html:root body #rm-dock>button[hidden],html:root body #rm-dock #rm-conversas [hidden],html:root body #rm-dock #rm-conversas[data-small]{display:none}
+html:root body #rm-dock::backdrop{background:none;pointer-events:none}
+html:root body #rm-dock>button{
+ display:flex;align-items:center;gap:10px;background:var(--color-navy);color:var(--color-surface);margin:0;
+ border:none;border-radius:var(--radius-pill);padding:0 17px;min-height:48px;width:auto;cursor:pointer;
+ line-height:1.3;font-family:inherit;font-size:var(--font-field);font-weight:var(--weight-semibold);box-shadow:var(--shadow-workspace-panel)
+}
+html:root body #rm-start svg{color:var(--color-yellow);width:23px;height:23px}
+html:root body :is(#rm-start,#rm-proxy) b[hidden]{display:none}
+html:root body :is(#rm-start,#rm-proxy) b{min-width:24px;box-sizing:border-box;text-align:center;font-variant-numeric:tabular-nums;padding:3px 7px;background:var(--color-yellow);border-radius:var(--radius-pill);font-size:var(--font-body);color:var(--color-navy)}
+html:root body #rm-dock>button:hover{background:var(--color-blue)}
+html:root body #rm-dock #rm-conversas{
+ position:relative;inset:auto;width:clamp(392px,30vw,496px);height:min(720px,calc(var(--at-h,100dvh) - 40px));
+ min-width:0;min-height:0;margin:0;overflow:visible
+}
+html:root body #rm-dock #rm-conversas>section{display:flex;flex-direction:column;border-radius:var(--radius-tabbar);border:1px solid var(--color-line);box-shadow:var(--shadow-workspace-panel);transform-origin:right bottom}
+html:root body #rm-dock #rm-conversas .rm-chat-body{flex:1;height:auto}
+html:root body #rm-dock #rm-conversas :is(header,[data-mention],[data-warn]){flex:none}
+html:root body #rm-dock #rm-conversas [data-mention]{width:100%;border-radius:0;color:var(--color-blue);background:var(--color-blue-soft);border-bottom:1px solid var(--color-line)}
+html:root body #rm-dock #rm-conversas [data-mention]:hover{text-decoration:underline}
+html:root body #rm-dock #rm-conversas [data-sound][aria-pressed=true]{color:var(--color-yellow)}
+@media(prefers-reduced-motion:no-preference){
+ html:root body #rm-dock #rm-conversas>section{animation:rm-show-chat .17s ease-out}
+}
+@keyframes rm-show-chat{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:960px){html:root body #rm-dock{display:none}}
+html:root body dialog#rm-dock[data-detached]{display:none}
+html:root body dialog#rm-dock:not([hidden],[data-detached]){display:block;position:fixed;inset:auto 18px 16px auto;margin:0;padding:0;border:none;max-width:none;max-height:none;background:var(--tom-transparente);box-shadow:none}
+html:root body #rm-proxy{position:fixed;inset:auto 18px 16px auto;margin:0;background:var(--color-navy);color:var(--color-surface);display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:none;border-radius:var(--radius-pill);cursor:pointer}
+html:root body #rm-proxy svg{color:var(--color-yellow)}
+html:root body #rm-dock dialog::backdrop,html:root body dialog#rm-dock::backdrop{background:var(--tom-transparente);backdrop-filter:none}
+html:root body #rm-dock #rm-conversas :is(button,section,[data-warn],[data-state])[hidden],
+html:root body #rm-dock>button[hidden],html:root body #rm-dock[hidden]{display:none}
+@media(min-width:961px) and (max-width:1500px){
+ html:root body #rm-dock>#rm-start,html:root body #rm-proxy{position:relative;justify-content:center;gap:0;width:48px;min-width:48px;height:48px;padding:0}
+ html:root body #rm-proxy{position:fixed}
+ html:root body :is(#rm-start,#rm-proxy)>span{display:none}
+ html:root body :is(#rm-start,#rm-proxy)>b{position:absolute;inset:-7px -7px auto auto;min-width:22px;padding:2px 6px;font-size:var(--font-support)}
+}
+@media(min-width:961px){html:root body:has(#rm-dock:not([hidden])) #app .workspace main#main{padding-bottom:80px}}

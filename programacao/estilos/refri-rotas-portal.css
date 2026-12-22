@@ -1,0 +1,7 @@
+/* Refri Rotas dentro do Portal: letra legível. Nada abaixo de 12 px; endereço em 14; nome da filial em 16. */
+html body .nav-group,html body nav em,html body .region-box p,html body .profile p,html body .date-line b,html body .count,html body .region-label,html body .base-message,html body .map-foot,html body .group-pin span,html body .leaflet-container .leaflet-control-attribution,html body .route-info span,html body .weight-line,html body .tracking,html body .trip-cities,html body .tracking-line,html body .timeline-entry .plain-link,html body .trip-summary span,html body .status,html body .orders td p,html body .eyebrow,html body .route-values,html body .map-foot>span,html body .online,html body .driver .route-values,html body .driver .tracking-line,html body .unit-choice small,html body .picker .leaflet-control-attribution,html body .unit-name.leaflet-tooltip,html body .rotas-tabs button,html body .rr-pin.depot{font-size:12px!important}
+html body :is(.branch-row b,.unit-choice>span:nth-child(2)>b,.place-line b,.unit-preview h3){font-size:16px!important;line-height:1.3}
+html body :is(.branch-row small,.unit-choice small,.quick-origin p,.unit-notes p,.place-line p,.unit-preview p,.address-hint,.quick-path p,.driver .journey p,.driver .unit-notes p,.driver .unit-choice small){font-size:14px!important;line-height:1.4}
+html body :is(.stat p,.stat small,.route-info p){font-size:14px!important}
+html body .rotas-tabs button{font-size:14px!important}
+@media (max-width:480px){html body .rotas-tabs button{font-size:13px!important}}

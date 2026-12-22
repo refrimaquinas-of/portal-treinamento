@@ -1,0 +1,7 @@
+#notice-settings-control .notice-preferences{min-width:0;margin:0;padding:var(--space-4);border:0}
+#notice-settings-control .notice-preferences legend{padding:0;font-weight:var(--weight-semibold)}
+#notice-settings-control .notice-preferences p{margin:var(--space-2) 0 var(--space-3)}
+#notice-settings-control .notice-preferences label.check{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:var(--space-2);margin:var(--space-3) 0;min-width:0;line-height:1.45}
+#notice-settings-control .notice-preferences label.check input{width:18px;min-width:18px;height:18px;min-height:18px;margin:2px 0 0;padding:0}
+#notice-settings-control .notice-preferences label.check span{min-width:0;overflow-wrap:anywhere}
+#notice-settings-control [data-notice-preference-status]{display:block;margin-top:var(--space-2);color:var(--muted)}

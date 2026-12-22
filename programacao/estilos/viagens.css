@@ -1,0 +1,36 @@
+body.embedded header{display:none} main{max-width:76rem;margin-inline:auto}nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2)}nav{padding-block:var(--space-2);border-bottom:1px solid var(--color-line)}nav a{margin-inline-end:auto}#message:empty{display:none}#message.error{color:var(--color-red)}
+.travel-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--space-3);align-items:start}.travel-layout>*{min-width:0}
+fieldset{border:0;min-width:0;margin:0;padding:0}form,.trip-list{display:grid;gap:var(--space-2)}.fields,.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}.fields>*{min-width:0}.fields input,.fields select,.fields textarea{width:100%;min-width:0}.full{grid-column:1/-1}
+#app label{display:grid;gap:var(--space-1)}.facts dt,.subtle{color:var(--color-muted);font-size:var(--font-support)}.facts dd{margin:0;font-weight:var(--weight-semibold);font-variant-numeric:tabular-nums}h2,h3,dd,p,.trip-row,summary,a{overflow-wrap:anywhere}
+.panel h2{margin-top:0}.amount{font-size:var(--font-section);font-weight:var(--weight-bold)}.entry{padding-block:var(--space-2);border-top:1px solid var(--color-line)}.entry p{margin-block:var(--space-1)}.entry details{margin-block:var(--space-2)}
+.trip-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-2);padding:var(--space-3);border:1px solid var(--color-line);border-radius:var(--radius-sm);text-decoration:none;color:var(--color-navy)}.trip-row small{display:block}.trip-row:hover strong{text-decoration:underline}.stage{color:var(--color-blue);font-weight:var(--weight-semibold)}details>summary{cursor:pointer;font-weight:var(--weight-semibold)}details>form,details>div{margin-top:var(--space-2)}.filters{margin-block:var(--space-3)}.action-form button{justify-self:start}.embedded main{padding:var(--space-3)}
+.go-actions{display:none}.action-form .danger{border-color:var(--color-red);color:var(--color-red)}
+@media(max-width:700px){.go-actions{display:inline-flex;margin-top:var(--space-2)}.travel-layout{grid-template-columns:minmax(0,1fr)}.trip-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}.facts{gap:var(--space-2)}.embedded main{padding:var(--space-2)}.action-form button{width:100%}}
+
+html:root body{--notice-label:14px;--notice-input:16px}
+body main nav #back:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--surface);color:var(--navy);border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;font-weight:var(--weight-bold);font-size:var(--font-body);box-shadow:var(--shadow-card);box-sizing:border-box}
+body main nav #back:hover{background:var(--blue-soft);border-color:var(--blue)}
+body main nav #back[hidden]{display:none}
+body.trip-create main{max-width:850px;margin-inline:auto}
+body.trip-create #message:empty{display:none}
+body.trip-create main nav{justify-content:space-between;gap:6px;padding-block:10px 16px}
+body.trip-create #app .itinerary-box{padding:clamp(16px,3vw,28px);border:1px solid var(--line);box-shadow:var(--shadow-card);border-radius:var(--radius);background:var(--surface)}
+body.trip-create #app .itinerary-heading{display:block;padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+body.trip-create #app .itinerary-heading h2{font-size:var(--font-number);line-height:1.2;color:var(--navy);margin:0}
+body.trip-create #app .itinerary-heading p{margin:6px 0 0;color:var(--muted);font-size:var(--notice-label);line-height:1.45}
+body.trip-create #app form[data-action=create] .fields{grid-template-columns:minmax(0,1fr);gap:16px}
+body.trip-create #app .process-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.trip-create #app .process-section{margin:0;min-inline-size:0;padding:0;border:0;background:var(--tom-transparente)}
+body.trip-create #app .process-section legend{font-size:var(--notice-input);margin:0 0 14px;color:var(--navy);font-weight:var(--weight-bold)}
+body.trip-create #app details.process-section{padding:12px 14px;background:var(--blue-soft);border-radius:var(--radius);color:var(--navy)}
+body.trip-create #app details.process-section[open] summary{margin-bottom:14px}
+body.trip-create #app .process-grid label{min-width:0;font-size:var(--notice-label);line-height:1.4;gap:6px}
+body.trip-create #app .process-grid .full{grid-column:1/-1}
+body.trip-create #app .process-grid :is(input,select,textarea){font-size:var(--notice-input);min-width:0;width:100%;max-width:100%;min-height:46px;padding:10px;box-sizing:border-box}
+body.trip-create #app form[data-action=create] button[type=submit]{justify-self:end;min-height:48px;padding-inline:24px;margin-top:10px}
+@media(max-width:580px){
+ body.trip-create #app .process-grid{grid-template-columns:minmax(0,1fr)}
+ body.trip-create #app form[data-action=create] button[type=submit]{width:100%}
+ body.trip-create main nav #back:not([hidden]),body.trip-create main nav #refresh{padding-inline:9px;font-size:var(--notice-label)}
+}

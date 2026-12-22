@@ -1,0 +1,246 @@
+/* A intenção pertence à operação; navegação, filtros e abas mantêm a hierarquia do módulo. */
+:is(:root body, :host) :is(button, input[type="submit"], a.btn)[data-portal-intent] {
+  background: var(--intent-bg);
+  color: var(--intent-ink);
+  border: var(--v3-border-1) solid var(--intent-edge);
+  border-radius: var(--v3-radius-inset);
+  transition: background-color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease);
+}
+[data-portal-intent="confirm"] {
+  --intent-bg: var(--v3-green-deep);
+  --intent-ink: var(--color-surface);
+  --intent-edge: var(--v3-green-deep);
+}
+[data-portal-intent="exit"] {
+  --intent-bg: var(--v3-red-tint);
+  --intent-ink: var(--v3-red-deep);
+  --intent-edge: var(--v3-red-border);
+}
+@media (hover:hover) {
+  :is(:root body, :host) [data-portal-intent]:enabled:hover {
+    background: color-mix(in srgb, var(--intent-bg) 92%, var(--intent-ink));
+    border-color: var(--intent-ink);
+  }
+}
+:is(:root body, :host) [data-portal-intent]:focus-visible {
+  outline: var(--space-1) solid var(--v3-blue);
+  outline-offset: var(--space-1);
+}
+:is(:root body, :host) :is(.rt-banner.warn,.mkt-gifts-migration,.notice.warning,.notice.warn,.alert-warning,.v3-capa-item.warn) {
+  background: var(--v3-yellow-tint);
+  color: var(--color-yellow-ink);
+  border: 1px solid var(--v3-yellow-border);
+  border-radius: var(--v3-radius-inset);
+  padding: var(--space-3);
+}
+:is(:root body, :host) :is(.table-wrap,.rt-table-wrap,.v3-table-wrap) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+:is(:root body, :host) :is(.table-wrap,.rt-table-wrap,.v3-table-wrap) :is(th,td) {
+  padding-block: var(--space-2);
+  border-block-end: var(--v3-border-1) solid var(--v3-line);
+}
+:is(:root body, :host) :is(.table-wrap,.rt-table-wrap,.v3-table-wrap) tbody tr:focus-within {
+  background-color: var(--v3-blue-tint);
+}
+:is(:root body, :host) :is(.p3-pick-list,.guest-list) {
+  max-block-size: min(45dvh,calc(var(--control-touch) * 8));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-2);
+}
+:is(:root body, :host) :is(.p3-pick-list,.guest-list) label {
+  min-block-size: var(--control-touch);
+  block-size: auto;
+  overflow-wrap: anywhere;
+}
+:is(:root body, :host) .acc-notices > li + li {
+  border-block-start: var(--v3-border-1) solid var(--v3-line);
+  padding-block-start: var(--space-2);
+}
+@media (max-width:48rem) {
+  :is(:root body, :host) dialog :is(.form-actions,.mkt-tools-actions,.rt-actions,.st-actions,.actions) {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  :is(:root body, :host) dialog [data-portal-intent] {
+    min-block-size: var(--control-touch);
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(:root body, :host) [data-portal-intent] {transition:none;}
+}
+
+:is(dialog#modal,dialog#rt-dialog,dialog#task-dialog,dialog.portal-meeting-creation):not(:fullscreen) {
+  border-color: var(--v3-line);
+  border-radius: var(--v3-radius-panel);
+}
+:is(:root body,:host) [data-portal-intent]:disabled {
+  color: var(--v3-muted);
+  background: var(--v3-line);
+  border-color: var(--v3-line);
+}
+@media (prefers-reduced-motion:no-preference) {
+  dialog.portal-meeting-creation[open]::backdrop {animation: portal-actions-fade var(--motion-fast) var(--ease);}
+  @keyframes portal-actions-fade {from {opacity:0;} to {opacity:1;}}
+}
+
+/* Contorno e limites comuns às janelas; os módulos controlam o posicionamento
+   de folhas, a área útil do vídeo e os visualizadores em tela cheia. */
+:is(:root body,:host) :is(dialog[open],.p3-more-sheet[role="dialog"]):not(:fullscreen,.video-modal) {
+  box-sizing:border-box;
+  border-color:var(--v3-line);
+  border-radius:var(--v3-radius-panel);
+  box-shadow:var(--shadow-overlay);
+}
+:is(:root body,:host) dialog[open]:not(.video-modal,:fullscreen,#mc-viewer,.portal-sheet) {
+  max-inline-size:calc(100% - var(--space-4));
+  max-block-size:calc(100dvh - var(--space-4));
+  overscroll-behavior:contain;
+}
+:is(:root body,:host) dialog::backdrop {background-color:var(--overlay);}
+:is(:root body,:host) dialog[open]:not(.video-modal) :is(.modal-head,.rt-dialog-head,.st-dialog-head,.uc-picker-header,.portal-sheet-header,.consumption-dialog-head,.compose-header) {
+  column-gap:var(--space-3);
+  row-gap:var(--space-2);
+  align-items:center;
+}
+:is(:root body,:host) dialog[open] :is(h1,h2,h3,legend) {
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+}
+:is(:root body,:host) dialog[open]:not(.video-modal) :is(.modal-footer,.form-footer,.st-dialog-foot,.uc-picker-footer,.portal-sheet-footer,.mc-sheet-footer):not([hidden]) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:var(--space-2);
+  border-block-start:var(--v3-border-1) solid var(--v3-line);
+  padding-block:var(--space-3);
+}
+@media(max-width:48rem) {
+  :is(:root body,:host) dialog[open]:not(.video-modal) :is(.modal-footer,.form-footer,.st-dialog-foot,.uc-picker-footer,.portal-sheet-footer,.mc-sheet-footer) > :is(button,.btn) {
+    flex:1 1 auto;
+    min-block-size:var(--control-touch);
+    max-inline-size:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  :is(:root body,:host) dialog[open] :is(.modal-head,.rt-dialog-head,.st-dialog-head,.portal-sheet-header,.uc-picker-header) > button {flex-shrink:0;}
+}
+:is(:root body,:host) .portal-sheet-confirm {
+  color:var(--color-yellow-ink);
+  background:var(--v3-yellow-tint);
+  border-inline-start:var(--space-1) solid var(--v3-yellow-border);
+}
+:is(:root body,:host) .portal-sheet-header > div {min-inline-size:0;}
+:is(:root body,:host) dialog.portal-sheet > .portal-sheet-header {
+  display:flex;flex-flow:row nowrap;
+  flex-flow:row nowrap;justify-content:space-between;
+  padding:var(--space-3) var(--space-4);
+  border-block-end:var(--v3-border-1) solid var(--v3-line);
+}
+:is(:root body,:host) dialog.portal-sheet > :is(.portal-sheet-body,.portal-sheet-confirm,.portal-sheet-footer:not([hidden])) {
+  padding:var(--space-3) var(--space-4);
+}
+:is(:root body,:host) .portal-sheet-confirm > div {display:flex;flex-wrap:wrap;gap:var(--space-2);}
+:is(:root body,:host) .portal-sheet-confirm p {margin:0 0 var(--space-2);}
+
+/* Mantém o contexto da janela anterior sem aplicar dois fundos escuros. */
+dialog.portal-sheet[data-level="2"]::backdrop {
+  background-color:color-mix(in srgb,var(--v3-ink) 26%,var(--tom-transparente));
+}
+dialog.portal-sheet[open][data-level="2"] > .portal-sheet-header {
+  border-block-start:var(--v3-border-2) solid var(--v3-blue);
+}
+:is(:root body,:host) dialog[open] :is(.people-dialog-head,.uc-picker-header,.media-toolbar,.viewer-toolbar) {
+  gap:var(--space-2);
+  border-block-end:var(--v3-border-1) solid var(--v3-line);
+}
+:is(:root body,:host) dialog[open] :is(.people-dialog-list,#picker-results) {
+  min-inline-size:0;
+  overscroll-behavior:contain;
+  scroll-padding-block:var(--space-2);
+  scrollbar-gutter:stable;
+}
+:root body dialog.people-picker-dialog label.people-choice,
+:root body dialog#product-picker .uc-product-choice {
+  min-block-size:var(--control-touch);
+  block-size:auto;
+  padding-block:var(--space-2);
+  border-block-end:var(--v3-border-1) solid var(--v3-line);
+  overflow-wrap:anywhere;
+}
+:root body dialog.people-picker-dialog label.people-choice:has(input:checked) {
+  background-color:var(--v3-blue-tint);
+  box-shadow:inset var(--v3-border-2) 0 var(--v3-blue);
+}
+:root body dialog.people-picker-dialog[data-kind="department"] label.people-choice {
+  grid-template-columns:auto minmax(0,1fr);
+}
+:is(:root body,:host) dialog[open] :is(.people-dialog-foot,.uc-picker-footer,.portal-sheet-footer:not([hidden])) {
+  padding-block-end:max(var(--space-3),env(safe-area-inset-bottom));
+}
+@media(max-width:40rem) {
+  :root body dialog.people-picker-dialog .people-dialog-foot {display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:var(--space-2);}
+  :root body dialog.people-picker-dialog .people-dialog-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);}
+  :root body dialog.people-picker-dialog .people-dialog-actions button {flex:1 1 auto;min-inline-size:0;}
+  :is(:root body,:host) dialog[open] .viewer-toolbar {flex-wrap:wrap;}
+}
+@media(max-height:32rem) {
+  :root body dialog.people-picker-dialog[open]:modal,:root body dialog#product-picker[open] {
+    display:block;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  :root body dialog.people-picker-dialog .people-dialog-list,:root body dialog#product-picker #picker-results {
+    max-block-size:none;
+    overflow:visible;
+  }
+  :root body dialog.people-picker-dialog .people-dialog-foot,:root body dialog#product-picker .uc-picker-footer {
+    position:static;background-color:var(--surface);
+  }
+}
+
+/* Cancelar e fechar devolvem a pessoa à tela anterior. */
+[data-portal-intent="dismiss"] {
+  --intent-bg:var(--v3-surface); --intent-ink:var(--v3-navy); --intent-edge:var(--v3-line-strong);
+}
+:is(:root body,:host) :is(dialog,#routines,#marketing-agenda,#mc-content) form :is(button,input)[data-portal-intent="confirm"]:enabled,
+:is(:root body,:host) dialog :is(button,a.btn)[data-portal-intent="dismiss"]:enabled {
+  background:var(--intent-bg); color:var(--intent-ink); border-color:var(--intent-edge);
+}
+
+/* Cada botão comunica a operação real. A mesma folha vale dentro das rotinas. */
+:is(:root body,:host) :is(button,input[type=submit],a.btn)[data-portal-intent=dismiss] {
+  --intent-bg:var(--paper);--intent-edge:var(--edge);--intent-ink:var(--ink-primary);
+}
+:is(:root body,:host) :is(button,input[type=submit],a.btn)[data-portal-intent=open] {
+  --intent-bg:var(--accent);--intent-edge:var(--accent);--intent-ink:var(--accent-ink);
+}
+:is(:root body,:host) :is(button,input[type=submit],a.btn)[data-portal-intent=exit] {
+  --intent-bg:var(--v3-red-deep);--intent-edge:var(--v3-red-deep);--intent-ink:var(--paper);
+}
+:is(:root body,:host) :is(button,input[type=submit],a.btn)[data-portal-intent=confirm] {
+  --intent-bg:var(--v3-green-deep);--intent-edge:var(--v3-green-deep);--intent-ink:var(--paper);
+}
+:is(:root body,:host) :is(button,input[type=submit],a.btn)[data-portal-intent]:enabled,
+:is(:root body,:host) :is(a.btn)[data-portal-intent] {
+  color:var(--intent-ink);background:var(--intent-bg);border-color:var(--intent-edge);
+  box-shadow:none;border-radius:var(--radius-control);
+}
+:is(:root body,:host) :is(button,input[type=submit],a.btn)[data-portal-intent]:focus-visible {outline:var(--focus-ring);outline-offset:2px}
+@media (hover:hover) {
+ :is(:root body,:host) :is(button,input[type=submit],a.btn)[data-portal-intent]:enabled:hover {
+  background-color:color-mix(in srgb,var(--intent-bg) 94%,var(--ink-primary));
+  border-color:color-mix(in srgb,var(--intent-edge) 84%,var(--ink-primary));
+ }
+}
+@media (max-width:1199px),(pointer:coarse) {
+ :host :is(button,input:not([type="hidden"],[type="radio"],[type="checkbox"]),summary,select,textarea,a[href]) {
+  min-block-size:var(--control-touch);min-inline-size:min(100%,var(--control-touch))
+ }
+ :host :is(input,select,textarea){font-size:var(--font-field)}
+}

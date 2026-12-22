@@ -1,0 +1,50 @@
+
+.bulletin-entry {display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:flex-end;margin-block:var(--space-2)}
+dialog.portal-bulletin {box-sizing:border-box;width:min(34rem,calc(100% - 2 * var(--space-4)));max-height:calc(100dvh - 2 * var(--space-4));margin:auto;padding:var(--space-4);border:var(--v3-border-1) solid var(--v3-line);border-radius:var(--v3-radius-panel);background:var(--v3-surface);color:var(--v3-ink);box-shadow:var(--v3-shadow-card);overflow:auto}
+.portal-bulletin::backdrop {background:color-mix(in srgb,var(--v3-navy) 32%,var(--tom-transparente))}
+.portal-bulletin form,.portal-bulletin label {display:grid;gap:var(--space-2)}
+.portal-bulletin [hidden] {display:none}
+.portal-bulletin .bulletin-list {display:grid;gap:var(--space-2);margin-block:var(--space-3)}
+.portal-bulletin .bulletin-item {display:grid;gap:var(--space-1);justify-items:start;text-align:start;white-space:normal;overflow-wrap:anywhere}
+.portal-bulletin .bulletin-item small {color:var(--v3-muted)}
+.portal-bulletin form {gap:var(--space-4)}
+.portal-bulletin header,.portal-bulletin footer {display:flex;gap:var(--space-3);align-items:center;justify-content:space-between;flex-wrap:wrap}
+.portal-bulletin h2,.portal-bulletin p {margin:0}
+.portal-bulletin header {margin-bottom:var(--space-4)}
+.portal-bulletin :is(select,input,textarea) {width:100%;min-width:0;box-sizing:border-box}
+.portal-bulletin textarea {resize:vertical}
+.portal-bulletin .bulletin-body {white-space:pre-wrap;overflow-wrap:anywhere;margin-block:var(--space-3)}
+.portal-bulletin [role=status] {color:var(--v3-muted);overflow-wrap:anywhere}
+.portal-bulletin button[type=submit] {background:var(--v3-navy);color:var(--v3-surface)}
+
+[data-iphone-entry]:empty, #notice-settings-control:not([hidden]) + [data-iphone-entry], [data-iphone-feedback]:empty {display:none}
+.notifications-dialog [data-iphone-entry]:not(:empty) {padding:var(--space-3)}
+[data-iphone-entry] .device-notice-options ol, #windows-notice-control .device-notice-options ol {padding-inline-start:var(--space-5);margin-block:var(--space-2)}
+.device-notice-options li + li {margin-block-start:var(--space-2)}
+
+.device-setup-actions {display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.device-install-guide {min-width:0;max-width:100%}
+.device-install-guide[open] .device-notice-options {margin-block-start:var(--space-2)}
+.device-install-guide li + li {margin-block-start:var(--space-2)}
+
+.portal-bulletin .bulletin-list button.bulletin-new{background:var(--color-blue-soft);border-color:var(--color-blue);color:var(--color-navy)}
+.portal-bulletin .bulletin-item strong,.portal-bulletin .bulletin-body{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+
+[data-push-invite] {
+ position:fixed;inset-block-start:calc(env(safe-area-inset-top, 0px) + 4.75rem);inset-inline-end:var(--space-4);
+ z-index:120;box-sizing:border-box;inline-size:min(23rem,calc(100% - 2 * var(--space-4)));
+ max-block-size:calc(100dvh - 6rem - env(safe-area-inset-top, 0px));overflow:auto;overscroll-behavior:contain;
+ display:grid;gap:var(--space-3);padding:var(--space-4);color:var(--v3-ink);background:var(--v3-surface);
+ border:var(--v3-border-1) solid var(--v3-line);border-radius:var(--v3-radius-panel);box-shadow:var(--v3-shadow-card);
+}
+body:has(dialog[open]) [data-push-invite],[data-push-invite] [role=status]:empty {display:none}
+[data-push-invite] .invite-intro {display:flex;align-items:center;gap:var(--space-3);color:var(--v3-navy);font-size:var(--type-size-section)}
+[data-push-invite] .invite-intro span {display:grid;place-items:center;background:var(--color-yellow);border-radius:var(--radius-toast);inline-size:2.25rem;block-size:2.25rem;flex:none}
+[data-push-invite] p {margin:0;line-height:1.45;font-size:var(--type-size-body);overflow-wrap:anywhere}
+[data-push-invite] [role=status] {color:var(--v3-blue)}
+[data-push-invite] .invite-options {display:flex;flex-wrap:wrap;gap:var(--space-2)}
+[data-push-invite] .btn {flex:1 1 auto;min-height:2.75rem;white-space:normal}
+[data-push-invite] summary {cursor:pointer;color:var(--v3-blue);font-weight:var(--weight-semibold)}
+[data-push-invite] ol {margin:var(--space-2) 0;padding-inline-start:var(--space-5)}
+@media(max-width:36rem){[data-push-invite]{inset-inline:var(--space-3);inline-size:auto;max-block-size:calc(100dvh - 11rem)}}
+@media(max-height:26rem){[data-push-invite]{inset-block-start:var(--space-2);max-block-size:calc(100dvh - 2 * var(--space-2))}}

@@ -1,0 +1,52 @@
+.routine-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-1);
+  align-items:end;
+  margin-block:var(--space-2) var(--space-3);
+  padding-block-end:var(--space-1);
+  border-block-end:1px solid var(--line);
+}
+.routine-tabs > button[role=tab] {
+  min-block-size:var(--control-touch);
+  padding:var(--space-1) var(--space-3);
+  border:1px solid var(--tom-transparente);
+  border-radius:var(--radius-control);
+  background:var(--tom-transparente);
+  color:var(--text);
+  font:inherit;
+  font-weight:var(--weight-semibold);
+  cursor:pointer;
+}
+.routine-tabs > button[aria-selected=true] {
+  color:var(--blue);
+  background:var(--blue-soft);
+  border-color:var(--line);
+  box-shadow:inset 0 -2px var(--blue);
+}
+.routine-tabs button:focus-visible,.routine-tab-panel:focus-visible {outline:2px solid var(--blue);outline-offset:-2px;}
+.routine-tab-panel {min-inline-size:0;overflow-wrap:anywhere;}
+.routine-tab-panel[hidden] {display:none;}
+.routine-tab-panel section + section {margin-block-start:var(--space-3);}
+.procedure-drawer.routine-window {
+  box-sizing:border-box;
+  width:min(54rem,calc(100% - 2rem));
+  max-width:calc(100% - 2rem);
+  max-height:min(84dvh,54rem);
+  margin:auto;
+  inset:0;
+  padding:var(--space-4);
+  overflow:auto;
+  overscroll-behavior:contain;
+  border:1px solid var(--line);
+  border-radius:var(--radius-card);
+  background:var(--surface);
+}
+.procedure-drawer.routine-window::backdrop {background:color-mix(in srgb,var(--v3-navy) 25%,var(--tom-transparente));}
+.procedure-drawer.routine-window header {display:flex;align-items:start;justify-content:space-between;gap:var(--space-2);}
+.procedure-drawer.routine-window header h2 {margin-block:var(--space-1) var(--space-2);}
+.procedure-drawer.routine-window .routine-command {margin-block:var(--space-3) 0;text-align:end;}
+@media(max-width:600px){
+  .procedure-drawer.routine-window {width:calc(100% - 1rem);max-width:calc(100% - 1rem);max-height:88dvh;padding:var(--space-3);}
+  .routine-tabs > button[role=tab] {padding-inline:var(--space-2);}
+}

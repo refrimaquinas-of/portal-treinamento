@@ -1,0 +1,147 @@
+/* A cor identifica a etapa. A urgência mantém o próprio selo. */
+:where(.marketing-color-key, .marketing-stage-list) :is(.state-em_producao, tr:has(.state-em_producao)) {
+  --request-ink: var(--color-yellow-ink);
+  --request-wash: var(--color-yellow-soft);
+  --request-edge: var(--color-amber);
+}
+:where(.marketing-color-key, .marketing-stage-list) :is(.state-em_revisao, .state-ajustes_solicitados, tr:has(.state-em_revisao, .state-ajustes_solicitados)) {
+  --request-ink: var(--color-purple);
+  --request-wash: var(--color-purple-soft);
+  --request-edge: var(--color-purple);
+}
+:where(.marketing-color-key, .marketing-stage-list) :is(.state-aguardando_aprovacao, .state-aprovada, .state-finalizada, tr:has(.state-aguardando_aprovacao, .state-aprovada, .state-finalizada)) {
+  --request-ink: var(--color-green);
+  --request-wash: var(--color-green-soft);
+  --request-edge: var(--color-green);
+}
+:where(.marketing-color-key, .marketing-stage-list) .badge.urgent {
+  --request-ink: var(--color-red);
+  --request-wash: var(--color-red-soft);
+}
+#app .marketing-color-key .status-legend {
+  gap: var(--space-2);
+  margin-block: var(--space-3) var(--space-2);
+}
+#app :is(.marketing-color-key, .marketing-stage-list) :is(.badge.urgent, .badge[class*="state-"]) {
+  max-inline-size: 100%;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--request-wash, var(--color-bg));
+  color: var(--request-ink, var(--color-muted));
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 760px) {
+  #app > section.panel:has(.marketing-stage-list > .table) {
+    background: var(--color-bg);
+  }
+  #history-results.marketing-stage-list > .table {
+    overflow: visible;
+  }
+  #history-results.marketing-stage-list tbody {
+    display: grid;
+    gap: var(--space-3);
+  }
+  #history-results.marketing-stage-list tr:has(> td:nth-child(2)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(44%);
+    grid-template-areas: "main main" "status action" "deadline action";
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-line-strong);
+    border-inline-start: 3px solid var(--request-priority-edge, var(--request-edge, var(--color-blue)));
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  #history-results.marketing-stage-list tr.row-urgent {
+    --request-priority-edge: var(--color-red);
+  }
+  #history-results.marketing-stage-list tr:has(> td:nth-child(2)) > td {
+    display: block;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  #history-results.marketing-stage-list tr:has(> td:nth-child(2)) > td:first-child {
+    grid-area: main;
+    margin-block-end: var(--space-1);
+    padding-block-end: var(--space-2);
+    border-block-end: 1px solid var(--color-line);
+  }
+  #history-results.marketing-stage-list td:nth-child(2) { grid-area: status; }
+  #history-results.marketing-stage-list td:nth-child(3) { grid-area: deadline; }
+  #history-results.marketing-stage-list tr:has(> td:nth-child(2)) > td:last-child {
+    grid-area: action;
+    justify-self: end;
+    align-self: end;
+  }
+  #history-results.marketing-stage-list .request-title {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-navy);
+    font-size: var(--type-size-body);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  #history-results.marketing-stage-list .request-byline {
+    margin-block: var(--space-1) 0;
+  }
+  #history-results.marketing-stage-list .request-row-details > summary {
+    gap: var(--space-2);
+    min-block-size: 44px;
+    padding-block: var(--space-1);
+    color: var(--color-blue);
+    list-style: none;
+  }
+  #history-results.marketing-stage-list .request-row-details > summary::-webkit-details-marker {
+    display: none;
+  }
+  #history-results.marketing-stage-list .request-row-details > summary::after {
+    content: "";
+    inline-size: 6px;
+    block-size: 6px;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  #history-results.marketing-stage-list .request-row-details[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+  #history-results.marketing-stage-list td:nth-child(3) .prazo {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: var(--type-size-caption);
+    overflow-wrap: anywhere;
+  }
+  #history-results.marketing-stage-list tr:has(.state-aguardando_aprovacao) > td:nth-child(3) {
+    display: none;
+  }
+  #history-results.marketing-stage-list td:last-child :is(button, a.button) {
+    inline-size: auto;
+    max-inline-size: 100%;
+    min-block-size: 44px;
+    margin: 0;
+    padding-inline: var(--space-3);
+    line-height: 1.25;
+    white-space: normal;
+  }
+  #history-results.marketing-stage-list td:last-child button:not(.primary) {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-navy);
+  }
+}
+

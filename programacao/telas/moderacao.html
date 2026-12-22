@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><link rel="stylesheet" href="/assets/tokens.css?v=5b79e6553835a04d"><script defer src="/portal-pedidos.js?v=bad7cba8e238d81d"></script><script defer src="/portal-arquivos.js?v=321cf670aec75f00"></script><script defer src="/portal-continuidade.js?v=9939c287b277354a"></script><script defer src="/portal-estabilidade.js?v=dfe49c7cbdeb4888"></script><script defer src="/portal-interacoes.js?v=bdd4dd4ecdde4bd3"></script>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Moderação do Refri Conecta · Portal Refrimáquinas</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/colaboradores.css">
+  <script src="/moderacao.js" defer></script>
+<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" data-portal-actions-style href="/bundles/portal-actions.e29df1cc306f7b64.css"><script defer src="/bundles/portal-actions.88b204408496dd48.js"></script><link rel="stylesheet" href="/portal-estabilidade.css?v=c035a38eae9e93a8"><link rel="stylesheet" href="/portal-pedidos.css?v=acbe5e6b63f4553f"><link rel="stylesheet" href="/portal-arquivos.css?v=a9a84091143cff0c"><link rel="stylesheet" href="/portal-interacoes.css?v=af42366311a78140"><link rel="stylesheet" href="/bundles/acabamento.b5fac9771f060eba.css"></head>
+<body>
+  <main class="collaborator-shell">
+    <section class="collaborator-card" aria-labelledby="moderation-title">
+      <div class="moderation-head">
+        <div>
+          <img class="collaborator-logo" src="/assets/logo-oficial.svg" width="220" height="38" alt="Refrimáquinas">
+          <h1 id="moderation-title">Moderação do Refri Conecta</h1>
+        </div>
+        <a class="collaborator-button" href="/#acessos">Voltar a Pessoas e acessos</a>
+      </div>
+      <div id="moderation-content" hidden>
+        <form id="moderation-search" class="moderation-search">
+          <label>Buscar por nome, departamento ou texto
+            <input type="search" name="q" maxlength="120">
+          </label>
+          <button type="submit" class="collaborator-primary">Buscar</button>
+        </form>
+        <div id="moderation-posts" class="moderation-list" aria-label="Publicações"></div>
+        <button id="moderation-next" type="button" hidden>Carregar mais</button>
+      </div>
+      <p class="moderation-note" id="moderation-status" role="status">Verificando acesso…</p>
+    </section>
+  </main>
+  <dialog id="moderation-confirm" class="moderation-confirm" aria-labelledby="moderation-confirm-title">
+    <h2 id="moderation-confirm-title"></h2>
+    <p id="moderation-confirm-text"></p>
+    <p id="moderation-error" class="collaborator-error" role="alert" hidden></p>
+    <div class="moderation-confirm-actions">
+      <button id="moderation-cancel" type="button">Cancelar</button>
+      <button id="moderation-remove" class="collaborator-danger" type="button">Confirmar remoção</button>
+    </div>
+  </dialog>
+</body>
+</html>

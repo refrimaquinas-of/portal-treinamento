@@ -1,0 +1,163 @@
+@layer app {
+ #dede-guide {
+  position:fixed;z-index:45;inset:auto;right:var(--space-4);bottom:var(--space-4);
+  width:72px;font-family:var(--font-family);color:var(--text);
+ }
+ #dede-guide .dede-launcher {
+  position:relative;display:grid;place-items:center;box-sizing:border-box;cursor:grab;
+  width:72px;height:78px;min-width:0;min-height:0;border:0;padding:0;
+  color:var(--navy);background:transparent;touch-action:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;border-radius:var(--radius);isolation:isolate;
+ }
+ .dede-sprite {
+  display:block;width:72px;height:78px;pointer-events:none;
+  background:url('/assets/dede-sprites.webp') 0 0/576px 312px no-repeat;
+ }
+ #dede-guide .dede-launcher::after {
+  content:'?';display:grid;place-items:center;position:absolute;right:0;bottom:4px;
+  border-radius:var(--radius-circle);height:20px;width:20px;
+  box-sizing:border-box;color:var(--on-color);background:var(--navy);
+  font-family:var(--font-family);font-size:var(--font-support);font-weight:var(--weight-bold);line-height:1;
+  border:2px solid var(--surface);pointer-events:none;
+ }
+ #dede-guide .dede-label {
+  position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);
+  padding:var(--space-2) var(--space-3);border-radius:var(--radius-control);
+  background:var(--navy);color:var(--on-color);box-shadow:var(--shadow-overlay);text-align:left;
+  font-size:var(--font-support);font-weight:var(--weight-semibold);line-height:1.4;
+  width:max-content;max-width:min(210px,calc(100vw - 108px));white-space:normal;
+  opacity:0;pointer-events:none;
+ }
+ #dede-guide.dede-label-right .dede-label{right:auto;left:calc(100% + 10px)}
+ #dede-guide.dede-moving .dede-launcher{cursor:grabbing}
+ #dede-guide.dede-moving .dede-launcher::after{display:none}
+ #dede-guide .dede-launcher:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+ #dede-guide.dede-moving .dede-sprite{background-position:0 -78px}
+ #dede-guide.dede-moving.dede-left .dede-sprite{background-position:0 -156px}
+ #dede-guide.dede-moving .dede-label,#dede-guide .dede-launcher:focus-visible .dede-label{opacity:1}
+ #dede-guide:not(.dede-moving,.dede-compact) .dede-label::after{
+  content:"Arraste até um item para pedir ajuda.";display:block;
+  color:var(--on-color);margin-top:var(--space-1);font-weight:var(--weight-regular);
+ }
+ .dede-target{position:fixed;pointer-events:none;z-index:44;border:2px solid var(--cyan);border-radius:var(--radius-control);background:var(--cyan-soft);opacity:.35}
+ #dede-guide:has(.dede-panel:not([hidden])) .dede-launcher{visibility:hidden;pointer-events:none}
+ #dede-guide.dede-compact,#dede-guide.dede-standalone{width:var(--dede-size,48px)}
+ #dede-guide:is(.dede-compact,.dede-standalone) .dede-launcher {
+  width:var(--dede-size,48px);height:var(--dede-size,48px);min-width:44px;min-height:44px;
+  cursor:pointer;touch-action:manipulation;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-circle);
+  box-shadow:var(--shadow-float);
+ }
+ #dede-guide:is(.dede-compact,.dede-standalone) .dede-launcher::before {
+  content:'';position:absolute;inset:3px;pointer-events:none;border-radius:var(--radius-circle);
+  background:var(--yellow);z-index:-1;
+ }
+ #dede-guide:is(.dede-compact,.dede-standalone) :is(.dede-sprite,.dede-chat-avatar) {
+  display:block;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:var(--radius-circle);
+  background:url('/assets/dede-face.webp') center/contain no-repeat;animation:none;
+ }
+ #dede-guide:is(.dede-compact,.dede-standalone) .dede-launcher::after{right:-3px;bottom:-2px}
+ #dede-guide:is(.dede-compact,.dede-standalone) .dede-label,
+ #dede-guide.dede-standalone .dede-launcher>span:not(.dede-chat-avatar){display:none}
+ @media (hover:hover) and (pointer:fine) and (min-width:761px){
+  #dede-guide:not(.dede-compact) .dede-launcher:hover .dede-label{opacity:1}
+ }
+ @media (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  #dede-guide .dede-label{transition:opacity var(--motion-fast) ease-out}
+  #dede-guide:not(.dede-moving,.dede-compact,.dede-standalone) .dede-launcher:is(:hover,:focus-visible) .dede-sprite{
+   background-position:0 -234px;animation:dede-wave 1.05s steps(4,end) 1;
+  }
+  #dede-guide.dede-moving:not(.dede-compact) .dede-sprite{animation:dede-run .7s steps(8,end) infinite}
+  @keyframes dede-wave{from{background-position-x:0}to{background-position-x:-288px}}
+  @keyframes dede-run{from{background-position-x:0}to{background-position-x:-576px}}
+ }
+ .dede-panel{width:min(420px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:var(--space-4);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--yellow);border-radius:var(--radius);box-shadow:var(--shadow);animation:dialog-in var(--medium) var(--ease)}
+ .dede-panel[hidden]{display:none}
+ .dede-panel header{display:flex;align-items:flex-start;gap:var(--space-2);margin-bottom:var(--space-3)}
+ .dede-panel header>div{flex:1;min-width:0}
+ .dede-panel h2{font-size:var(--font-body);line-height:var(--preserved-leading-9c193c604a);margin:var(--space-2) 0}
+ .dede-panel small{font-size:var(--font-support);color:var(--muted)}
+ .dede-panel header small{font-weight:var(--weight-semibold);color:var(--blue)}
+ .dede-panel p{font-size:var(--font-body);line-height:var(--preserved-leading-ec6c168f44);margin:var(--space-2) 0 var(--space-4);overflow-wrap:anywhere}
+ .dede-panel header button{display:grid;place-items:center;background:var(--bg);border:0;border-radius:var(--radius-control);min-width:44px;min-height:44px;color:var(--navy);cursor:pointer;padding:var(--space-2)}
+ .dede-panel header .icon{width:22px;height:22px}
+ .dede-panel footer{display:flex;justify-content:space-between;gap:var(--space-3);padding-top:var(--space-3);border-top:1px solid var(--line)}
+ .dede-panel footer:has([data-dede=prev][hidden]){justify-content:flex-end}
+ .dede-panel button:disabled{opacity:.45;cursor:default}
+ #dede-guide button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+ .dede-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);margin-bottom:var(--space-3)}
+ .dede-tools:has([data-dede=screen]:not([hidden])) [data-dede=faq]{grid-column:1/-1}
+ .dede-tools .btn{font-size:var(--font-support);min-width:0;white-space:normal}
+ 
+}
+/* Encaixe local com a mesma precedência da navegação geral. */
+ body:is(.service-modal-open,.social-overlay-open,.profile-dialog-open)>#dede-guide,
+ #dede-guide:is(.dede-obstructed,:not([data-dock])) {visibility:hidden;pointer-events:none}
+ #dede-guide[data-dock]:is([data-dock=rail],[data-dock=free],[data-dock=mini]) {
+  right:auto;bottom:auto;left:var(--dede-left);top:var(--dede-top);
+ }
+ #dede-guide[data-dock=corner] {
+  right:calc(var(--space-4) + env(safe-area-inset-right,0px));
+  bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px));
+ }
+ #dede-guide[data-dock=rail] .dede-launcher::after{right:1px;bottom:8px;}
+ #dede-guide[data-dock=rail] .dede-label{left:calc(100% + 10px);right:auto}
+ #dede-guide.dede-moving{z-index:100}
+ #dede-guide .dede-panel{max-height:calc(100dvh - 24px - env(safe-area-inset-bottom,0px))}
+ #dede-guide .dede-panel [hidden]{display:none}
+ #dede-guide .dede-tools .btn,#dede-guide .dede-panel footer .btn{min-height:44px}
+ @media(min-width:761px) {
+  html:root body:has(>#dede-guide[data-dock=rail]) .sidebar #portal-navigation>:is([data-action=account],[data-real-logout]){
+   width:calc(100% - 76px);max-width:calc(100% - 76px);min-width:0;align-self:flex-start
+  }
+  html:root body:has(>#dede-guide[data-dock=mini]) .sidebar #portal-navigation{margin-bottom:56px}
+ }
+ #dede-guide .dede-dismiss{display:none}
+ @media(max-width:760px){
+  /* O mascote flutua acima da barra. Nenhuma coluna ou margem da navegação depende dele. */
+  #dede-guide.dede-dismissed{display:none}
+  html:root.p3-mobile body {--dede-mobile-size:clamp(44px,13vw,54px)}
+  html:root.p3-mobile body #dede-guide[data-dock=bar] {
+   --dede-size:var(--dede-mobile-size);
+   right:calc(var(--space-4) + env(safe-area-inset-right,0px));
+   bottom:calc(env(safe-area-inset-bottom,0px) + var(--space-3) + var(--dede-bar-height,74px) + var(--space-3));
+  }
+  html:root.p3-mobile body:has(.p3-tabbar.p3-hidden,.p3-more.p3-open) #dede-guide[data-dock=bar]{visibility:hidden;pointer-events:none}
+  /* Um aviso não bloqueia a ajuda nem o X. A barra mantém a largura em ambos os estados. */
+  html:root.p3-mobile body:has(>#dede-guide[data-dock=bar]:not(.dede-dismissed,.dede-obstructed))>#toast {
+   --dede-gap:calc(var(--dede-mobile-size) + var(--space-4) + env(safe-area-inset-right,0px));
+   left:calc((100% - var(--dede-gap) + env(safe-area-inset-left,0px)) / 2);
+   max-width:calc(100% - var(--dede-gap) - env(safe-area-inset-left,0px) - 2 * var(--space-3));
+   overflow-wrap:anywhere;
+  }
+  /* O círculo é discreto. O toque tem 44 px e termina antes do botão de ajuda. */
+  #dede-guide:is([data-dock=bar],[data-dock=corner]) .dede-dismiss {
+   display:grid;place-items:center;position:absolute;box-sizing:border-box;
+   top:-44px;right:-10px;width:44px;height:44px;min-width:44px;min-height:44px;
+   padding:6px 0 0;margin:0;border:0;background:var(--transparent);box-shadow:none;
+   color:var(--navy);cursor:pointer;touch-action:manipulation;
+   border-radius:var(--radius-circle);-webkit-tap-highlight-color:transparent;
+  }
+  #dede-guide .dede-dismiss::before,#dede-guide .dede-dismiss svg{
+   grid-area:1 / 1;pointer-events:none;
+  }
+  #dede-guide .dede-dismiss::before{
+   content:'';width:26px;height:26px;box-sizing:border-box;
+   background:rgba(var(--color-surface-rgb),.86);border:1px solid rgba(var(--color-navy-rgb),.19);
+   border-radius:var(--radius-circle);box-shadow:var(--shadow-float);
+  }
+  #dede-guide .dede-dismiss svg{position:relative;width:16px;height:16px}
+  #dede-guide .dede-dismiss:active::before{background:var(--blue-soft);border-color:var(--blue)}
+  #dede-guide:has(.dede-panel:not([hidden])) .dede-dismiss{display:none}
+  html:root body .p3-more-body button.p3-item[data-dede-show]{
+   width:100%;color:var(--navy);background:var(--blue-soft);margin-block:var(--space-2);
+  }
+  html:root body [data-dede-show] .p3-ico{
+   width:32px;height:32px;border-radius:var(--radius-circle);
+   background:var(--yellow) url('/assets/dede-face.webp') center/contain no-repeat
+  }
+ }
+ /* Ao girar um telefone, preservar a escolha sem afetar o mouse no computador. */
+ @media(pointer:coarse) and (orientation:landscape) and (max-height:540px) and (max-width:1024px){
+  #dede-guide.dede-dismissed{display:none}
+ }

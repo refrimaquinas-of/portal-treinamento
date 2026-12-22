@@ -1,0 +1,183 @@
+/* Identidade visual didática das 5 unidades e equipes do Comercial. */
+.cu-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: var(--space-3);
+}
+.cu-store-card[data-store="matriz"],
+#commercial-unit[data-store="matriz"] {
+  --unit-color: var(--v3-yellow);
+  --unit-ink: var(--v3-yellow-deep);
+  --unit-tint: var(--v3-yellow-tint);
+  --unit-line: var(--v3-yellow-border);
+}
+.cu-store-card[data-store="maraba"],
+#commercial-unit[data-store="maraba"] {
+  --unit-color: var(--v3-blue);
+  --unit-ink: var(--v3-blue);
+  --unit-tint: var(--v3-blue-tint);
+  --unit-line: var(--v3-blue-border);
+}
+.cu-store-card[data-store="parauapebas"],
+#commercial-unit[data-store="parauapebas"] {
+  --unit-color: var(--v3-cyan);
+  --unit-ink: var(--v3-cyan-deep);
+  --unit-tint: var(--v3-cyan-tint);
+  --unit-line: var(--v3-cyan-border);
+}
+.cu-store-card[data-store="canaa"],
+#commercial-unit[data-store="canaa"] {
+  --unit-color: var(--v3-green);
+  --unit-ink: var(--v3-green-deep);
+  --unit-tint: var(--v3-green-tint);
+  --unit-line: var(--v3-green-border);
+}
+.cu-store-card[data-store="imperatriz"],
+#commercial-unit[data-store="imperatriz"] {
+  --unit-color: var(--v3-purple);
+  --unit-ink: var(--v3-purple-deep);
+  --unit-tint: var(--v3-purple-tint);
+  --unit-line: var(--v3-purple-border);
+}
+.cu-card-grid .cu-store-card {
+  --unit-border: color-mix(in srgb, var(--unit-line, var(--unit-color)) 55%, var(--v3-line));
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  min-width: 0;
+  text-align: start;
+  cursor: pointer;
+  color: var(--v3-navy);
+  background: linear-gradient(160deg, var(--unit-tint) 0%, var(--v3-surface) 58%);
+  border: 1px solid var(--unit-border);
+  border-top: 3px solid var(--unit-color);
+  border-radius: var(--v3-radius-panel);
+  text-decoration: none;
+  box-shadow: var(--v3-shadow-card);
+  font: inherit;
+  transition: transform var(--fast) var(--v3-ease-brand), border-color var(--fast) var(--v3-ease-brand), box-shadow var(--fast) var(--v3-ease-brand), background-color var(--fast) var(--v3-ease-brand);
+}
+.cu-store-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.cu-building {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-icon);
+  color: var(--unit-ink);
+  background: color-mix(in srgb, var(--unit-color) 16%, var(--v3-surface));
+}
+[data-store="matriz"] > .cu-store-top > .cu-building {
+  background: var(--v3-yellow);
+  color: var(--v3-navy);
+}
+.cu-building svg { width: 1.25rem; height: 1.25rem; }
+.cu-card-grid .cu-store-name {
+  font-size: var(--font-section);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+  color: var(--v3-navy);
+  overflow-wrap: break-word;
+}
+.cu-mark {
+  margin-inline-start: auto;
+  flex: none;
+  color: var(--unit-ink);
+}
+a.cu-store-card .cu-mark::after {
+  content: "";
+  display: block;
+  width: .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+fieldset.cu-register-units { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.cu-register-units > legend { padding: 0; margin: 0 0 var(--space-2); font-weight: var(--weight-semibold); }
+.cu-register-units .cu-card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-2); }
+.cu-register-units .cu-store-card { padding: var(--space-3); border-top-width: 1px; grid-template-rows: auto auto; }
+.cu-register-units .cu-store-card .cu-store-name { font-size: var(--font-body); }
+.cu-register-units .cu-store-card .cu-mark {
+  box-sizing: border-box;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-circle);
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  background: var(--v3-surface);
+}
+.cu-register-units .cu-store-card:has(input:checked) {
+  border-color: var(--unit-ink);
+  background: var(--unit-tint);
+  box-shadow: var(--v3-shadow-blue-focus);
+}
+.cu-register-units .cu-store-card input:checked ~ .cu-store-top .cu-mark {
+  background: var(--v3-navy);
+  border-color: var(--v3-navy);
+  color: var(--v3-surface);
+}
+.cu-register-units .cu-store-card input:checked ~ .cu-store-top .cu-mark::after {
+  content: "";
+  width: .23rem;
+  height: .43rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.cu-register-units .cu-store-card input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cu-store-card:focus-visible,
+.cu-store-card:has(input:focus-visible) {
+  outline: 3px solid var(--v3-blue);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .cu-card-grid a.cu-store-card:hover {
+    border-color: var(--unit-color);
+    box-shadow: var(--v3-shadow-blue-focus);
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 560px) {
+  .cu-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cu-card-grid .cu-store-card { transition: none; transform: none; }
+}
+@media (forced-colors: active) {
+  .cu-register-units .cu-store-card:has(input:checked) { outline: 2px solid Highlight; }
+}
+
+.cu-card-grid a.cu-store-card {
+  grid-template: auto / auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-touch);
+  padding: var(--space-3);
+  border-top-width: 1px;
+  border-inline-start: 3px solid var(--unit-color);
+}
+.cu-card-grid a .cu-store-top { display: contents; }
+.cu-card-grid a .cu-store-name { grid-area: 1 / 2; font-size: var(--font-body); }
+.cu-card-grid a .cu-mark { grid-area: 1 / 3; }

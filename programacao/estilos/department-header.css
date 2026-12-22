@@ -1,0 +1,37 @@
+/* Shared Marketing shell, independent of the embedded or native content. */
+:root{--marketing-active-width:3px;--marketing-tab-gap:var(--space-3)}
+#main>.mkt-department-header{border:0;padding:0;margin:0 0 var(--space-4);min-height:0;background:var(--transparent);box-shadow:none;align-items:end;}
+.mkt-department-header .portal-breadcrumb{display:flex;gap:var(--space-1);white-space:nowrap;min-width:0;font-size:var(--type-size-caption);font-weight:var(--weight-semibold);}
+.mkt-department-header .portal-breadcrumb a:last-child{overflow:hidden;text-overflow:ellipsis;}
+.mkt-department-header .portal-page-actions{flex-direction:row;flex-wrap:nowrap;width:auto;align-items:center;}
+.mkt-department-header .portal-page-actions :is(a.btn,button){font-size:var(--type-size-support);width:auto;min-width:0;}
+.mkt-department-header .portal-page-actions{position:relative;padding-inline-end:calc(var(--control-touch) + var(--space-2));}.mkt-department-header .portal-page-actions [data-page-pin]{position:absolute;inset-inline-end:0;inset-block-end:0;}
+#main>.portal-tab-strip:has(.mkt-department-tabs){background:var(--transparent);border:0;box-shadow:none;padding:0;margin:0 0 var(--space-4);border-radius:0;}
+.mkt-department-tabs.tabs{display:flex;align-items:center;flex-wrap:nowrap;gap:0;padding:0;background:var(--transparent);border:0;border-bottom:var(--preserved-space-93e20626bf) solid var(--line);box-shadow:none;border-radius:0;white-space:nowrap;overflow-x:auto;scrollbar-width:none;}
+.mkt-department-tabs .mkt-tabs-group{display:flex;align-items:stretch;gap:0;flex:none;margin:0;padding:0;}
+.mkt-department-tabs .mkt-tabs-group+.mkt-tabs-group{border-left:var(--preserved-space-93e20626bf) solid var(--line);padding-left:var(--space-2);margin-left:var(--space-2);}
+.mkt-department-tabs.tabs .tab{display:flex;align-items:center;justify-content:center;flex:none;border:0;position:relative;border-radius:0;box-shadow:none;background:var(--transparent);color:var(--muted);padding:var(--space-3);min-height:var(--control-touch);font-size:var(--type-size-support);font-weight:var(--weight-semibold);white-space:nowrap;text-align:center;}
+.mkt-department-tabs.tabs .tab[aria-selected="true"]{color:var(--navy);font-weight:var(--weight-bold);background:var(--transparent);}
+body:has(.mkt-department-header) .workspace>.topbar{border-bottom:var(--preserved-space-93e20626bf) solid var(--line);box-shadow:none;}
+@media(max-width:760px){#main>.mkt-department-header{gap:var(--space-3);grid-template-columns:minmax(0,1fr);}.mkt-department-header .portal-page-actions{width:100%;justify-content:flex-start;gap:var(--space-2);}.mkt-department-header .portal-page-actions .btn{min-height:var(--control-touch);}.mkt-department-header .portal-breadcrumb{font-size:var(--type-size-caption);}}
+
+.mkt-department-tabs .tab[aria-selected="true"]::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;height:var(--marketing-active-width);background:var(--yellow);}
+@media(max-width:1100px){#main>.portal-tab-strip:has(.mkt-department-tabs){padding-inline:calc(var(--control-touch) + var(--space-2));}}
+
+.mkt-department-header .portal-page-actions :is(a.btn,button){font-size:var(--type-size-body);}.mkt-department-tabs.tabs .tab{font-size:var(--type-size-caption);}
+html:has(.mkt-department-header){scrollbar-gutter:stable;}
+
+@media(max-width:1100px){#main>.portal-tab-strip:has(.mkt-department-tabs){display:grid;grid-template-columns:var(--control-touch) minmax(0,1fr) var(--control-touch);gap:var(--space-2);padding:0;}.portal-tab-strip>.mkt-department-tabs{grid-column:2;grid-row:1;margin:0;}.portal-tab-strip:has(.mkt-department-tabs)>.portal-tab-arrow{grid-row:1;grid-column:3;}.portal-tab-strip:has(.mkt-department-tabs)>.portal-tab-arrow[data-direction="-1"]{grid-column:1;}.portal-tab-strip:has(.mkt-department-tabs)>.portal-tab-arrow[hidden]{display:block;visibility:hidden;pointer-events:none;}}
+
+/* A aba ativa usa a mesma superfície sólida até a borda. */
+.server-ready #main .mkt-department-tabs {
+  mask-image: none;
+}
+:root body #main .mkt-department-tabs a.tab[aria-selected=true] {
+  background: var(--navy);
+  box-shadow: none;
+}
+#main .portal-tab-strip:has(.mkt-department-tabs)::before,
+#main .portal-tab-strip:has(.mkt-department-tabs)::after {
+  content: none;
+}

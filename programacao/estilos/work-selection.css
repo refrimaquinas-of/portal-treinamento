@@ -1,0 +1,126 @@
+/* Organização de envios. A mesma seleção atende listas, quadros e rotinas. */
+:is(#dept-work-app,#routines,#security-tasks) .wp-tools{
+ display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;min-width:0;margin-block:var(--space-2)
+}
+:is(#dept-work-app,#routines,#security-tasks) .wp-tools small{color:var(--color-muted);font-size:var(--font-caption)}
+.wp-tools .wp-launch,
+dialog:has(.wp-main) :is(.wp-main,.wp-foot) button{
+ display:inline-flex;justify-content:center;align-items:center;flex:none;gap:var(--space-2);padding:var(--space-2) var(--space-3);
+ width:auto;min-height:44px;min-width:44px;line-height:1.25;text-align:center;font-size:var(--font-support);
+ font-weight:var(--weight-semibold);border-radius:var(--radius-control);border:1px solid var(--color-line-strong);
+ color:var(--color-blue);background:var(--color-surface);cursor:pointer
+}
+.wp-tools .wp-launch svg,dialog .wp-main svg,dialog .wp-foot svg{flex:none;width:18px;height:18px}
+.wp-tools .wp-launch:hover,dialog:has(.wp-main) :is(.wp-main,.wp-foot) button:enabled:hover{background:var(--color-blue-soft)}
+:is(#dw-dialog,#task-dialog,#rt-dialog,#dialog)[open]:has(.wp-main){
+ display:flex;flex-direction:column;max-height:calc(100dvh - var(--space-6));width:min(640px,calc(100vw - var(--space-6)));min-width:0;
+ padding:0;overflow:hidden;background:var(--color-surface);color:var(--color-text);border-radius:var(--panel-lg)
+}
+:is(#dw-dialog,#task-dialog,#rt-dialog,#dialog)[open]:has(.wp-main)>header{
+ display:flex;flex-shrink:0;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:56px;
+ padding:var(--space-2) var(--space-4);border-bottom:1px solid var(--color-line)
+}
+:is(#dw-dialog,#task-dialog,#rt-dialog,#dialog)[open]:has(.wp-main)>header h2{
+ line-height:1.25;min-width:0;font-size:var(--font-section);color:var(--color-navy);margin:0
+}
+:is(#dw-dialog,#task-dialog,#rt-dialog,#dialog)[open]:has(.wp-main)>header button{min-width:44px;min-height:44px;flex:none;width:auto}
+:is(#dw-dialog,#task-dialog)[open]:has(.wp-main)>:is(.dw-dialog-body,.st-dialog-body){
+ display:flex;flex-flow:column nowrap;align-items:stretch;min-height:0;overflow:hidden;margin:0;padding:0
+}
+:is(#dw-dialog,#task-dialog)[open]:has(.wp-main)>footer{
+ display:block;position:static;margin:0;padding:0;border:0;flex:none
+}
+dialog[open] .wp-main{
+ flex:1 1 auto;display:flex;flex-flow:column nowrap;min-width:0;min-height:0;overflow:auto;
+ overscroll-behavior:contain;font-size:var(--font-support);color:var(--color-text);text-align:left;line-height:1.45
+}
+dialog[open] .wp-main .wp-query{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(156px,34%);align-items:center;gap:var(--space-2);
+ padding:var(--space-3) var(--space-4) var(--space-1)
+}
+dialog[open] .wp-main .wp-query>label{position:relative;display:block;margin:0;padding:0;min-width:0}
+dialog[open] .wp-main .wp-query svg{pointer-events:none;position:absolute;left:var(--space-3);top:50%;transform:translateY(-50%);color:var(--color-muted)}
+dialog[open] .wp-main .wp-query :is(input,select){
+ display:block;width:100%;height:44px;min-width:0;max-width:none;padding:var(--space-2);margin:0;
+ border:1px solid var(--color-line-strong);border-radius:var(--radius-control);font-size:var(--font-field);
+ font-weight:var(--weight-regular);color:var(--color-text);background-color:var(--color-surface)
+}
+dialog[open] .wp-main .wp-query input{padding-inline-start:40px}
+dialog[open] .wp-main .wp-query .wp-status{position:relative;min-width:0}
+dialog[open] .wp-main .wp-query .wp-status svg{left:auto;right:var(--space-3);pointer-events:none}
+dialog[open] .wp-main .wp-query .wp-status select{
+ appearance:none;-webkit-appearance:none;line-height:1.35;padding:0 36px 0 var(--space-3);background-image:none
+}
+dialog[open] .wp-main .wp-head{
+ display:flex;align-items:center;justify-content:space-between;padding:0 var(--space-4);gap:var(--space-1);flex:none
+}
+dialog[open] .wp-main .wp-head label,dialog[open] .wp-main .wp-row{
+ display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--space-3);text-align:left;
+ width:auto;margin:0;min-height:44px;line-height:1.4;min-width:0;color:var(--color-text);cursor:pointer
+}
+dialog[open] .wp-main .wp-row{
+ padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-line);position:relative
+}
+dialog[open] .wp-main div.wp-row{cursor:default}
+dialog[open] .wp-main .wp-row:last-child{border-bottom:0}
+dialog[open] .wp-main label.wp-row:has(input:checked){background:var(--color-blue-soft);color:var(--color-blue)}
+dialog[open] .wp-main label.wp-row:has(input:checked)::before{
+ content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--color-blue)
+}
+dialog[open] .wp-main label.wp-row:focus-within{outline:2px solid var(--color-blue);outline-offset:-3px}
+dialog[open] .wp-main .wp-head label{font-weight:var(--weight-semibold);font-size:var(--font-support)}
+dialog[open] .wp-main .wp-head button{padding-inline:var(--space-2);border:none}
+dialog[open] .wp-main input[type=checkbox]{
+ appearance:auto;accent-color:var(--color-blue);padding:0;margin:0;flex:none;min-width:0;min-height:0;width:20px;height:20px;cursor:pointer
+}
+dialog[open] .wp-main .wp-name{display:grid;flex:1;min-width:0;gap:2px}
+dialog[open] .wp-main .wp-name strong{overflow-wrap:anywhere;font-size:var(--font-body);font-weight:var(--weight-semibold)}
+dialog[open] .wp-main .wp-name small{color:var(--color-muted);font-size:var(--font-caption);font-weight:var(--weight-regular);overflow-wrap:anywhere}
+dialog[open] .wp-main .wp-list{
+ border-block:1px solid var(--color-line);max-height:min(58dvh,460px);min-height:80px;overflow:auto;overscroll-behavior:contain
+}
+dialog[open] .wp-main .wp-tip,dialog[open] .wp-main .wp-help{
+ width:auto;font-size:var(--font-caption);color:var(--color-muted);padding:var(--space-2) var(--space-4);margin:0;line-height:1.45;flex:none
+}
+dialog[open] .wp-main .wp-tip{font-size:var(--font-body);color:var(--color-text);padding-block:var(--space-4)}
+dialog[open] .wp-main .wp-tip strong{display:block;color:var(--color-red);margin-top:var(--space-1)}
+dialog[open] .wp-foot{
+ display:flex;flex-flow:row wrap;justify-content:flex-end;align-items:center;gap:var(--space-2);width:100%;min-width:0;
+ padding:var(--space-3) var(--space-4);border-top:1px solid var(--color-line);flex:none
+}
+dialog[open] .wp-foot [role=status]{flex:1;margin-right:auto;line-height:1.3;color:var(--color-navy);font-size:var(--font-support)}
+dialog[open] .wp-foot [role=alert]{flex:1 1 100%;font-size:var(--font-support);color:var(--color-red);line-height:1.4}
+dialog[open] .wp-foot [role=alert]:empty{display:none}
+dialog[open][aria-busy=true] .wp-foot [role=alert]{color:var(--color-navy)}
+dialog[open]:has(.wp-main) :is(.wp-main,.wp-foot) button.wp-go{color:var(--color-surface);background:var(--color-blue);border-color:var(--color-blue)}
+dialog[open]:has(.wp-main) .wp-foot button.wp-danger{color:var(--color-surface);background:var(--color-red);border-color:var(--color-red)}
+dialog[open]:has(.wp-main) :is(.wp-main,.wp-foot) button:is(.wp-go,.wp-danger):enabled:hover{color:var(--color-surface);background:var(--color-navy);border-color:var(--color-navy)}
+dialog[open]:has(.wp-main) :is(.wp-main,.wp-foot) button:disabled{
+ border-color:var(--tom-transparente);opacity:1;color:var(--color-muted);background:var(--color-bg);cursor:default
+}
+@media(min-height:501px){#dw-dialog[open] .wp-main .wp-list{max-height:none;flex:1 1 auto}}
+@media(max-width:510px){
+ :is(#dw-dialog,#task-dialog,#rt-dialog,#dialog)[open]:has(.wp-main){width:calc(100vw - var(--space-4));max-height:calc(100dvh - var(--space-4))}
+ :is(#dw-dialog,#task-dialog,#rt-dialog,#dialog)[open]:has(.wp-main)>header,
+ dialog[open] .wp-main :is(.wp-head,.wp-row,.wp-query,.wp-tip,.wp-help),dialog[open] .wp-foot{padding-inline:var(--space-3)}
+ dialog[open] .wp-main .wp-query{grid-template-columns:1fr}
+ dialog[open] .wp-main .wp-row,dialog[open] .wp-main .wp-head label{gap:var(--space-2)}
+ dialog[open] .wp-main .wp-list{max-height:57dvh}
+ #dw-dialog[open] .wp-main .wp-list{max-height:none;flex:1 1 auto}
+ :is(#dept-work-app,#routines,#security-tasks) .wp-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--space-1)}
+ .wp-tools button.wp-launch{padding-inline:var(--space-2);font-size:var(--font-caption);gap:var(--space-1);min-width:0}
+ .wp-tools button.wp-launch:only-child{grid-column:1/-1;justify-self:start}
+ .wp-tools small{grid-column:1/-1}
+}
+@media(max-width:360px){
+ .wp-tools .wp-launch svg{display:none}
+ dialog[open] .wp-main .wp-head label{font-size:var(--font-caption)}
+}
+@media(max-height:500px){
+ dialog[open] .wp-main .wp-list,#dw-dialog[open] .wp-main .wp-list{overflow:visible;max-height:none;min-height:0;flex:none}
+ dialog[open] .wp-foot{padding-block:var(--space-1)}
+}
+
+html:root body #task-dialog[open]:has(.wp-main)>.st-dialog-head>.st-btn[data-close]{
+ min-width:44px;min-height:44px;height:44px
+}

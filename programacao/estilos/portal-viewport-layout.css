@@ -1,0 +1,75 @@
+/* Ajustes para o espaço útil do Portal e da superfície de Checklists. */
+.rt-section-picker {display:none}
+@media(max-width:760px) {
+  :root body #main:is(:has(#marketing-studio-frame),:has(.agenda-heading-actions)) .mkt-tabs-v3 {
+    display:flex; flex-flow:row nowrap; align-items:center; overflow-x:auto;
+    gap:var(--space-2); padding:var(--space-1); max-width:100%; min-width:0;
+    scrollbar-width:thin; scroll-padding-inline:var(--space-2);
+  }
+  :root body #main:is(:has(#marketing-studio-frame),:has(.agenda-heading-actions)) .mkt-tabs-v3 .mkt-tabs-group {
+    display:flex; flex:0 0 auto; flex-wrap:nowrap; gap:var(--space-1); width:auto;
+  }
+  :root body #main:is(:has(#marketing-studio-frame),:has(.agenda-heading-actions)) .mkt-tabs-v3 .tab {
+    flex:none; min-height:var(--control-touch); white-space:nowrap;
+  }
+  :root body #main:has(#marketing-studio-frame) {padding-bottom:var(--space-2); min-height:0}
+  :root body #main .agenda-list {gap:var(--space-2)}
+  :root body #main .agenda-list-day {
+    background:var(--v3-surface); border:var(--v3-border-1) solid var(--v3-line);
+    border-radius:var(--v3-radius-inset); padding:var(--space-3); min-width:0;
+  }
+  :root body #main .agenda-list-day .agenda-day {
+    position:static; background:transparent; margin:0; padding:0 0 var(--space-2);
+  }
+  :root body #main .agenda-list-day .agenda-empty {margin:0; padding:0}
+  :root body #main .agenda-list-day .agenda-mobile-item:last-child {margin-bottom:0}
+  :root body #main .agenda-heading-actions>.agenda-desktop-update {
+    display:inline-flex; position:static; align-items:center; min-height:var(--control-touch);
+  }
+  :root body #agenda-mobile-update,:root body:has(#agenda-mobile-update)::after {display:none}
+  :host #routines .rt-section-picker {
+    display:grid; gap:var(--space-1); padding:var(--space-3); margin-bottom:var(--space-2);
+    background:var(--v3-surface); border:var(--v3-border-1) solid var(--v3-line); border-radius:var(--v3-radius-inset);
+    font-size:var(--type-size-support); color:var(--text);
+  }
+  :host #routines .rt-section-picker select {
+    font:inherit; font-weight:var(--weight-semibold); color:var(--v3-navy);
+    width:100%; min-width:0; min-height:var(--control-touch); padding-inline:var(--space-2);
+    background:var(--v3-bg); border:var(--v3-border-1) solid var(--v3-line); border-radius:var(--v3-radius-inset);
+  }
+  :host #routines:has(.rt-section-picker) .rt-tabs {display:none}
+  :host #routines .rt-row.rt-list-caption {gap:var(--space-2); margin-block:var(--space-3) var(--space-1); align-items:center}
+  :host #routines .rt-filter-box {padding:var(--space-2) var(--space-3)}
+  :host #routines .rt-filter-box>summary {display:flex; align-items:center; min-height:var(--control-touch)}
+}
+:root body #main button.viewport-mkt-menu{display:none}
+:root body #main #marketing-studio-frame.portal-editor-modal {
+  position:fixed; inset:0; z-index:2147483000; width:100%; max-width:none;
+  margin:0; background:var(--v3-surface); transform:none; animation:none;
+}
+@media(max-width:760px){
+  :root body #main .mkt-department-header:has(.viewport-mkt-menu) {
+    display:flex; flex-flow:row wrap; align-items:center; justify-content:space-between;
+    gap:var(--space-2); padding-block:var(--space-1); margin-block-end:var(--space-2);
+  }
+  :root body #main .mkt-department-header:has(.viewport-mkt-menu) .portal-page-title {display:none}
+  :root body #main button.viewport-mkt-menu {display:inline-flex; min-height:var(--control-touch)}
+  :root body #main .mkt-department-header:has(.viewport-mkt-menu[aria-expanded="false"]) .portal-page-actions,
+  :root body #main .mkt-department-header:has(.viewport-mkt-menu[aria-expanded="false"])~:is(.mkt-tabs-v3,.portal-tab-strip) {display:none}
+  :root body #main .mkt-department-header:has(.viewport-mkt-menu[aria-expanded="true"]) .portal-page-actions {order:2;flex-basis:100%}
+}
+
+@media(max-width:760px){
+  :root body #main .mkt-department-header:has(.viewport-mkt-menu) .portal-breadcrumb {display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1)}
+  :root body #main .viewport-mkt-menu {margin-inline-start:auto}
+  :root body #main .agenda-heading-actions {display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+  :root body #main .agenda-heading-actions>[data-agenda-config] {position:static}
+}
+
+/* Checklists isolados em Shadow DOM herdam o mesmo limite dos demais campos. */
+@media(any-pointer:coarse) {
+ :host #routines :is(input:not([type]),input[type=text],input[type=search],input[type=number],input[type=date],input[type=time],input[type=email],input[type=tel],input[type=url],select,textarea),
+ :host #rt-dialog :is(input:not([type]),input[type=text],input[type=search],input[type=number],input[type=date],input[type=time],input[type=email],input[type=tel],input[type=url],select,textarea){
+  font-size:var(--portal-field-touch,16px)
+ }
+}

@@ -1,0 +1,68 @@
+/* Encaixe local com a mesma precedência da navegação geral. */
+ html:root body dialog#dede-help.dede-help {
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;transform:none;transition:none;height:fit-content;
+  width:min(516px,calc(100vw - 32px));max-width:100%;
+  max-height:calc(100dvh - 48px);overflow:hidden;
+  color:var(--text);background:var(--surface);box-shadow:var(--shadow-overlay);
+  border:1px solid var(--line);border-radius:var(--radius-tabbar);
+ }
+ html:root body dialog#dede-help.dede-help[open]{display:flex;flex-direction:column;transform:none;transition:none;opacity:1}
+ #dede-help::backdrop{background:var(--overlay)}
+ #dede-help .dede-help-header{
+  flex:none;display:flex;align-items:center;gap:var(--space-3);
+  padding:var(--space-4);border-bottom:1px solid var(--line);background:var(--surface);
+ }
+ #dede-help .dede-chat-avatar{
+  display:block;flex:none;width:48px;height:48px;border-radius:var(--radius-circle);
+  background:var(--yellow) url('/assets/dede-face.webp') center/contain no-repeat;
+ }
+ #dede-help .dede-help-header>div{flex:1;min-width:0}
+ #dede-help .dede-help-header small{display:block;font-size:var(--font-support);font-weight:var(--weight-semibold);color:var(--blue)}
+ #dede-help h2{margin:var(--space-1) 0 0;font-size:var(--font-section);line-height:1.28;font-weight:var(--weight-bold);color:var(--navy);overflow-wrap:anywhere}
+ html:root body #dede-help .dede-help-header .btn{flex:none;display:grid;place-items:center;min-height:44px;min-width:44px;padding:0;color:var(--navy);background:var(--bg);border:0;border-radius:var(--radius-circle)}
+ #dede-help .dede-help-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-4)}
+ #dede-help .dede-help-list{display:grid;gap:var(--space-2)}
+ #dede-help .dede-help-list details{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow-wrap:anywhere}
+ #dede-help .dede-help-list summary {
+  cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+  gap:var(--space-3);min-height:48px;list-style:none;
+  padding:var(--space-3) var(--space-4);color:var(--navy);
+  font-weight:var(--weight-semibold);font-size:var(--font-body);line-height:1.45;
+  border-radius:var(--radius);
+ }
+ #dede-help summary::-webkit-details-marker{display:none}
+ #dede-help .dede-help-list summary::after{
+  content:'';display:block;flex:none;width:8px;height:8px;
+  border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;
+  margin-right:var(--space-1);transform:rotate(45deg);
+ }
+ #dede-help .dede-help-list details[open]>summary::after{transform:rotate(225deg)}
+ #dede-help :is(button,summary):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ #dede-help .dede-help-list details[open]{border-color:color-mix(in srgb,var(--blue) 38%,var(--surface));background:color-mix(in srgb,var(--blue) 4%,var(--surface))}
+ #dede-help .dede-help-list details[open]>summary{color:var(--blue)}
+ #dede-help .dede-help-list p{margin:0;padding:0 var(--space-4) var(--space-4);font-size:var(--font-body);line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+ #dede-help .dede-help-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-top:1px solid var(--line);color:var(--muted);font-size:var(--font-support);background:var(--bg)}
+ #dede-help .dede-help-footer button{min-height:44px}
+ #dede-help .dede-help-footer [hidden]{display:none}
+ @media(hover:hover) and (pointer:fine){
+  #dede-help .dede-help-list details:not([open]) summary:hover,#dede-help .dede-help-header .btn:hover{background:var(--blue-soft)}
+ }
+ @media(max-width:760px){
+  html:root body dialog#dede-help.dede-help{
+   width:100%;margin:auto 0 0;max-height:calc(100dvh - max(env(safe-area-inset-top,0px),16px));
+   border-radius:var(--radius-tabbar) var(--radius-tabbar) 0 0;
+   padding-inline:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  }
+  #dede-help .dede-help-header,#dede-help .dede-help-body{padding:var(--space-3)}
+  #dede-help .dede-help-footer{padding-bottom:calc(var(--space-3) + env(safe-area-inset-bottom,0px))}
+ }
+ @media(max-height:440px){
+  #dede-help .dede-help-header{padding-block:var(--space-2)}
+  #dede-help .dede-help-footer:not(:has(button:not([hidden]))){display:none}
+  #dede-help .dede-help-body{padding-block-end:max(var(--space-3),env(safe-area-inset-bottom,0px))}
+ }
+ @media(prefers-reduced-motion:no-preference){
+  html:root body dialog#dede-help.dede-help[open]:modal{animation:dede-help-in var(--motion-base) ease-out}
+  #dede-help summary::after{transition:transform var(--motion-fast) ease-out}
+  @keyframes dede-help-in{from{transform:translateY(12px);opacity:.65}to{transform:translateY(0);opacity:1}}
+ }

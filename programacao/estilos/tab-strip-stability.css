@@ -1,0 +1,35 @@
+/* Arrow visibility follows the scroll position without changing the rail width. */
+.portal-tab-strip { position: relative; min-inline-size: 0; max-inline-size: 100%; }
+.portal-tab-strip > .responsive-rail,
+.portal-tab-strip:is(.more-left, .more-right) > .responsive-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding-inline: 0;
+  scroll-padding-inline: 44px;
+  overscroll-behavior-x: contain;
+}
+.portal-tab-strip > .responsive-rail > * { flex-shrink: 0; }
+.portal-tab-strip > .portal-tab-arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--blue);
+}
+.notifications-dialog .portal-tab-strip > .responsive-rail {
+  padding-inline-end: 46px;
+}
+.portal-tab-strip > .portal-tab-arrow[data-direction="-1"] { inset-inline-start: 0; inset-inline-end: auto; }
+.portal-tab-strip > .portal-tab-arrow[hidden] { display: none; }
+.portal-tab-strip > .portal-tab-arrow svg { inline-size: 18px; block-size: 18px; }

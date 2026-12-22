@@ -1,0 +1,43 @@
+#profile-page .acc-shell .acc-tabs{display:flex;flex-wrap:wrap;max-width:100%;width:100%;box-sizing:border-box;overflow:visible}
+#profile-page .acc-shell .acc-tabs button{flex:1 1 auto;justify-content:center;min-height:var(--control-touch);white-space:normal;line-height:1.25;padding:var(--space-2);text-align:center}
+#profile-page .acc-shell .acc-tabs button .icon{flex-shrink:0}
+#profile-page .acc-shell :is(.acc-body,.acc-row>div,.acc-tabs button){min-width:0}
+#profile-page .pc-body{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#profile-page .pc-body .acc-card{gap:var(--space-3);align-content:start}
+#profile-page .pc-body .acc-section{display:flex;align-items:center;gap:var(--space-2)}
+#profile-page .pc-body .acc-section .icon{color:var(--color-blue);flex:none}
+#profile-page .pc-body .profile-switch-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--control-touch)}
+#profile-page .pc-body .profile-switch{flex:none}
+#profile-page .pc-box .acc-row,#profile-page .pc-device{flex-wrap:wrap;gap:var(--space-2);padding:0 0 var(--space-3)}
+#profile-page :is(.pc-box .acc-row,.pc-device)>div:first-child{flex:1 1 12rem}
+#profile-page .pc-box .acc-help,#profile-page .pc-device .acc-help{margin:var(--space-1) 0 0}
+#profile-page .pc-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+#profile-page .pc-device [aria-pressed=true],#profile-page [data-pc-action=clear]{color:var(--color-red);background:var(--color-red-soft);border-color:var(--color-red)}
+#profile-page .pc-device [aria-pressed=false]{color:var(--color-green);background:var(--color-green-soft);border-color:var(--color-green)}
+#profile-page .pc-box details{background:var(--color-blue-soft);border-radius:var(--radius-control);padding:var(--space-2) var(--space-3)}
+#profile-page .pc-box summary{cursor:pointer;color:var(--color-blue);font-weight:var(--weight-bold);font-size:var(--font-support);min-height:var(--control-touch)}
+#profile-page .pc-box dl{margin:0 0 var(--space-2);font-size:var(--font-support);line-height:1.5}
+#profile-page .pc-box dt{font-weight:var(--weight-bold);margin-top:var(--space-3)}
+#profile-page .pc-box dd{margin:var(--space-1) 0 0}
+#profile-page .pc-box .pc-link{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);text-align:left;white-space:normal}
+#profile-page .pc-box .pc-link .icon{flex:none;width:var(--icon-size-sm)}
+@media(max-width:850px){
+ #profile-page .pc-body{grid-template-columns:minmax(0,1fr)}
+ #profile-page .acc-shell .acc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #profile-page .acc-shell .acc-tabs button{width:100%;height:auto}
+}
+@media(max-width:600px){
+ #profile-page .acc-shell .acc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #profile-page .acc-shell .acc-tabs button:first-child{grid-column:1/-1}
+ #profile-page .pc-body .acc-card{padding:var(--space-3)}
+ #profile-page .pc-body .profile-row{white-space:normal;height:auto;flex-wrap:wrap}
+ #profile-page .acc-shell .acc-row{flex-wrap:wrap}
+ #profile-page .pc-body .acc-card :is(.profile-switch-row,.profile-row){gap:var(--space-2)}
+}
+#profile-page .pc-body .profile-switch-row{padding:var(--space-1) 0;margin:0;box-sizing:border-box}
+#profile-page .pc-body .acc-section{margin:0}
+#profile-page .pc-body .acc-card>.acc-help{margin:0}
+#profile-page .pc-body .acc-card .profile-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-1) var(--space-3);height:auto;padding:var(--space-2) var(--space-3);text-align:left;white-space:normal}
+#profile-page .pc-body .profile-row strong,#profile-page .pc-body .profile-row span{grid-column:1;overflow-wrap:anywhere}
+#profile-page .pc-body .profile-row span{color:var(--muted);font-size:var(--font-support)}
+#profile-page .pc-body .profile-row svg{grid-column:2;grid-row:1 / 3;align-self:center}

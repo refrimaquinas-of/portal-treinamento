@@ -1,0 +1,397 @@
+/* A faixa genérica criada pela navegação não pertence ao seletor de filiais. */
+:is(html,body)[data-portal-page="comercial"] #main [data-team-work-links],
+:is(html,body)[data-portal-page="comercial"] #main .portal-tab-strip:has([data-team-work-links]),
+#main .portal-tab-strip:has([data-team-work-links][hidden]) { display: none; }
+
+/* Integração do Hub de Tarefas e Checklists nos Departamentos e Subjanela Centralizada */
+
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill,
+:root body #main .tabs .tab.dw-dept-tab-pill,
+:root body #main .dw-dept-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--v3-blue-soft);
+  color: var(--v3-blue);
+  border: var(--v3-border-1) solid var(--v3-blue-soft-border);
+  border-radius: var(--v3-radius-chip);
+  font-weight: var(--v3-weight-semibold);
+}
+
+#main a[data-dw-tab] .dw-open-count:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.6ch;
+  min-block-size: 1.5em;
+  padding-inline: var(--space-1);
+  border-radius: var(--v3-radius-chip);
+  background: var(--v3-red-deep);
+  color: var(--v3-surface);
+  font-size: var(--v3-font-chip);
+  font-weight: var(--v3-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+#main a[data-dw-tab] .dw-open-count[hidden] { display: none; }
+
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill.is-checklists,
+:root body #main .tabs .tab.dw-dept-tab-pill.is-checklists,
+:root body #main .dw-dept-tab-pill.is-checklists {
+  background: var(--v3-purple-tint);
+  color: var(--v3-purple-deep);
+  border-color: var(--v3-purple-border);
+}
+
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill:hover,
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill:focus-visible,
+:root body #main .tabs .tab.dw-dept-tab-pill:hover,
+:root body #main .tabs .tab.dw-dept-tab-pill:focus-visible,
+:root body #main .dw-dept-tab-pill:hover,
+:root body #main .dw-dept-tab-pill:focus-visible {
+  background: var(--v3-blue);
+  color: var(--v3-surface);
+  border-color: var(--v3-blue);
+}
+
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill.is-checklists:hover,
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill.is-checklists:focus-visible,
+:root body #main .tabs .tab.dw-dept-tab-pill.is-checklists:hover,
+:root body #main .tabs .tab.dw-dept-tab-pill.is-checklists:focus-visible,
+:root body #main .dw-dept-tab-pill.is-checklists:hover,
+:root body #main .dw-dept-tab-pill.is-checklists:focus-visible {
+  background: var(--v3-purple-deep);
+  color: var(--v3-surface);
+  border-color: var(--v3-purple-deep);
+}
+
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill.active,
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill.is-active,
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill[aria-current="page"],
+:root body #main .tabs .tab.dw-dept-tab-pill.active,
+:root body #main .tabs .tab.dw-dept-tab-pill.is-active,
+:root body #main .tabs .tab.dw-dept-tab-pill[aria-current="page"],
+:root body #main .dw-dept-tab-pill.active,
+:root body #main .dw-dept-tab-pill.is-active,
+:root body #main .dw-dept-tab-pill[aria-current="page"] {
+  background: var(--v3-blue);
+  color: var(--v3-surface);
+  border-color: var(--v3-blue);
+  box-shadow: var(--v3-shadow-soft);
+}
+
+#main .dw-dept-tab-strip,
+#main .dw-dept-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+
+#main .dw-meu-dept-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--v3-surface-subtle);
+  border: var(--v3-border-1) solid var(--v3-border);
+  border-inline-start: 4px solid var(--v3-blue);
+  border-radius: var(--v3-radius-panel);
+  box-shadow: var(--v3-shadow-card);
+}
+
+#main .dw-meu-dept-copy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+#main .dw-meu-dept-copy strong {
+  color: var(--v3-ink);
+  font-size: var(--v3-font-lead);
+}
+
+#main .dw-meu-dept-copy small {
+  color: var(--v3-muted);
+  font-size: var(--v3-font-small);
+}
+
+#main .dw-embed-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+#main .dw-embed-frame {
+  width: 100%;
+  min-height: 760px;
+  border: 0;
+  display: block;
+  background: var(--transparent);
+}
+
+/* Subjanela centralizada no painel com fundo translúcido */
+dialog#dw-portal-modal.dw-portal-modal {
+  position: fixed;
+  inset: 0;
+  width: min(67rem, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  height: min(74dvh, 42rem);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  border-radius: var(--v3-radius-panel);
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+}
+
+dialog#dw-portal-modal.dw-portal-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog#dw-portal-modal.dw-portal-modal::backdrop {
+  background: color-mix(in srgb, var(--v3-navy) 23%, var(--tom-transparente));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.dw-portal-modal-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--v3-surface);
+}
+
+.dw-portal-modal-head {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--v3-hero-grad);
+  border-bottom: var(--v3-border-1) solid var(--v3-blue-soft-border);
+}
+
+.dw-portal-modal-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.dw-portal-modal-title-wrap h2 {
+  margin: 0;
+  color: var(--v3-navy);
+  font-size: var(--v3-font-h2);
+}
+
+.dw-portal-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--v3-radius-chip);
+  background: var(--v3-blue-soft);
+  color: var(--v3-blue);
+  border: var(--v3-border-1) solid var(--v3-blue-soft-border);
+  font-size: var(--v3-font-micro);
+  font-weight: var(--v3-weight-bold);
+}
+
+.dw-portal-modal-badge.is-leader {
+  background: var(--v3-purple-tint);
+  color: var(--v3-purple-deep);
+  border-color: var(--v3-purple-border);
+}
+
+.dw-portal-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dw-portal-modal-actions .dw-modal-btn,
+.dw-portal-modal-actions .dw-modal-btn[data-portal-intent] {
+  --intent-bg: var(--v3-surface);
+  --intent-ink: var(--v3-navy);
+  --intent-edge: var(--v3-line-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-tab);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.dw-portal-modal-actions .dw-modal-btn.is-back {
+  background: var(--v3-blue-tint);
+  color: var(--v3-blue);
+  border-color: var(--v3-blue-border);
+}
+
+.dw-portal-modal-actions .dw-modal-btn:hover {
+  background: var(--v3-search-bg);
+}
+
+.dw-portal-modal-body {
+  box-sizing: border-box;
+  padding: var(--space-3) clamp(var(--space-3), 2vw, var(--space-6)) var(--space-4);
+  min-width: 0;
+  flex: 1;
+  min-height: 0;
+  background: var(--v3-bg);
+}
+
+.dw-portal-modal-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--transparent);
+}
+
+@media (max-width: 760px) {
+  dialog#dw-portal-modal.dw-portal-modal {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    height: min(92dvh, 48rem);
+    max-height: calc(100dvh - 24px);
+  }
+  .dw-portal-modal-head {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+.dw-portal-modal-actions [hidden], .dw-portal-modal-body [hidden] { display: none; }
+.dw-portal-modal-body { position: relative; }
+.dw-portal-modal-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--v3-muted); background: var(--v3-bg); }
+.dw-portal-modal-body[aria-busy="true"] iframe { visibility: hidden; }
+
+@media (max-width: 1100px) {
+  html:root body #main .portal-tab-strip:has(> nav.mkt-department-tabs) {
+    display: block;
+    padding: 0;
+  }
+  html:root body #main .portal-tab-strip:has(> nav.mkt-department-tabs) > .portal-tab-arrow {
+    display: none;
+  }
+  html:root body #main nav.mkt-department-tabs {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    overflow: visible;
+    padding-inline: 0;
+    white-space: normal;
+  }
+  html:root body #main nav.mkt-department-tabs .mkt-tabs-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--space-1);
+    margin: 0;
+    padding-inline: 0;
+    border-inline: 0;
+    min-width: 0;
+  }
+  html:root body #main nav.mkt-department-tabs .tab {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--control-touch);
+    justify-content: flex-start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-inline: var(--space-2);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1100px) {
+  html:root body #main nav.mkt-department-tabs .mkt-tabs-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width:760px) {
+  .dw-portal-modal-head { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .dw-portal-modal-title-wrap { display:grid; justify-items:start; gap:var(--space-1); }
+  .dw-portal-modal-actions .dw-modal-btn { min-height:var(--control-touch); }
+  .dw-portal-modal-actions { flex-wrap:wrap; justify-content:end; }
+  .dw-portal-modal-head:has([data-dw-modal-back]:not([hidden])) { grid-template-columns:minmax(0,1fr); }
+}
+
+
+/* Abas do setor num só estilo (proposta do Claude, 07/12/2026 — aplicar só com a aprovação do Gilda).
+   Contratos, Viagens, Requisições, Tarefas e Checklists passam a ter a mesma cara das abas Agenda,
+   Calendário, Biblioteca…: texto azul-marinho, sem contorno e sem fundo colorido. A aba ativa e o
+   número de pendências continuam destacados. Tamanho de letra e altura não mudam. */
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill,
+:root body #main .tabs .tab.dw-dept-tab-pill,
+:root body #main .dw-dept-tab-pill,
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill.is-checklists,
+:root body #main .tabs .tab.dw-dept-tab-pill.is-checklists,
+:root body #main .dw-dept-tab-pill.is-checklists {
+  background: var(--tom-transparente);
+  border-color: var(--tom-transparente);
+  color: var(--v3-navy);
+  font-weight: var(--v3-weight-bold, 750);
+}
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill:hover,
+:root body #main nav.tabs.department-tabs > .tab.dw-dept-tab-pill:focus-visible,
+:root body #main .tabs .tab.dw-dept-tab-pill:hover,
+:root body #main .tabs .tab.dw-dept-tab-pill:focus-visible,
+:root body #main .dw-dept-tab-pill:hover,
+:root body #main .dw-dept-tab-pill:focus-visible,
+:root body #main .dw-dept-tab-pill.is-checklists:hover,
+:root body #main .dw-dept-tab-pill.is-checklists:focus-visible {
+  background: var(--v3-blue-soft);
+  border-color: var(--tom-transparente);
+  color: var(--v3-blue);
+}
+/* No celular as abas viram botões cinza-claros com contorno: as novas acompanham. */
+@media (max-width: 760px) {
+  :root body #main .mkt-tabs-tools .tab.dw-dept-tab-pill,
+  :root body #main .mkt-tabs-tools .tab.dw-dept-tab-pill.is-checklists {
+    background: var(--tom-base-f00d4a046);
+    border-color: var(--tom-base-5018374ce);
+    border-radius: var(--radius-tab);
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  html:root body dialog#dw-portal-modal.dw-portal-modal[open] {
+    inline-size: 100dvw;
+    max-inline-size: 100dvw;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    box-sizing: border-box;
+    inset: 0;
+    margin: 0;
+    width: 100dvw;
+    max-width: 100dvw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+}
+
+#main .dw-dept-tab-pill > svg { flex: none; width: 1rem; height: 1rem; }
+#main .dw-dept-tab-pill > span:not(.dw-open-count) { min-width: 0; }

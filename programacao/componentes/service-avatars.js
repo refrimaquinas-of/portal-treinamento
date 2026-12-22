@@ -1,0 +1,2 @@
+'use strict';
+(()=>{let scheduled=false;function draw(){window.PortalAvatars?.hydrate(document);}const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;draw();});}};new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='portal-profile-presence')schedule();});draw();})();

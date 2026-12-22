@@ -1,0 +1,1717 @@
+/* Melhoria Continua Pro — Refinamento visual, redimensionamento e contraste usando 100% tokens V3 */
+
+html:root body #mc-app {
+  --mc-pro-tone: var(--v3-blue);
+  max-width: min(1240px, 100%);
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4) var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+}
+
+html:root body #mc-app .mc-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  width: fit-content;
+  max-width: 100%;
+  background: var(--v3-track);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body #mc-app .mc-tabs button {
+  min-height: var(--control-compact);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--v3-radius-inset);
+  font-size: var(--v3-font-tab);
+  font-weight: var(--weight-semibold);
+  color: var(--v3-muted);
+  background: var(--transparent);
+  border: var(--v3-border-1) solid var(--transparent);
+  transition: background var(--fast) var(--v3-ease-brand), color var(--fast) var(--v3-ease-brand), box-shadow var(--fast) var(--v3-ease-brand);
+}
+
+html:root body #mc-app .mc-tabs button[aria-pressed="true"] {
+  background: var(--v3-surface);
+  color: var(--v3-navy);
+  border-color: var(--v3-line);
+  box-shadow: var(--v3-shadow-card);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #mc-content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+html:root body #mc-content > .mc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+}
+
+html:root body #mc-content > .mc-top h2 {
+  font-size: var(--v3-font-h2);
+  font-weight: var(--v3-weight-bold);
+  color: var(--v3-navy);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+html:root body #mc-app button[data-do="checklist-new"] {
+  --intent-bg: var(--v3-blue);
+  --intent-ink: var(--on-color);
+  --intent-edge: var(--v3-blue);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border-radius: var(--v3-radius-inset);
+  font-size: var(--v3-font-tab);
+  font-weight: var(--v3-weight-bold);
+  box-shadow: var(--v3-shadow-primary);
+}
+
+/* Mapeamento semantico das 5 unidades (preservando o formato oficial das empresas) */
+html:root body #mc-app :is(.mc-store-0, [data-store-index="0"]) { --mc-pro-tone: var(--v3-navy); }
+html:root body #mc-app :is(.mc-store-1, [data-store-index="1"]) { --mc-pro-tone: var(--v3-blue); }
+html:root body #mc-app :is(.mc-store-2, [data-store-index="2"]) { --mc-pro-tone: var(--v3-cyan-deep); }
+html:root body #mc-app :is(.mc-store-3, [data-store-index="3"]) { --mc-pro-tone: var(--v3-green); }
+html:root body #mc-app :is(.mc-store-4, [data-store-index="4"]) { --mc-pro-tone: var(--v3-purple); }
+
+/* Cards das empresas — preserva o layout interno original sem sobreposicao nem estouro */
+html:root body #mc-store-cards .mc-branch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+html:root body #mc-store-cards .mc-branch-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  box-shadow: var(--v3-shadow-card);
+  transition: transform var(--fast) var(--v3-ease-brand), border-color var(--fast) var(--v3-ease-brand), box-shadow var(--fast) var(--v3-ease-brand), background var(--fast) var(--v3-ease-brand);
+}
+
+html:root body #mc-store-cards .mc-branch-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--mc-pro-tone) 55%, var(--v3-line));
+  box-shadow: var(--shadow-card-hover);
+}
+
+html:root body #mc-store-cards .mc-branch-card[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--mc-pro-tone) 7%, var(--v3-surface));
+  border-color: var(--mc-pro-tone);
+  box-shadow: var(--v3-shadow-blue-focus);
+}
+
+/* Visao detalhada da unidade selecionada */
+html:root body #mc-store-overview > section.mc-store-overview {
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-left: var(--v3-border-2) solid var(--mc-pro-tone);
+  border-radius: var(--v3-radius-panel);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--v3-shadow-card);
+  display: grid;
+  gap: var(--space-4);
+}
+
+html:root body #mc-store-overview .mc-store-overview h3 {
+  font-size: var(--v3-font-h2);
+  font-weight: var(--v3-weight-bold);
+  color: var(--v3-navy);
+}
+
+html:root body #mc-store-overview .mc-bar,
+html:root body #mc-checklist .mc-bar {
+  height: var(--space-2);
+  background: var(--v3-bar-track);
+  border-radius: var(--v3-radius-pill);
+  overflow: hidden;
+}
+
+html:root body #mc-store-overview .mc-bar > span,
+html:root body #mc-checklist .mc-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--v3-radius-pill);
+  background: linear-gradient(90deg, var(--v3-blue), var(--v3-green));
+  transition: width var(--fast) var(--v3-ease-brand);
+}
+
+html:root body #mc-store-overview details.mc-store-details {
+  background: var(--v3-track);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  padding: var(--space-2) var(--space-3);
+}
+
+html:root body #mc-store-overview details.mc-store-details summary {
+  cursor: pointer;
+  font-size: var(--v3-font-small);
+  font-weight: var(--weight-semibold);
+  color: var(--v3-navy);
+}
+
+html:root body #mc-store-overview dl.mc-store-info {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--v3-border-1) solid var(--v3-line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+
+/* Historico, rascunhos e meses */
+html:root body #mc-audit-history {
+  display: grid;
+  gap: var(--space-3);
+}
+
+html:root body #mc-audit-history details.mc-board-drafts {
+  background: color-mix(in srgb, var(--v3-yellow-tint) 65%, var(--v3-surface));
+  border: var(--v3-border-1) solid var(--v3-yellow-border);
+  border-radius: var(--v3-radius-card);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body #mc-audit-history details.mc-board-drafts summary {
+  font-size: var(--v3-font-card);
+  font-weight: var(--v3-weight-bold);
+  color: var(--v3-navy);
+}
+
+html:root body #mc-audit-history .mc-store-column {
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-panel);
+  padding: var(--space-4);
+  box-shadow: var(--v3-shadow-card);
+  display: grid;
+  gap: var(--space-3);
+}
+
+html:root body #mc-audit-history .mc-month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+html:root body #mc-audit-history details.mc-board-month {
+  background: var(--v3-track);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  padding: var(--space-2) var(--space-3);
+}
+
+html:root body #mc-audit-history .mc-board-card {
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  padding: var(--space-3);
+  box-shadow: var(--v3-shadow-card);
+  transition: border-color var(--fast) var(--v3-ease-brand), box-shadow var(--fast) var(--v3-ease-brand);
+}
+
+html:root body #mc-audit-history .mc-board-card:hover {
+  border-color: var(--v3-blue-border);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* =========================================================
+   NOVO CHECKLIST — Setup executivo compacto e legivel
+   ========================================================= */
+html:root body #mc-app .mc-setup-panel {
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-panel);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: var(--space-3);
+}
+
+html:root body #mc-app .mc-setup-panel > .mc-setup-heading {
+  background: linear-gradient(135deg, var(--v3-navy), var(--v3-blue));
+  color: var(--on-color);
+  border-radius: var(--v3-radius-card);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--v3-shadow-primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+html:root body #mc-app .mc-setup-panel > .mc-setup-heading h3,
+html:root body #mc-app .mc-setup-panel > .mc-setup-heading h2 {
+  margin: 0;
+  color: var(--on-color);
+  font-size: var(--v3-font-h2);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #mc-app .mc-setup-panel > .mc-setup-heading p {
+  margin: 0;
+  color: color-mix(in srgb, var(--on-color) 88%, var(--tom-transparente));
+  font-size: var(--v3-font-small);
+}
+
+html:root body #mc-app form.mc-setup {
+  display: grid;
+  gap: var(--space-3);
+}
+
+html:root body #mc-app form.mc-setup fieldset {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--v3-track) 55%, var(--v3-surface));
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  display: grid;
+  gap: var(--space-2);
+}
+
+html:root body #mc-app form.mc-setup fieldset legend {
+  padding: 0 var(--space-2);
+  font-size: var(--v3-font-card);
+  font-weight: var(--v3-weight-bold);
+  color: var(--v3-navy);
+}
+
+html:root body #mc-app form.mc-setup fieldset legend[data-pro-step]::before {
+  content: attr(data-pro-step);
+  display: inline-block;
+  width: var(--space-5);
+  height: var(--space-5);
+  line-height: var(--space-5);
+  text-align: center;
+  vertical-align: middle;
+  margin-right: var(--space-2);
+  border-radius: var(--v3-radius-circle);
+  background: var(--v3-blue);
+  color: var(--on-color);
+  font-size: var(--v3-font-chip);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #mc-app .mc-setup-stores .mc-branch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+html:root body #mc-app .mc-setup-stores .mc-branch-grid button {
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--control-touch);
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  box-shadow: var(--v3-shadow-card);
+  text-align: left;
+  transition: border-color var(--fast) var(--v3-ease-brand), background var(--fast) var(--v3-ease-brand), box-shadow var(--fast) var(--v3-ease-brand), transform var(--fast) var(--v3-ease-brand);
+}
+
+html:root body #mc-app .mc-setup-stores .mc-branch-grid button:hover {
+  transform: translateY(-1px);
+  border-color: var(--v3-blue-border);
+}
+
+html:root body #mc-app .mc-setup-stores .mc-branch-grid button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--v3-blue) 10%, var(--v3-surface));
+  border-color: var(--v3-blue);
+  border-width: var(--v3-border-2);
+  box-shadow: var(--v3-shadow-blue-focus);
+  color: var(--v3-navy);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body #mc-app form.mc-setup .mc-recipients {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+html:root body #mc-app form.mc-setup .mc-recipients label.inline-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--control-compact);
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-inset);
+  font-size: var(--v3-font-small);
+  color: var(--v3-ink);
+  cursor: pointer;
+  transition: border-color var(--fast) var(--v3-ease-brand), background var(--fast) var(--v3-ease-brand);
+}
+
+html:root body #mc-app form.mc-setup .mc-recipients label.inline-check:hover {
+  border-color: var(--v3-blue-border);
+}
+
+html:root body #mc-app form.mc-setup .mc-recipients label.inline-check:has(input:checked) {
+  background: var(--v3-blue-tint);
+  border-color: var(--v3-blue-border);
+  color: var(--v3-navy);
+  font-weight: var(--weight-semibold);
+}
+
+html:root body #mc-app form.mc-setup .mc-setup-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+html:root body #mc-app form.mc-setup .mc-setup-dates input,
+html:root body #mc-app form.mc-setup .mc-setup-dates select {
+  min-height: var(--control-height);
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-surface);
+  padding: 0 var(--space-3);
+}
+
+html:root body #mc-app form.mc-setup .mc-setup-dates input:focus-visible,
+html:root body #mc-app form.mc-setup .mc-setup-dates select:focus-visible {
+  outline: none;
+  border-color: var(--v3-blue);
+  box-shadow: var(--v3-shadow-blue-focus);
+}
+
+html:root body #mc-app form.mc-setup .mc-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--v3-border-1) solid var(--v3-line);
+}
+
+html:root body #mc-app form.mc-setup .mc-setup-actions button[type="submit"] {
+  --intent-bg: var(--v3-green);
+  --intent-ink: var(--on-color);
+  --intent-edge: var(--v3-green);
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border-radius: var(--v3-radius-inset);
+  font-size: var(--v3-font-tab);
+  font-weight: var(--v3-weight-bold);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body #mc-app form.mc-setup .mc-setup-actions button[data-do="checklist-close"] {
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border-radius: var(--v3-radius-inset);
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+  font-weight: var(--weight-semibold);
+}
+
+/* =========================================================
+   PREENCHIMENTO DO CHECKLIST (dialog#mc-checklist)
+   ========================================================= */
+html:root body dialog#mc-checklist::backdrop {
+  background: var(--overlay);
+}
+
+html:root body dialog#mc-checklist[open] {
+  width: min(1240px, calc(100vw - var(--space-5)));
+  max-width: min(1240px, calc(100vw - var(--space-5)));
+  max-height: calc(100dvh - var(--space-5));
+  padding: 0;
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-panel);
+  background: var(--v3-bg);
+  box-shadow: var(--shadow-overlay);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html:root body dialog#mc-checklist > .mc-top {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--v3-surface);
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+}
+
+html:root body dialog#mc-checklist > .mc-top h2 {
+  margin: 0;
+  font-size: var(--v3-font-h2);
+  font-weight: var(--v3-weight-bold);
+  color: var(--v3-navy);
+}
+
+html:root body dialog#mc-checklist > .mc-top .mc-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+html:root body dialog#mc-checklist .mc-pro-live-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-compact);
+  padding: 0 var(--space-3);
+  border-radius: var(--v3-radius-chip);
+  font-size: var(--v3-font-chip);
+  font-weight: var(--v3-weight-bold);
+  border: var(--v3-border-1) solid var(--v3-blue-border);
+  background: var(--v3-blue-tint);
+  color: var(--v3-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+html:root body dialog#mc-checklist .mc-pro-live-pill[data-tone="warn"] {
+  border-color: var(--v3-yellow-border);
+  background: var(--v3-yellow-tint);
+  color: var(--v3-navy);
+}
+
+html:root body dialog#mc-checklist .mc-pro-live-pill[data-tone="done"] {
+  border-color: var(--v3-green-border);
+  background: var(--v3-green-tint);
+  color: var(--v3-green-deep);
+}
+
+html:root body dialog#mc-checklist > .mc-sheet-subtitle {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: var(--space-2) var(--space-5);
+  background: color-mix(in srgb, var(--v3-track) 70%, var(--v3-surface));
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+  font-size: var(--v3-font-small);
+  color: var(--v3-muted);
+}
+
+html:root body dialog#mc-checklist > form.mc-sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+html:root body dialog#mc-checklist details.mc-ident {
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  padding: var(--space-2) var(--space-4);
+}
+
+html:root body dialog#mc-checklist details.mc-ident summary {
+  cursor: pointer;
+  font-size: var(--v3-font-small);
+  font-weight: var(--weight-semibold);
+  color: var(--v3-navy);
+}
+
+/* Barra de categorias em linha unica compacta e sem sobrepor linhas durante rolagem */
+html:root body dialog#mc-checklist .mc-category-rail {
+  position: static;
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  padding: var(--space-2);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body dialog#mc-checklist .mc-category-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: var(--space-1);
+  align-items: center;
+  scrollbar-width: thin;
+}
+
+html:root body dialog#mc-checklist .mc-category-tabs button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: var(--control-compact);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--v3-radius-chip);
+  border: var(--v3-border-1) solid var(--v3-line);
+  background: var(--v3-track);
+  color: var(--v3-ink);
+  font-size: var(--v3-font-micro);
+  font-weight: var(--weight-semibold);
+  transition: background var(--fast) var(--v3-ease-brand), border-color var(--fast) var(--v3-ease-brand), color var(--fast) var(--v3-ease-brand);
+}
+
+html:root body dialog#mc-checklist .mc-category-tabs button[data-pro-cat-state="done"] {
+  border-color: var(--v3-green-border);
+  background: var(--v3-green-tint);
+  color: var(--v3-green-deep);
+}
+
+html:root body dialog#mc-checklist .mc-category-tabs button[data-pro-cat-state="issues"] {
+  border-color: var(--v3-yellow-border);
+  background: var(--v3-yellow-tint);
+  color: var(--v3-navy);
+}
+
+html:root body dialog#mc-checklist .mc-category-tabs button[data-pro-cat-state="partial"] {
+  border-color: var(--v3-blue-border);
+  background: var(--v3-blue-tint);
+  color: var(--v3-navy);
+}
+
+html:root body dialog#mc-checklist .mc-category-tabs button[aria-pressed="true"],
+html:root body dialog#mc-checklist .mc-category-tabs button[aria-current="true"] {
+  background: var(--v3-navy);
+  border-color: var(--v3-navy);
+  color: var(--on-color);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body dialog#mc-checklist .mc-category-tabs button[data-do="audit-review"] {
+  margin-left: auto;
+  background: var(--v3-blue-tint);
+  border-color: var(--v3-blue-border);
+  color: var(--v3-blue);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body dialog#mc-checklist .mc-help-row,
+html:root body dialog#mc-checklist .mc-key-hint {
+  font-size: var(--v3-font-chip);
+  color: var(--v3-muted);
+  padding: 0 var(--space-1);
+}
+
+/* Cabecalho da tabela de preenchimento */
+html:root body dialog#mc-checklist .mc-table-head {
+  display: grid;
+  grid-template-columns: 36px minmax(200px, 2.25fr) repeat(4, minmax(84px, 0.72fr)) minmax(76px, 0.56fr) minmax(240px, 2.05fr);
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--v3-navy);
+  color: var(--on-color);
+  border-radius: var(--v3-radius-card);
+  font-size: var(--v3-font-chip);
+  font-weight: var(--v3-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+html:root body dialog#mc-checklist .mc-sheet-category {
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-panel);
+  overflow: hidden;
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body dialog#mc-checklist .mc-category-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--v3-blue) 8%, var(--v3-track)), var(--v3-surface));
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+}
+
+html:root body dialog#mc-checklist .mc-category-band strong {
+  font-size: var(--v3-font-card);
+  font-weight: var(--v3-weight-bold);
+  color: var(--v3-navy);
+}
+
+/* Linha de item do checklist (estrutura em colunas preservada e redimensionada) */
+html:root body dialog#mc-checklist .mc-sheet-row {
+  display: grid;
+  grid-template-columns: 36px minmax(200px, 2.25fr) repeat(4, minmax(84px, 0.72fr)) minmax(76px, 0.56fr) minmax(240px, 2.05fr);
+  gap: var(--space-2);
+  align-items: start;
+  padding: var(--space-3);
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+  border-left: var(--v3-border-2) solid var(--transparent);
+  background: var(--v3-surface);
+  transition: background var(--fast) var(--v3-ease-brand), border-color var(--fast) var(--v3-ease-brand);
+}
+
+html:root body dialog#mc-checklist .mc-sheet-row:nth-child(even) {
+  background: color-mix(in srgb, var(--v3-track) 40%, var(--v3-surface));
+}
+
+html:root body dialog#mc-checklist .mc-sheet-row:hover {
+  background: color-mix(in srgb, var(--v3-blue) 4%, var(--v3-surface));
+}
+
+html:root body dialog#mc-checklist .mc-sheet-row[data-pro-row-state="ok"] {
+  border-left-color: var(--v3-green);
+}
+
+html:root body dialog#mc-checklist .mc-sheet-row[data-pro-row-state="partial"] {
+  border-left-color: var(--v3-yellow-deep);
+  background: color-mix(in srgb, var(--v3-yellow-tint) 38%, var(--v3-surface));
+}
+
+html:root body dialog#mc-checklist .mc-sheet-row[data-pro-row-state="issue"],
+html:root body dialog#mc-checklist .mc-sheet-row[data-pro-missing="1"] {
+  border-left-color: var(--v3-red);
+  background: color-mix(in srgb, var(--v3-red-tint) 35%, var(--v3-surface));
+}
+
+html:root body dialog#mc-checklist .mc-sheet-row[data-pro-row-state="na"] {
+  border-left-color: var(--v3-muted);
+}
+
+html:root body dialog#mc-checklist .mc-row-number {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--control-compact);
+  border-radius: var(--v3-radius-inset);
+  background: var(--v3-track);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-chip);
+  font-weight: var(--v3-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+html:root body dialog#mc-checklist .mc-row-item {
+  font-size: var(--v3-font-small);
+  line-height: var(--leading-body);
+  color: var(--v3-ink);
+  font-weight: var(--weight-semibold);
+  padding-top: var(--space-1);
+}
+
+html:root body dialog#mc-checklist .mc-row-choices {
+  display: contents;
+}
+
+html:root body dialog#mc-checklist .mc-choice-cell {
+  display: flex;
+  justify-content: center;
+}
+
+html:root body dialog#mc-checklist button.mc-choice {
+  width: 100%;
+  min-height: var(--control-compact);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--v3-radius-inset);
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+  font-size: var(--v3-font-chip);
+  font-weight: var(--weight-semibold);
+  transition: transform var(--fast) var(--v3-ease-brand), background var(--fast) var(--v3-ease-brand), border-color var(--fast) var(--v3-ease-brand), color var(--fast) var(--v3-ease-brand);
+}
+
+html:root body dialog#mc-checklist button.mc-choice:hover {
+  border-color: var(--v3-blue);
+  background: var(--v3-blue-tint);
+}
+
+html:root body dialog#mc-checklist button.mc-choice[data-tone="green"][aria-checked="true"],
+html:root body dialog#mc-checklist button.mc-choice[data-tone="green"][aria-checked="true"]:focus-visible {
+  --intent-bg: var(--v3-green);
+  --intent-ink: var(--on-color);
+  --intent-edge: var(--v3-green);
+  background: var(--v3-green);
+  border-color: var(--v3-green);
+  color: var(--on-color);
+  font-weight: var(--v3-weight-bold);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body dialog#mc-checklist button.mc-choice[data-tone="orange"][aria-checked="true"],
+html:root body dialog#mc-checklist button.mc-choice[data-tone="orange"][aria-checked="true"]:hover,
+html:root body dialog#mc-checklist button.mc-choice[data-tone="orange"][aria-checked="true"]:focus-visible,
+html:root body dialog#mc-checklist button.mc-choice[data-tone="amber"][aria-checked="true"],
+html:root body dialog#mc-checklist button.mc-choice[data-tone="amber"][aria-checked="true"]:hover,
+html:root body dialog#mc-checklist button.mc-choice[data-tone="amber"][aria-checked="true"]:focus-visible {
+  --intent-bg: var(--v3-yellow-tint);
+  --intent-ink: var(--v3-navy);
+  --intent-edge: var(--v3-yellow-deep);
+  background: color-mix(in srgb, var(--v3-yellow) 45%, var(--v3-surface));
+  border-color: var(--v3-yellow-deep);
+  border-width: var(--v3-border-2);
+  color: var(--v3-navy);
+  font-weight: var(--v3-weight-bold);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body dialog#mc-checklist button.mc-choice[data-tone="red"][aria-checked="true"],
+html:root body dialog#mc-checklist button.mc-choice[data-tone="red"][aria-checked="true"]:focus-visible {
+  --intent-bg: var(--v3-red);
+  --intent-ink: var(--on-color);
+  --intent-edge: var(--v3-red);
+  background: var(--v3-red);
+  border-color: var(--v3-red);
+  color: var(--on-color);
+  font-weight: var(--v3-weight-bold);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body dialog#mc-checklist button.mc-choice[data-tone="neutral"][aria-checked="true"],
+html:root body dialog#mc-checklist button.mc-choice[data-tone="neutral"][aria-checked="true"]:focus-visible {
+  --intent-bg: var(--v3-track);
+  --intent-ink: var(--v3-navy);
+  --intent-edge: var(--v3-muted);
+  background: color-mix(in srgb, var(--v3-muted) 18%, var(--v3-surface));
+  border-color: var(--v3-muted);
+  border-width: var(--v3-border-2);
+  color: var(--v3-navy);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body dialog#mc-checklist .mc-score {
+  font-size: var(--v3-font-micro);
+  color: var(--v3-muted);
+  text-align: center;
+  padding-top: var(--space-2);
+}
+
+html:root body dialog#mc-checklist .mc-row-evidence {
+  display: grid;
+  gap: var(--space-1);
+}
+
+html:root body dialog#mc-checklist .mc-row-evidence textarea {
+  width: 100%;
+  min-height: 54px;
+  padding: var(--space-2);
+  border-radius: var(--v3-radius-inset);
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+  font-size: var(--v3-font-small);
+  line-height: var(--leading-tight);
+  resize: vertical;
+  transition: border-color var(--fast) var(--v3-ease-brand), box-shadow var(--fast) var(--v3-ease-brand);
+}
+
+html:root body dialog#mc-checklist .mc-row-evidence textarea:focus-visible {
+  outline: none;
+  border-color: var(--v3-blue);
+  box-shadow: var(--v3-shadow-blue-focus);
+}
+
+html:root body dialog#mc-checklist .mc-row-evidence button[data-do="audit-photo-add"] {
+  justify-self: start;
+  min-height: var(--control-compact);
+  padding: 0 var(--space-3);
+  border-radius: var(--v3-radius-chip);
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  background: var(--v3-surface);
+  color: var(--v3-navy);
+  font-size: var(--v3-font-chip);
+  font-weight: var(--weight-semibold);
+}
+
+html:root body dialog#mc-checklist .mc-sheet-row.mc-missing-evidence .mc-row-evidence .mc-evidence-error {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--v3-radius-inset);
+  border: var(--v3-border-1) solid var(--v3-red-border);
+  background: var(--v3-red-tint);
+  color: var(--v3-red-deep);
+  font-size: var(--v3-font-micro);
+  font-weight: var(--weight-semibold);
+}
+
+html:root body dialog#mc-checklist .mc-category-total,
+html:root body dialog#mc-checklist .mc-category-nav {
+  padding: var(--space-2) var(--space-4);
+  background: var(--v3-track);
+  border-top: var(--v3-border-1) solid var(--v3-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* Rodape fixo do preenchimento */
+html:root body dialog#mc-checklist > footer.mc-sheet-footer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--v3-surface);
+  border-top: var(--v3-border-1) solid var(--v3-line);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body dialog#mc-checklist footer.mc-sheet-footer .mc-footer-progress {
+  flex: 1 1 260px;
+  display: grid;
+  gap: var(--space-1);
+}
+
+html:root body dialog#mc-checklist footer.mc-sheet-footer button[data-do="audit-save"] {
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border-radius: var(--v3-radius-chip);
+  border: var(--v3-border-1) solid var(--v3-green-border);
+  background: var(--v3-green-tint);
+  color: var(--v3-green-deep);
+  font-weight: var(--v3-weight-bold);
+}
+
+html:root body dialog#mc-checklist footer.mc-sheet-footer button[data-do="audit-finish"] {
+  --intent-bg: var(--v3-blue);
+  --intent-ink: var(--on-color);
+  --intent-edge: var(--v3-blue);
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border-radius: var(--v3-radius-chip);
+  font-weight: var(--v3-weight-bold);
+  box-shadow: var(--v3-shadow-primary);
+}
+
+html:root body dialog#mc-checklist #mc-save-status {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--v3-radius-chip);
+  background: var(--v3-track);
+  color: var(--v3-muted);
+  font-size: var(--v3-font-micro);
+  font-weight: var(--weight-semibold);
+}
+
+/* =========================================================
+   LEITURA DE AUDITORIA CONCLUIDA (#mc-dialog) & CONFIGURACOES
+   ========================================================= */
+html:root body dialog#mc-dialog.mc-audit-view-dialog[open] {
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-panel);
+  box-shadow: var(--shadow-overlay);
+}
+
+html:root body dialog#mc-dialog .mc-audit-overview {
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-card);
+  padding: var(--space-4);
+  box-shadow: var(--v3-shadow-card);
+  display: grid;
+  gap: var(--space-3);
+}
+
+html:root body #mc-content .mc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-3);
+}
+
+html:root body #mc-content .mc-grid > article.mc-card,
+html:root body #mc-content > section.mc-card {
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-top: var(--v3-border-2) solid var(--mc-pro-tone);
+  border-radius: var(--v3-radius-panel);
+  padding: var(--space-4);
+  box-shadow: var(--v3-shadow-card);
+}
+
+html:root body #mc-content .mc-grid > article.mc-card:nth-child(5n+1) { --mc-pro-tone: var(--v3-navy); }
+html:root body #mc-content .mc-grid > article.mc-card:nth-child(5n+2) { --mc-pro-tone: var(--v3-green); }
+html:root body #mc-content .mc-grid > article.mc-card:nth-child(5n+3) { --mc-pro-tone: var(--v3-blue); }
+html:root body #mc-content .mc-grid > article.mc-card:nth-child(5n+4) { --mc-pro-tone: var(--v3-cyan-deep); }
+html:root body #mc-content .mc-grid > article.mc-card:nth-child(5n+5) { --mc-pro-tone: var(--v3-purple); }
+
+/* =========================================================
+   RESPONSIVO — Tablet e Mobile (zero estouro horizontal)
+   ========================================================= */
+@media (max-width: 1080px) {
+  html:root body #mc-store-cards .mc-branch-grid,
+  html:root body #mc-app .mc-setup-stores .mc-branch-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html:root body dialog#mc-checklist .mc-table-head {
+    display: none;
+  }
+
+  html:root body dialog#mc-checklist .mc-sheet-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  html:root body dialog#mc-checklist .mc-row-choices {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  html:root body dialog#mc-checklist .mc-score,
+  html:root body dialog#mc-checklist .mc-row-evidence {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  html:root body #mc-app {
+    padding: var(--space-3) var(--space-3) var(--space-12);
+    gap: var(--space-3);
+  }
+
+  html:root body #mc-store-cards .mc-branch-grid,
+  html:root body #mc-app .mc-setup-stores .mc-branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html:root body #mc-app form.mc-setup .mc-setup-dates {
+    grid-template-columns: 1fr;
+  }
+
+  html:root body dialog#mc-checklist[open] {
+    width: calc(100vw - var(--space-2));
+    max-width: calc(100vw - var(--space-2));
+    max-height: calc(100dvh - var(--space-2));
+    border-radius: var(--v3-radius-card);
+  }
+
+  html:root body dialog#mc-checklist > .mc-top,
+  html:root body dialog#mc-checklist > .mc-sheet-subtitle,
+  html:root body dialog#mc-checklist > form.mc-sheet,
+  html:root body dialog#mc-checklist > footer.mc-sheet-footer {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (max-width: 520px) {
+  html:root body #mc-store-cards .mc-branch-grid,
+  html:root body #mc-app .mc-setup-stores .mc-branch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Densidade da lista de unidades e do formulário de auditoria. */
+html:root body #mc-content #mc-store-cards .mc-branch-card {
+  min-height: 0;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+html:root body #mc-content #mc-store-cards .mc-branch-copy {
+  gap: var(--space-1);
+}
+
+html:root body dialog#mc-checklist .mc-sheet-row {
+  padding-block: var(--space-2);
+}
+
+@media (max-width: 760px) {
+  html:root body #mc-app {
+    padding-inline: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  html:root body #mc-content,
+  html:root body #mc-app .mc-setup-panel,
+  html:root body #mc-app form.mc-setup,
+  html:root body #mc-store-cards .mc-branch-grid {
+    gap: var(--space-2);
+  }
+
+  html:root body #mc-app .mc-setup-panel,
+  html:root body #mc-app form.mc-setup fieldset {
+    min-inline-size: 0;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  html:root body #mc-app .mc-setup-stores .mc-branch-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr));
+    gap: var(--space-2);
+  }
+
+  html:root body #mc-app .mc-setup-stores .mc-branch-grid button {
+    min-width: 0;
+    padding: var(--space-1) var(--space-2);
+    gap: var(--space-1);
+  }
+
+  html:root body #mc-app form.mc-setup .mc-recipients {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html:root body #mc-app form.mc-setup .mc-setup-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  html:root body #mc-app form.mc-setup .mc-setup-dates > label {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+
+  html:root body #mc-app form.mc-setup .mc-setup-dates > label:has(input[type="time"]) {
+    flex-basis: 7rem;
+  }
+
+  html:root body #mc-app form.mc-setup .mc-setup-dates > label:last-child {
+    flex-basis: 100%;
+  }
+
+  html:root body #mc-content .mc-grid,
+  html:root body #mc-audit-history .mc-month-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  html:root body.portal-module dialog#mc-checklist > .mc-top,
+  html:root body.portal-module dialog#mc-checklist > footer.mc-sheet-footer {
+    padding-block: var(--space-2);
+    row-gap: var(--space-1);
+  }
+
+  html:root body.portal-module dialog#mc-checklist .mc-choice {
+    min-height: var(--control-touch);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  html:root body.portal-module dialog#mc-checklist .mc-sheet-row,
+  html:root body.portal-module dialog#mc-checklist .mc-row-choices {
+    row-gap: var(--space-1);
+  }
+
+  html:root body.portal-module dialog#mc-checklist footer.mc-sheet-footer button[data-do] {
+    padding-inline: var(--space-2);
+    min-height: var(--control-touch);
+  }
+}
+
+@media (max-width: 38rem) {
+  html:root body #mc-content #mc-store-cards .mc-branch-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  html:root body #mc-content #mc-store-cards .mc-unit-top {
+    grid-row: 1 / 3;
+  }
+
+  html:root body #mc-content #mc-store-cards .mc-unit-symbol {
+    width: var(--control-height);
+    height: var(--control-height);
+  }
+
+  html:root body #mc-content #mc-store-cards .mc-unit-symbol svg {
+    width: var(--space-6);
+    height: var(--space-6);
+  }
+
+  html:root body #mc-content #mc-store-cards .mc-branch-state {
+    grid-column: 2;
+    border: 0;
+    padding-block: 0;
+    min-height: 0;
+  }
+}
+
+/* A preparação e a configuração usam a mesma janela central no módulo. */
+html:root body dialog.mc-centered[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(58rem, calc(100% - var(--space-6)));
+  max-width: 100%;
+  height: fit-content;
+  max-height: calc(100dvh - var(--space-6));
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-panel);
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+  box-shadow: var(--shadow-overlay);
+}
+html:root body dialog.mc-centered::backdrop {
+  background: color-mix(in srgb, var(--v3-navy) 38%, var(--tom-transparente));
+}
+html:root body #mc-app #mc-preparation .mc-setup-panel {
+  margin: 0;
+  padding: var(--space-4);
+  border: 0;
+  box-shadow: none;
+}
+html:root body #mc-app #mc-preparation form.mc-setup {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  align-items: start;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas: "stores stores" "people visit" "error error" "actions actions";
+}
+#mc-preparation .mc-setup-stores { grid-area: stores; }
+#mc-preparation .mc-recipients { grid-area: people; }
+#mc-preparation .mc-setup-visit { grid-area: visit; }
+#mc-preparation .mc-setup-actions { grid-area: actions; }
+#mc-preparation form > .mc-error { grid-area: error; }
+html:root body #mc-app #mc-preparation .mc-recipients,
+html:root body #mc-checklist .mc-recipients {
+  display: block;
+  min-width: 0;
+}
+html:root body #mc-preparation .mc-setup-heading { display: block; }
+html:root body #mc-preparation .mc-setup-heading p { margin-top: var(--space-1); }
+html:root body .mc-people-picker {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line-strong);
+  border-radius: var(--v3-radius-inset);
+  padding: 0;
+}
+html:root body .mc-people-picker > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-touch);
+  padding: var(--space-1) var(--space-3);
+  color: var(--v3-navy);
+  cursor: pointer;
+}
+.mc-people-count { margin-inline-start: auto; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--v3-muted); }
+.mc-people-body { display: grid; gap: var(--space-2); padding: var(--space-2); border-top: var(--v3-border-1) solid var(--v3-line); }
+.mc-people-search { display: grid; gap: var(--space-1); }
+.mc-people-search input { min-width: 0; width: 100%; }
+.mc-people-list { display: grid; max-height: min(35dvh,18rem); overflow-y: auto; overscroll-behavior: contain; }
+html:root body .mc-people-list .mc-person {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--control-touch);
+  padding: var(--space-2);
+  margin: 0;
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+  cursor: pointer;
+}
+html:root body .mc-person > input { width: var(--space-4); height: var(--space-4); min-height: 0; margin: 0; }
+.mc-person > span { display: grid; gap: var(--space-1); overflow-wrap: anywhere; }
+.mc-person small, .mc-people-selected, .mc-no-people { color: var(--v3-muted); }
+.mc-person:has(input:checked) { background: var(--v3-blue-tint); }
+.mc-people-selected { margin: var(--space-2) 0 0; overflow-wrap: anywhere; }
+.mc-people-done { justify-self: end; }
+html:root body .mc-person[hidden], .mc-people-empty[hidden], .mc-people-selected:empty,
+#mc-preparation .mc-error:empty, .mc-config-form .mc-error:empty { display: none; }
+.mc-config-head,.mc-config-catalog,.mc-config-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+}
+.mc-config-head h2,.mc-config-section h3,.mc-config-catalog h3,.mc-config-catalog p,.mc-config-facts { margin: 0; }
+.mc-config-section,.mc-config-catalog { padding: var(--space-4); border: var(--v3-border-1) solid var(--v3-line); border-radius: var(--v3-radius-card); background: var(--v3-surface); }
+.mc-config-section > h3 { margin-bottom: var(--space-2); color: var(--v3-navy); }
+.mc-config-row { padding-block: var(--space-3); border-top: var(--v3-border-1) solid var(--v3-line); }
+.mc-config-area { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mc-config-area h3 { font-size: var(--v3-font-card); }
+.mc-config-area span,.mc-config-facts dt,.mc-config-catalog p,.mc-config-form small { color: var(--v3-muted); }
+.mc-config-facts { display: flex; gap: var(--space-6); }
+.mc-config-facts dt { font-size: var(--v3-font-small); }
+.mc-config-facts dd { margin: var(--space-1) 0 0; font-weight: var(--v3-weight-bold); }
+.mc-config-catalog { background: var(--v3-track); flex-wrap: wrap; }
+html:root body dialog#mc-dialog:has(.mc-config-form) { width: min(46rem, calc(100% - var(--space-6))); }
+html:root body dialog#mc-dialog:has(.mc-config-form) > header { padding: var(--space-3) var(--space-4); margin: 0; background: var(--v3-track); }
+html:root body dialog#mc-dialog .mc-config-form { display: grid; max-width: none; margin: 0; padding: var(--space-4); gap: var(--space-3); }
+.mc-config-form fieldset { min-width: 0; margin: 0; padding: var(--space-3); border: var(--v3-border-1) solid var(--v3-line); border-radius: var(--v3-radius-inset); display: grid; gap: var(--space-2); }
+.mc-config-form legend { padding-inline: var(--space-1); color: var(--v3-navy); font-weight: var(--v3-weight-bold); }
+.mc-config-leaders h3 { margin: var(--space-1) 0; font-size: var(--v3-font-small); }
+.mc-config-pair { display: grid; gap: var(--space-2) var(--space-3); grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+.mc-config-pair > label, .mc-config-pair input, .mc-config-pair select { min-width: 0; width: 100%; }
+.mc-days,.mc-config-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.mc-config-actions { justify-content: flex-end; }
+html:root body .mc-days .mc-day { display: flex; align-items: center; gap: var(--space-1); min-height: var(--control-touch); padding-inline: var(--space-2); border: var(--v3-border-1) solid var(--v3-line); border-radius: var(--v3-radius-inset); }
+html:root body .mc-day input { min-height: 0; width: var(--space-4); height: var(--space-4); margin: 0; }
+.mc-day:has(:checked) { background: var(--v3-blue-tint); }
+
+@media (max-width: 45rem) {
+  html:root body #mc-app #mc-preparation form.mc-setup {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "stores" "people" "visit" "error" "actions";
+  }
+  html:root body #mc-app #mc-preparation .mc-setup-panel,
+  html:root body dialog#mc-dialog .mc-config-form { padding: var(--space-3); }
+  .mc-config-row { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .mc-config-facts { grid-column: 1; gap: var(--space-3); }
+  .mc-config-row button { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (max-width: 24rem) {
+  .mc-config-row { grid-template-columns: minmax(0,1fr); }
+  .mc-config-row button { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+
+html:root body #mc-dialog .mc-config-form .mc-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,4.5rem),1fr));
+  gap: var(--space-1);
+}
+html:root body #mc-dialog .mc-config-form .mc-day { min-width: 0; width: auto; justify-content: center; }
+html:root body #mc-dialog:has(.mc-config-form) > header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+}
+
+html:root body .mc-people-list {
+  display: flex;
+  flex-direction: column;
+}
+html:root body .mc-people-list .mc-person {
+  flex: none;
+  height: auto;
+  max-height: none;
+  align-self: stretch;
+}
+html:root body .mc-person > span { gap: 0; }
+
+.mc-config-section .mc-config-head {
+  padding-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+.mc-config-section .mc-config-row {
+  display: grid;
+  grid-template-columns: minmax(10rem,1.25fr) minmax(16rem,2fr) auto;
+  padding: var(--space-3) var(--space-1);
+}
+.mc-config-facts {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--space-2) var(--space-3);
+}
+.mc-config-row .mc-config-area h3 { color: var(--v3-navy); }
+@media (max-width: 45rem) {
+  .mc-config-section .mc-config-row {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: var(--space-2);
+  }
+  .mc-config-row .mc-config-facts { grid-row: 2; grid-column: 1 / -1; }
+  .mc-config-section .mc-config-row button { grid-row: 1; grid-column: 2; }
+}
+
+/* Identidade das unidades e continuidade do histórico */
+html:root body #mc-content #mc-store-cards .mc-unit-symbol {
+  color: var(--mc-pro-tone);
+  background: color-mix(in srgb, var(--mc-pro-tone) 12%, var(--v3-surface));
+}
+#mc-content > :is(#mc-store-overview, .mc-local-recovery):empty {
+  display: none;
+}
+html:root body #mc-content > .mc-month-toolbar {
+  margin-block-start: 0;
+}
+html:root body #mc-app #mc-preparation .mc-setup-stores .mc-branch-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+html:root body #mc-app #mc-preparation .mc-branch-grid > .btn {
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  white-space: normal;
+  line-height: var(--leading-body);
+}
+html:root body #mc-app #mc-preparation .mc-branch-grid > .btn::before {
+  width: var(--space-6);
+  height: var(--space-6);
+  background: var(--mc-pro-tone);
+}
+html:root body :is(#mc-preparation, #mc-checklist) button[data-do="checklist-close"],
+html:root body #mc-app form.mc-setup .mc-setup-actions button[data-do="checklist-close"],
+html:root body #mc-dialog .mc-close-confirm [data-do="checklist-discard"] {
+  --intent-bg: var(--v3-red-tint);
+  --intent-ink: var(--v3-red-deep);
+  --intent-edge: var(--v3-red-border);
+  color: var(--v3-red-deep);
+  background: var(--v3-red-tint);
+  border-color: var(--v3-red-border);
+  border-radius: var(--v3-radius-inset);
+}
+html:root body #mc-dialog.mc-centered:has(.mc-close-confirm, .mc-new-confirm) {
+  width: min(31rem, calc(100% - var(--space-6)));
+  padding: var(--space-4);
+}
+html:root body #mc-dialog:has(.mc-close-confirm, .mc-new-confirm) > header {
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  border-bottom: var(--v3-border-1) solid var(--v3-line);
+}
+html:root body #mc-dialog:has(.mc-close-confirm) > header [data-do="close"],
+#mc-dialog .mc-close-confirm .mc-error:empty {
+  display: none;
+}
+html:root body #mc-dialog :is(.mc-close-confirm, .mc-new-confirm) {
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  gap: var(--space-3);
+}
+#mc-dialog .mc-close-confirm p { margin: 0; }
+html:root body #mc-dialog .mc-close-confirm .mc-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-2);
+}
+#mc-dialog .mc-close-confirm [data-do="checklist-discard"] { grid-column: 1 / -1; }
+html:root body #mc-dialog .mc-close-confirm [data-do="checklist-keep"] {
+  --intent-bg: var(--v3-green);
+  --intent-ink: var(--on-color);
+  --intent-edge: var(--v3-green);
+  background: var(--v3-green);
+  color: var(--on-color);
+  border-color: var(--v3-green);
+}
+
+/* Sede e equipes das unidades */
+html:root body .mc-people-list .mc-person {
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: var(--space-2);
+  border-radius: var(--v3-radius-inset);
+  padding: var(--space-2);
+}
+html:root body .mc-person > input { grid-column: 3; grid-row: 1; accent-color: var(--v3-blue); }
+html:root body .mc-person > span:not(.mc-person-initials) { grid-column: 2; grid-row: 1; min-width: 0; }
+html:root body .mc-person > .mc-person-initials {
+  grid-column: 1; grid-row: 1; display: grid; place-items: center;
+  height: var(--control-compact); width: var(--control-compact);
+  border-radius: var(--v3-radius-inset);
+  color: var(--v3-navy); background: var(--v3-track);
+  font-size: var(--v3-font-small); font-weight: var(--v3-weight-bold);
+}
+html:root body .mc-person:has(input:checked) .mc-person-initials { color: var(--on-color); background: var(--v3-blue); }
+html:root body .mc-person:focus-within { outline: var(--v3-border-2) solid var(--v3-blue); outline-offset: calc(-1 * var(--v3-border-2)); }
+html:root body dialog#mc-checklist .mc-category-rail { display: block; }
+html:root body dialog#mc-checklist .mc-category-tabs {
+  display: block; position: static; overflow: visible; min-width: 0; background: var(--v3-surface);
+  border-radius: var(--v3-radius-inset); padding: var(--space-2) var(--space-3);
+}
+#mc-checklist .mc-section-select { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); color: var(--v3-navy); }
+#mc-checklist .mc-section-select select { flex: 1 1 17rem; min-width: 0; max-width: 34rem; min-height: var(--control-height); }
+html:root body dialog#mc-checklist .mc-sheet-row { align-items: center; }
+html:root body dialog#mc-checklist .mc-row-item {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 0;
+  font-size: var(--font-body); line-height: var(--leading-tight); min-width: 0;
+}
+#mc-checklist .mc-row-item > button { flex: none; }
+html:root body dialog#mc-checklist button.mc-choice {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: var(--control-height); font-size: var(--v3-font-small);
+}
+html:root body dialog#mc-checklist .mc-choice-label { display: inline; }
+html:root body dialog#mc-checklist .mc-row-evidence button[data-do="audit-photo-add"] {
+  align-self: center; border-radius: var(--v3-radius-inset);
+}
+html:root body #mc-dialog .mc-close-confirm :is([data-do="draft-delete"],[data-do="draft-delete-confirm"]) {
+  color: var(--v3-red-deep); background: var(--v3-red-tint); border-color: var(--v3-red-border);
+}
+#mc-dialog .mc-close-confirm [data-do="draft-delete"] { grid-column: 1 / -1; }
+@media (min-width: 1101px) {
+  html:root body dialog#mc-checklist :is(.mc-sheet-row,.mc-table-head) {
+    grid-template-columns: 2.4rem minmax(10rem,1.5fr) repeat(4,minmax(5.6rem,.8fr)) minmax(4.5rem,.44fr) minmax(12rem,1.65fr);
+    align-items: center; column-gap: var(--space-2);
+  }
+  html:root body dialog#mc-checklist .mc-row-evidence {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+    gap: var(--space-1) var(--space-2); padding: 0 0 0 var(--space-2);
+  }
+  html:root body dialog#mc-checklist .mc-row-evidence textarea { min-height: var(--control-height); }
+  #mc-checklist .mc-row-evidence [data-photos], #mc-checklist .mc-row-evidence .mc-evidence-error { grid-column: 1 / -1; }
+  #mc-checklist .mc-row-evidence [data-photos]:empty { display: none; }
+}
+@media (max-width: 760px) {
+  html:root body dialog#mc-checklist button.mc-choice { min-height: var(--control-touch); }
+  #mc-checklist .mc-section-select { display: grid; gap: var(--space-1); }
+  #mc-checklist .mc-section-select select { width: 100%; }
+}
+
+html:root body dialog#mc-checklist .mc-item-tools { display: flex; align-items: center; gap: var(--space-1); }
+html:root body dialog#mc-checklist .mc-item-tools [data-do="sheet-skip"] {
+  padding-inline: var(--space-2); color: var(--v3-blue); background: var(--v3-surface);
+  border-color: var(--v3-line); border-radius: var(--v3-radius-inset); box-shadow: none;
+}
+html:root body dialog#mc-checklist .mc-choice-cell {
+  align-items: center; border: 0; background: var(--tom-transparente); padding: 0;
+}
+@media (min-width:1101px) {
+  html:root body dialog#mc-checklist :is(.mc-sheet-row,.mc-table-head) {
+    grid-template-columns: 2.4rem minmax(12rem,1.55fr) repeat(4,minmax(5.6rem,.78fr)) minmax(6rem,.5fr) minmax(12rem,1.65fr);
+  }
+  html:root body dialog#mc-checklist .mc-table-head > span { overflow-wrap: normal; }
+  html:root body dialog#mc-checklist .mc-score { padding: 0; }
+}
+@media (max-width:480px) {
+  html:root body dialog#mc-checklist .mc-row-item { flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+}
+
+/* O resumo da identificação ocupa uma linha inteira também dentro do formulário rolável. */
+html:root body dialog#mc-checklist .mc-sheet > details.mc-ident {
+  flex: none; height: auto; overflow: visible; padding: var(--space-1) var(--space-3);
+}
+html:root body dialog#mc-checklist .mc-sheet > details.mc-ident:not([open]) {
+  min-block-size: calc(var(--control-touch) + var(--space-2) + var(--v3-border-2));
+}
+html:root body dialog#mc-checklist .mc-sheet > details.mc-ident > summary { min-height: var(--control-touch); }
+html:root body dialog#mc-checklist .mc-category-rail { padding: 0; }
+@media (max-width:760px) {
+  html:root body dialog#mc-checklist .mc-category-band {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+    gap: var(--space-1) var(--space-2);
+  }
+  html:root body dialog#mc-checklist .mc-category-band [data-do="audit-bulk"] { grid-column: 1; width: auto; }
+  html:root body dialog#mc-checklist .mc-category-band [data-do="audit-legend"] { grid-column: 2; justify-self: end; }
+}
+
+html:root body dialog#mc-checklist .mc-sheet > details.mc-ident > summary { padding-block: 0; }
+@media (max-width: 760px) {
+  html:root body dialog#mc-checklist .mc-sheet-row:not(.mc-obs-open) .mc-row-evidence > label:has(textarea:placeholder-shown) { display: none; }
+}
+
+/* A mesma identidade acompanha a unidade no cartão, na escolha e no histórico. */
+#mc-app [data-store-index] {
+  --mc-unit-fill: color-mix(in srgb, var(--mc-pro-tone) 13%, var(--v3-surface));
+  --mc-unit-ink: color-mix(in srgb, var(--mc-pro-tone) 78%, var(--v3-navy));
+}
+#mc-app [data-store-index="0"] { --mc-unit-fill: var(--v3-yellow); --mc-unit-ink: var(--v3-navy); }
+html:root body #mc-content #mc-store-cards .mc-unit-symbol,
+html:root body #mc-app #mc-preparation .mc-setup-symbol,
+html:root body #mc-app .mc-history-unit {
+  color: var(--mc-unit-ink); background: var(--mc-unit-fill);
+  border-radius: var(--v3-radius-inset);
+}
+html:root body #mc-app #mc-preparation .mc-branch-grid > .btn::before { content: none; }
+#mc-preparation .mc-setup-symbol {
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--space-6); height: var(--space-6);
+}
+#mc-app .mc-branch-icon { fill: none; stroke: currentColor; }
+#mc-preparation .mc-setup-symbol svg, #mc-app .mc-history-unit svg {
+  flex: none; height: var(--space-4); width: var(--space-4);
+}
+#mc-app .mc-history-unit {
+  display: inline-flex; align-items: center; justify-self: start;
+  gap: var(--space-1); padding: var(--space-1) var(--space-2);
+  font-size: var(--v3-font-small); font-weight: var(--v3-weight-bold);
+}
+html:root body #mc-audit-history .mc-board-open {
+  display: grid; justify-items: start; align-content: start; text-align: start;
+  min-width: 0; gap: var(--space-1); overflow-wrap: anywhere;
+}
+html:root body #mc-audit-history .mc-month-grid {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+}
+
+/* Coluna de ferramentas com a mesma largura para todos os critérios. */
+html:root body dialog#mc-checklist .mc-row-item {
+  display: grid; grid-template-columns: minmax(0,1fr) max-content;
+  align-items: center; gap: var(--space-2); min-width: 0;
+}
+html:root body dialog#mc-checklist .mc-row-item > span { min-width: 0; overflow-wrap: anywhere; }
+html:root body dialog#mc-checklist .mc-item-tools {
+  display: grid; grid-template-columns: var(--control-compact) max-content;
+  align-items: center; justify-self: end; gap: var(--space-1);
+}
+html:root body dialog#mc-checklist .mc-item-tools > .btn {
+  position: static; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 0; width: 100%; height: var(--control-compact); min-height: var(--control-compact);
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+html:root body dialog#mc-checklist .mc-item-tools [data-do="sheet-skip"] {
+  padding-inline: var(--space-2); white-space: nowrap;
+}
+@media (max-width:760px), (pointer:coarse) {
+  html:root body dialog#mc-checklist .mc-item-tools { grid-template-columns: var(--control-touch) max-content; }
+  html:root body dialog#mc-checklist .mc-item-tools > .btn { min-height: var(--control-touch); }
+}
+html:root body dialog#mc-photo-picker.mc-centered[open] {
+  position: fixed; inset: 0; transform: none; margin: auto; height: fit-content;
+  width: min(25rem, calc(100% - var(--space-6))); max-height: calc(100dvh - var(--space-6)); padding: var(--space-4);
+}
+#mc-photo-picker header {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: 0; margin: 0 0 var(--space-3); background: var(--v3-surface);
+}
+#mc-photo-picker h2 { margin: 0; font-size: var(--v3-font-card); color: var(--v3-navy); }
+#mc-photo-picker [data-do="photo-picker-close"] { min-height: var(--control-touch); min-width: var(--control-touch); padding: 0; }
+#mc-photo-picker .mc-photo-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-2); }
+#mc-photo-picker .mc-photo-picker {
+  display: flex; width: 100%; min-width: 0; min-height: var(--control-touch);
+  align-items: center; justify-content: center; gap: var(--space-2); margin: 0;
+  padding: var(--space-2); border-radius: var(--v3-radius-inset);
+  color: var(--v3-navy); background: var(--v3-blue-tint); border: var(--v3-border-1) solid var(--v3-line);
+}
+#mc-photo-picker .mc-photo-picker svg { width: var(--space-5); height: var(--space-5); flex: none; color: var(--v3-blue); }
+#mc-photo-picker .mc-photo-picker:focus-within { outline: var(--v3-border-2) solid var(--v3-blue); }
+#mc-photo-picker .mc-error:empty { display: none; }
+@media (max-width:400px) {
+  html:root body dialog#mc-photo-picker.mc-centered[open] { padding: var(--space-3); }
+  #mc-photo-picker .mc-photo-picker { flex-direction: column; gap: var(--space-1); }
+}
+
+html:root body #mc-content .mc-month-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-3); padding-block: var(--space-2); margin-block: var(--space-2) 0;
+}
+#mc-content .mc-history-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); }
+#mc-content .mc-history-filters label { display: grid; gap: var(--space-1); min-width: 0; }
+#mc-content .mc-history-filters select { width: 100%; min-width: 0; }
+html:root body #mc-content #mc-history-count { margin: 0; color: var(--v3-muted); }
+html:root body #mc-audit-history .mc-month-grid { grid-template-columns: minmax(0,1fr); }
+html:root body #mc-audit-history :is(.mc-board-drafts > .mc-grid,.mc-history-records) {
+  display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,17rem),1fr)); gap: var(--space-3);
+  align-items: stretch; margin-block-start: var(--space-2);
+}
+html:root body #mc-audit-history .mc-board-card {
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2);
+  width: 100%; min-width: 0; max-width: 24rem; box-sizing: border-box; margin: 0;
+}
+#mc-audit-history .mc-board-card > :is(p,details) { margin: 0; }
+#mc-audit-history .mc-board-card > details:last-child { margin-top: auto; }
+html:root body #mc-audit-history .mc-history-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: var(--space-1) var(--space-3); padding: 0; border: 0; background: var(--v3-surface); color: var(--v3-navy);
+}
+#mc-audit-history .mc-history-heading h3 { margin: 0; }
+#mc-audit-history .mc-history-heading small { color: var(--v3-muted); }
+#mc-app .mc-branch-detail-grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: var(--space-3); margin-top: var(--space-3);
+}
+#mc-app .mc-branch-detail-grid > section {
+  min-width: 0; padding: var(--space-3); border: var(--v3-border-1) solid var(--v3-line);
+  border-radius: var(--v3-radius-inset); background: var(--v3-surface);
+}
+html:root body #mc-store-overview .mc-branch-detail-grid section h3 { font-size: var(--v3-font-card); margin: 0; }
+html:root body #mc-store-overview .mc-branch-detail-grid .mc-store-info {
+  grid-template-columns: minmax(0,1fr); gap: var(--space-2); border: 0; padding: 0;
+}
+#mc-store-overview .mc-store-info dt { color: var(--v3-muted); }
+#mc-store-overview .mc-store-info dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width:600px) {
+  #mc-content .mc-history-filters { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) minmax(5.3rem,auto); }
+  html:root body #mc-audit-history .mc-board-card { max-width: 100%; }
+}
+
+html:root body #mc-audit-history .mc-board-open {
+  border: 0; box-shadow: none; background: var(--v3-surface); border-radius: var(--v3-radius-inset);
+  padding: var(--space-1); min-height: var(--control-touch); justify-content: stretch;
+}
+html:root body #mc-audit-history .mc-board-open:hover { background: var(--v3-track); }
+html:root body #mc-audit-history details.mc-board-month > .mc-history-records {
+  padding: 0; margin: var(--space-1) 0;
+}
+html:root body #mc-audit-history .mc-board-month > summary { padding: var(--space-2) 0; }
+html:root body #mc-store-overview .mc-branch-detail-grid .mc-top { align-items: baseline; flex-wrap: wrap; }
+@media (max-width:600px) {
+  html:root body #mc-audit-history :is(.mc-store-column,.mc-board-drafts) { padding: var(--space-2); }
+  html:root body #mc-audit-history details.mc-board-month { padding: var(--space-1) var(--space-2); }
+  html:root body #mc-store-overview > section.mc-store-overview { padding: var(--space-2); gap: var(--space-2); }
+  html:root body #mc-store-overview details.mc-store-details { margin: 0; padding: var(--space-2); }
+  #mc-app .mc-branch-detail-grid { gap: var(--space-2); }
+}
+
+html:root body #mc-audit-history details.mc-board-drafts {
+  padding: 0; border: 0; border-radius: 0; background: var(--tom-transparente); box-shadow: none;
+}
+html:root body #mc-audit-history details.mc-board-drafts > summary {
+  width: fit-content; max-width: 100%; padding: var(--space-1) 0; gap: var(--space-2);
+}
+#mc-audit-history .mc-draft-count {
+  display: inline-grid; place-items: center; min-width: var(--space-6); padding: var(--space-1);
+  background: var(--v3-yellow-tint); color: var(--v3-navy); border-radius: var(--v3-radius-inset);
+}
+
+/* Seleção da seção e explicação das situações */
+html:root body dialog#mc-checklist .mc-category-tabs {
+  padding: var(--space-2) var(--space-3); background: var(--v3-surface);
+  border: var(--v3-border-1) solid var(--v3-line); border-radius: var(--v3-radius-card);
+}
+#mc-checklist .mc-section-select { display: grid; grid-template-columns: auto minmax(0,30rem); align-items: center; }
+#mc-checklist .mc-section-select > span { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--v3-weight-bold); }
+#mc-checklist .mc-section-select svg { width: var(--space-5); height: var(--space-5); color: var(--v3-blue); }
+#mc-checklist .mc-section-select select { width: 100%; }
+html:root body dialog#mc-dialog.mc-centered:has(.mc-status-help) {
+  width: min(25rem,calc(100% - var(--space-6))); padding: var(--space-4);
+}
+#mc-dialog:has(.mc-status-help) header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 0; margin: 0; }
+#mc-dialog:has(.mc-status-help) h2 { margin: 0; font-size: var(--v3-font-card); }
+#mc-dialog .mc-status-help { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; }
+#mc-dialog .mc-status-help > div { display: grid; grid-template-columns: minmax(6rem,.8fr) minmax(0,1.4fr); gap: var(--space-2); align-items: baseline; }
+#mc-dialog .mc-status-help dt { color: var(--v3-navy); font-weight: var(--v3-weight-bold); }
+#mc-dialog .mc-status-help dd { margin: 0; }
+html:root body dialog#mc-viewer.mc-centered[open] {
+  display: grid; grid-template-rows: auto minmax(0,1fr) auto; justify-items: stretch;
+  gap: var(--space-2); padding: var(--space-3); margin: auto; inset: 0;
+  width: fit-content; max-width: calc(100vw - var(--space-6)); height: fit-content;
+  max-height: calc(100dvh - var(--space-6)); overflow: auto; scrollbar-gutter: auto;
+}
+#mc-viewer.mc-centered header { position: static; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0; padding: 0; }
+#mc-viewer.mc-centered h2 { margin: 0; font-size: var(--v3-font-card); }
+html:root body #mc-viewer.mc-centered img { display: block; justify-self: center; width: auto; height: auto; max-width: 100%; min-height: 0; max-height: min(75dvh,calc(100dvh - 10rem)); object-fit: contain; }
+#mc-viewer.mc-centered .mc-actions { justify-content: center; margin: 0; }
+#mc-viewer.mc-centered .mc-actions[hidden] { display: none; }
+html:root body :is(#mc-viewer,#mc-photo-picker,#mc-dialog:has(.mc-status-help)).mc-centered[open] { animation: none; scrollbar-gutter: auto; }
+@media(max-width:600px) {
+  #mc-checklist .mc-section-select { grid-template-columns: minmax(0,1fr); }
+  html:root body dialog#mc-checklist .mc-category-tabs { padding: var(--space-2); }
+}
+
+#mc-checklist .mc-section-select { grid-template-columns: auto minmax(0,30rem) auto; justify-content: start; }
+#mc-checklist .mc-section-select .mc-section-count { color: var(--v3-muted); font-size: var(--v3-font-small); white-space: nowrap; }
+@media (max-width:600px) {
+  #mc-checklist .mc-section-select { grid-template-columns: minmax(0,1fr) auto; }
+  #mc-checklist .mc-section-select select { grid-column: 1 / -1; grid-row: 2; }
+  #mc-checklist .mc-section-select .mc-section-count { grid-row: 1; grid-column: 2; }
+}
+
+html:root body #mc-photo-picker label.mc-photo-picker input[type=file] {
+  box-sizing: border-box; inset: 0; width: 100%; height: 100%; min-height: 0; min-width: 0;
+  padding: 0; margin: 0; border: 0;
+}
+html:root body dialog#mc-checklist .mc-category-rail { width: 100%; max-width: 52rem; box-sizing: border-box; }
+html:root body dialog#mc-checklist .mc-category-tabs {
+  width: 100%; box-sizing: border-box; border: 0; box-shadow: none; mask-image: none;
+}
+#mc-checklist .mc-section-select { grid-template-columns: auto minmax(0,1fr) auto; }
+@media (max-width:600px) {
+  #mc-checklist .mc-section-select { grid-template-columns: minmax(0,1fr) auto; }
+}
+
+html:root body #mc-app[data-queue-action]{max-width:740px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+html:root body #mc-app[data-queue-action] .mc-card {display:grid;gap:var(--space-3);padding:var(--space-4);min-width:0}
+html:root body #mc-app[data-queue-action] :is(p,h2){margin:0;white-space:pre-wrap}
+html:root body #mc-app[data-queue-action] :is(.mc-error:empty,.mc-photos:empty,[hidden]){display:none}
+html:root body #mc-app[data-queue-action] textarea {min-height:72px}
+html:root body #mc-app[data-queue-action] button[type=submit]{justify-self:end}
+@media(max-width:520px){html:root body #mc-app[data-queue-action]{padding:var(--space-2);gap:var(--space-2)}
+html:root body #mc-app[data-queue-action] button[type=submit]{width:100%}}

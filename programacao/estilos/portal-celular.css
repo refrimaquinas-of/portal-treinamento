@@ -1,0 +1,61 @@
+/* Controles relacionados permanecem na mesma faixa. */
+@media (max-width: 760px) {
+ html body :is(.st-inbox-nav,.dw-tabs,.panel-nav:has([data-queue]),#v3-biblioteca-view .v3-seg-bar):has(> :nth-child(3):last-child) {
+   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;
+   inline-size:100%;max-inline-size:100%;min-inline-size:0;box-sizing:border-box;overflow:visible;
+ }
+ html body :is(.st-inbox-nav,.dw-tabs,.panel-nav:has([data-queue]),#v3-biblioteca-view .v3-seg-bar):has(> :nth-child(3):last-child)>:is(a,button) {
+   width:100%;max-width:100%;min-width:0;min-height:44px;height:auto;box-sizing:border-box;
+   line-height:1.24;font-size:var(--font-caption);padding:7px 3px;gap:3px;
+   display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;
+   text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;margin:0;
+ }
+ html body .dw-tabs:has(> :nth-child(3):last-child)>button{flex-direction:column}
+ html body .dw-tabs:has(> :nth-child(3):last-child)>button>span:first-child{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ html body .dw-tabs:has(> :nth-child(4):last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ html body .dw-tabs:has(> :nth-child(4):last-child) .dw-tab{min-width:0;width:100%;white-space:normal;min-height:44px}
+ html body .dw-hero-copy h1,html body .portal-page-title h1:only-child{
+   font-size:var(--font-section);line-height:1.22;letter-spacing:-.018em;text-wrap:balance;overflow-wrap:break-word;
+ }
+ html body .portal-page-title:has([data-mkt-open-pill]:not([hidden])) {
+   display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px
+ }
+ html body .portal-page-title:has([data-mkt-open-pill]:not([hidden])) h1{flex:1 0 100%;margin:0}
+ html body .portal-page-title .v3-head-pill:is([data-mkt-open-pill],[data-mkt-apr-pill]){padding:4px 7px;font-size:var(--font-caption);white-space:nowrap}
+ html body .tools:has(>#assign:not([hidden])):has(#date){display:grid;grid-template-columns:minmax(112px,1.4fr) minmax(0,.85fr) minmax(0,1fr);gap:5px;align-items:end}
+ html body .tools:has(#date):has(#assign) :is(label,#assign){font-size:var(--font-caption);line-height:1.2;min-width:0;max-width:100%;padding-inline:2px;white-space:normal;text-align:center;justify-content:center;min-height:44px}
+ html body .tools:has(#assign) #date{width:100%;min-width:0;box-sizing:border-box;padding-inline:2px;font-size:var(--preserved-font-size-3771a88ed5)}
+ html body :is(.nf-summary dl.facts,.ct-section dl.facts,dl.sr-summary):has(> div:nth-child(3):last-child) {
+   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;
+ }
+ html body :is(.nf-summary dl.facts,.ct-section dl.facts,dl.sr-summary):has(> div:nth-child(3):last-child)>div{
+   display:flex;flex-direction:column;gap:5px;padding:7px 5px;min-width:0;grid-column:auto;
+ }
+ html body :is(.nf-summary dl.facts,.ct-section dl.facts,dl.sr-summary):has(> div:nth-child(3):last-child) :is(dt,dd){font-size:var(--font-caption);line-height:1.28;margin:0;overflow-wrap:anywhere;white-space:normal}
+ html body :is(.nf-summary dl.facts,.ct-section dl.facts,dl.sr-summary):has(> div:nth-child(3):last-child) dd{margin-top:auto;font-weight:var(--weight-bold)}
+ html body .v3-toolbar-inline:has([data-lmode]){min-width:0;flex-wrap:wrap}
+ html body #v3-biblioteca-view .v3-toolbar-inline:has([data-lmode]) .v3-seg-bar{flex:1 0 100%}
+ html body .v3-toolbar-inline:has([data-lmode]) .v3-seg-bar [data-lmode]{font-size:var(--font-support);min-width:0}
+}
+@media(max-width:760px){
+ html:root body :is(#security-tasks .st-inbox-nav,#dept-work-app .dw-inbox-nav):has(> button:nth-child(3):last-child){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ html:root body :is(#security-tasks .st-inbox-nav,#dept-work-app .dw-inbox-nav):has(> button:nth-child(3):last-child)>button:nth-child(n){grid-column:auto;font-size:var(--font-caption);padding:6px 3px;line-height:1.24;min-width:0;min-height:44px;white-space:normal;text-align:center}
+ html:root body #main .mkt-department-header .portal-page-title:has([data-mkt-open-pill]:not([hidden])){display:grid;grid-template-columns:repeat(2,max-content);gap:5px;justify-content:start}
+ html:root body #main .mkt-department-header .portal-page-title:has([data-mkt-open-pill]:not([hidden]))>h1{grid-column:1/-1}
+ html:root body #dept-work-app .dw-hero-copy h1,html:root body .portal-page-copy .portal-page-title>h1:only-child{font-size:var(--font-section);letter-spacing:-.022em;max-width:100%;width:auto}
+ html:root body .portal-page-copy:has(.portal-page-title>h1:only-child){flex-basis:100%;min-width:0}
+}
+@media(min-width:761px){
+ html body :is(.nf-summary,.ct-section) dl.facts:has(>div:nth-child(3):last-child){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media (max-width:760px){
+ html:root body #main .portal-page-header .portal-page-title:has(h1:only-child)>h1:only-child,
+ html:root body #main>.department-heading.portal-page-header .portal-page-title>h1:only-child{
+  font-size:var(--font-section);max-width:100%;text-wrap:balance;line-height:1.22;white-space:normal;
+ }
+ html:root body #main .mkt-department-header .portal-page-title:has([data-mkt-open-pill]:not([hidden])) {grid-template-columns:repeat(2,minmax(0,max-content));min-width:0}
+ html:root body #main .mkt-department-header .portal-page-title .v3-head-pill:not([hidden]){font-size:var(--font-caption);line-height:1.25;padding:4px 6px;max-width:100%;white-space:normal}
+ html:root body .portal-page-copy:has(.portal-page-title h1:only-child){width:100%}
+ html:root body .dw-tabs button[data-dw-tab] span:first-child{word-break:normal;overflow-wrap:break-word;hyphens:auto}
+}

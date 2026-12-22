@@ -1,0 +1,781 @@
+/* Conversas da equipe. A tela reutiliza as cores e a escala do Portal. */
+html:root body #app #v3-atendimentos-view.v3-wa-shell {
+ --wa-dark:var(--color-blue);--wa-dark-focus:var(--color-navy);
+ --wa-rail-bg:var(--color-bg);--wa-header-bg:var(--color-surface);--wa-surface:var(--color-surface);--wa-surface-hover:var(--color-bg);--wa-row-active:var(--color-blue-soft);--wa-search-bg:var(--color-bg);
+ --wa-chip-bg:var(--color-bg);--wa-chip-hover:var(--color-blue-soft);--wa-chip-active-bg:var(--color-blue-soft);--wa-chip-active-ink:var(--color-blue);
+ --wa-accent:var(--color-blue);--wa-accent-hover:var(--color-navy);--wa-unread-badge:var(--color-blue);--wa-unread-ink:var(--color-blue);
+ --wa-canvas-bg:var(--color-bg);--wa-out-bg:var(--color-blue-soft);--wa-in-bg:var(--color-surface);
+ --wa-ink:var(--color-text);--wa-muted:var(--color-muted);--wa-icon:var(--color-muted);--wa-line:var(--color-line);--wa-line-strong:var(--color-line-strong);
+ --wa-tick-read:var(--color-blue);--wa-day-bg:var(--color-surface);--wa-radius-composer:var(--radius-control);--wa-radius-row:var(--radius-control);
+ --wa-font-title:21px;--wa-font-name:16px;--wa-quote-self:var(--color-blue);--wa-quote-self-ink:var(--color-blue);--wa-quote-other:var(--color-cyan);--wa-quote-other-ink:var(--color-navy);
+ --wa-reply-bar-bg:var(--color-bg);--wa-reply-card-bg:var(--color-surface);--wa-reply-row-bg:var(--color-blue-soft);
+ --wa-reply-row-shadow:inset 3px 0 0 var(--color-blue);--wa-reply-bubble-ring:0 0 0 2px var(--color-blue);--wa-reply-flash-shadow:0 0 0 2px var(--color-blue),0 0 0 7px rgba(var(--color-blue-rgb),.16);
+ --wa-chevron-bg-in:var(--color-surface);--wa-chevron-bg-out:var(--color-blue-soft);
+ --room-rail:66px;--room-face:49px;--room-area:clamp(320px,30%,420px);--room-height:62px;
+ --room-max:65%;--room-detail:clamp(300px,27vw,380px);--room-text:15px;--room-sm:13.5px;--room-head:17px;
+ --room-stroke:rgba(var(--color-navy-rgb),.105);--room-wash:rgba(var(--color-navy-rgb),.04);
+ --room-shadow:0 1px .5px rgba(var(--color-navy-rgb),.14);
+ --room-out:color-mix(in srgb,var(--color-blue) 11%,var(--color-surface));
+ --room-back:var(--color-bg);--room-pill:999px;--room-ease:cubic-bezier(.2,.82,.23,1);
+ color:var(--color-text);font-family:var(--font-family);isolation:isolate;background:var(--color-surface);
+ border-color:var(--color-line-strong)
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [hidden]{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell :is(button,a,summary,[role=button]):not(:disabled){cursor:pointer}
+html:root body #app #v3-atendimentos-view.v3-wa-shell :is(button,input,select,textarea,summary,a):focus-visible{outline:2px solid var(--color-blue);outline-offset:-2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell :is(button,input,select,textarea):disabled{cursor:not-allowed;opacity:.58}
+html:root body #app #v3-atendimentos-view.v3-wa-shell mark{background:var(--color-yellow);color:var(--color-navy);border-radius:var(--radius-inner)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell :is(.room-icon,.room-row-action,.room-dialog [data-room-close],.v3-wa-new-btn,.v3-wa-icon-btn) {
+ display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;box-sizing:border-box;
+ border:0;border-radius:var(--room-pill);background:var(--tom-transparente);color:var(--color-muted);padding:0;box-shadow:none;flex:0 0 auto
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-icon svg,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row-action svg,html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-icon-btn svg,html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-new-btn svg{width:21px;height:21px;stroke:currentColor}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-tools{display:flex;gap:0;margin-left:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell :is(.room-icon,.room-row-action,.v3-wa-icon-btn,.support-chat-menu summary):is(:hover,:focus-visible){background:var(--color-bg);color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-new-btn{background:var(--color-blue);color:var(--color-surface);border-radius:var(--room-pill);width:44px;height:44px;margin:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-new-btn:hover{background:var(--color-navy)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]) .v3-wa-sidebar{border-color:var(--color-line);overflow:hidden;min-height:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel.wa-directory-pane{display:flex;flex-direction:column;gap:0;background:var(--color-surface);min-width:0;overflow:hidden;padding:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-side-head{display:flex;align-items:center;height:var(--room-height);min-height:var(--room-height);padding:0 8px 0 16px;gap:4px;background:var(--color-surface);border:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-side-brand{flex:1;min-width:0;margin:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-side-brand>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-side-brand strong{color:var(--color-navy);font-size:var(--wa-font-title);font-weight:var(--weight-bold);line-height:1.22;letter-spacing:-.024em;white-space:nowrap}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-side-brand small{font-size:var(--font-caption);line-height:1.35;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-search-box{width:auto;margin:4px 14px 6px;padding:0 12px;gap:10px;min-height:44px;flex:0 0 44px;display:flex;align-items:center;background:var(--color-bg);border:1px solid var(--tom-transparente);box-shadow:none;border-radius:var(--radius)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-search-box:focus-within{border-color:var(--color-blue);background:var(--color-surface)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-search-box>svg{position:static;transform:none;flex:0 0 19px;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel input#v3-wa-search{padding:0;margin:0;width:100%;border:0;min-width:0;min-height:42px;background:var(--tom-transparente);box-shadow:none;outline:0;color:var(--color-text);font-size:var(--room-sm);font-weight:var(--weight-regular)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell input::placeholder,html:root body #app #v3-atendimentos-view.v3-wa-shell textarea::placeholder{color:var(--color-muted);opacity:1}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-chips-wrap{display:flex;align-items:center;gap:0;padding:0 8px 5px 12px;border-bottom:1px solid var(--color-line);position:relative;min-height:51px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-chips{display:flex;flex:1 1 auto;flex-flow:row nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-padding:12px;min-width:0;margin:0;padding:0;background:var(--tom-transparente);touch-action:pan-x}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-chips::-webkit-scrollbar{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-chips>.v3-wa-chip{font-weight:var(--weight-semibold);font-size:var(--font-support);padding:0 13px;white-space:nowrap;flex:0 0 auto;width:auto;min-width:44px;min-height:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;box-shadow:none;border-radius:var(--room-pill);background:var(--tom-transparente);isolation:isolate;position:relative;line-height:1.2;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-chip::before{content:"";position:absolute;z-index:-1;inset:5px 0;border-radius:var(--room-pill);background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-chip:is(:hover,.is-active,[aria-pressed=true]){color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-chip:is(:hover,.is-active,[aria-pressed=true])::before{background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-chip:is(.is-active,[aria-pressed=true])::before{box-shadow:inset 0 0 0 1px rgba(var(--color-blue-rgb),.2)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-chips-wrap.more-right [data-room=more-filters]{color:var(--color-blue);box-shadow:-6px 0 10px -8px var(--color-navy);border-radius:var(--radius-control)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-filterbar{display:flex;align-items:center;gap:8px;padding:0 12px;overflow-x:auto;flex:0 0 auto;scrollbar-width:thin}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-filterbar button{display:flex;align-items:center;gap:8px;border:0;background:var(--tom-transparente);color:var(--color-blue);min-height:44px;padding:0 4px;white-space:nowrap;font-weight:var(--weight-semibold);font-size:var(--font-support)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-filterbar svg{width:18px;height:18px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-list{flex:1 1 auto;min-height:0;padding:0;margin:0;overscroll-behavior:contain;scrollbar-width:thin;display:block}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-row{display:flex;align-items:center;position:relative;min-width:0;width:100%;height:72px;border-bottom:1px solid var(--color-line);isolation:isolate}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-row:hover{background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-row.selected{background:var(--color-blue-soft);box-shadow:inset 3px 0 var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-row button.v3-wa-chat-row{box-sizing:border-box;display:grid;grid-template-columns:var(--room-face) minmax(0,1fr);align-items:center;position:relative;gap:12px;background:var(--tom-transparente);color:var(--color-text);border:0;margin:0;padding:0 15px;min-width:0;width:100%;min-height:0;height:100%;border-radius:0;box-shadow:none;overflow:hidden;text-align:left;touch-action:pan-y}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .room-face,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-face>:is(span,img),html:root body #app #v3-atendimentos-view.v3-wa-shell .room-face .portal-avatar{display:grid;place-items:center;width:var(--room-face);height:var(--room-face);border-radius:var(--room-pill);overflow:hidden;font-size:var(--wa-font-name);font-weight:var(--weight-semibold);background:var(--color-blue-soft);color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row.selected .room-face>:is(span,img){background:var(--color-surface)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .room-face img{object-fit:cover;width:100%;height:100%}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .room-face svg{width:23px;height:23px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-row-copy{display:flex;flex-direction:column;justify-content:center;gap:4px;width:100%;min-width:0;padding:0;margin:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row :is(.v3-wa-row-top,.v3-wa-row-bottom){display:flex;align-items:center;gap:7px;min-width:0;min-height:21px;padding:0;margin:0;white-space:nowrap}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-row-top>strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;font-weight:var(--weight-semibold);font-size:var(--wa-font-name);line-height:1.28;color:var(--color-text)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .is-unread .v3-wa-row-top>strong{font-weight:var(--weight-bold);color:var(--color-navy)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-topic{flex:0 1 auto;min-width:0;max-width:33%;font-size:var(--font-caption);color:var(--color-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row time{flex:0 0 auto;margin-left:auto;font-size:var(--font-support);color:var(--color-muted);line-height:1.3}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .is-unread time{color:var(--color-blue);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-row-copy .v3-wa-preview{font-weight:var(--weight-regular);flex:1 1 auto;font-size:var(--room-sm);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-preview svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-row-badges{display:flex;align-items:center;gap:4px;flex-shrink:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-unread-pill{display:grid;place-items:center;height:20px;min-width:20px;line-height:1;padding-inline:4px;font-size:var(--font-caption);color:var(--color-surface);background:var(--color-blue);border-radius:var(--room-pill)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-unread-pill:empty{height:10px;min-width:10px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .room-flag svg{width:15px;height:15px;vertical-align:middle;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .room-row-action{position:absolute;right:4px;z-index:2;pointer-events:none;opacity:0;color:var(--color-blue);background:var(--color-surface);box-shadow:var(--shadow)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row:focus-within .room-row-action{opacity:1;pointer-events:auto}
+@media(hover:hover){html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row:hover .room-row-action{opacity:1;pointer-events:auto}}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .room-row-tag{display:inline-block;flex:0 0 7px;height:7px;border-radius:var(--room-pill);background:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row-tag[data-tag=waiting]{background:var(--color-amber)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row-tag[data-tag=pending]{background:var(--color-orange)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row-tag[data-tag=resolved]{background:var(--color-green)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-row-copy [data-wa-draft-label]:not([hidden]),html:root body #app #v3-atendimentos-view.v3-wa-shell [data-is-typing]{font-size:var(--font-support);color:var(--color-blue);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row [data-wa-draft-label]:not([hidden])~[data-wa-preview-body],html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-row-bottom:has([data-is-typing]) .v3-wa-preview,html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-title [data-is-typing]~small{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-title [data-is-typing]{order:2}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-is-typing] span{display:inline-block;font-weight:var(--weight-bold)}
+
+/* Estrutura por área útil, incluindo a janela do Portal com a navegação aberta. */
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail])[data-room-wide]{
+ display:grid;grid-template-columns:calc(var(--room-rail) + var(--room-area)) minmax(0,1fr);
+ grid-template-rows:minmax(0,1fr);grid-template-areas:"sidebar chat";gap:0
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail])[data-room-wide]>.v3-wa-sidebar{grid-area:sidebar;display:flex;flex-direction:row-reverse;align-items:stretch;width:auto;min-width:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail])[data-room-wide]>.v3-wa-chat{grid-area:chat;display:flex;min-width:0;min-height:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail])[data-room-wide] .v3-wa-mode-tabs{position:static;width:var(--room-rail);display:flex;flex-direction:column;flex:0 0 var(--room-rail);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:10px 3px;gap:7px;background:var(--color-bg);border-right:1px solid var(--color-line)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail])[data-room-wide] .wa-tab-pair{display:contents}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-sidebar nav.v3-wa-mode-tabs :is([data-wa-tab],button){font-weight:var(--weight-semibold);border-radius:var(--radius-control);color:var(--color-muted);min-height:52px;gap:4px;justify-content:center}
+html:root body #app #v3-atendimentos-view.v3-wa-shell nav.v3-wa-mode-tabs :is([data-wa-tab],button):is([aria-pressed=true],[aria-selected=true],:hover){background:var(--color-blue-soft);color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-mode-tabs :is(button,[data-wa-tab]) b{font-size:var(--font-caption);font-weight:inherit;letter-spacing:-.015em}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-mode-tabs svg{width:21px;height:21px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat{position:relative;background:var(--room-back)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome{background:var(--room-back);overflow:auto;align-items:center;justify-content:center;border:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome-card{margin:auto;max-width:475px;padding:22px;box-shadow:none;background:var(--tom-transparente);display:flex;flex-flow:column;align-items:center;gap:12px;border:0;text-align:center}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome-card h2{margin:0;color:var(--color-navy);font-size:var(--wa-font-title);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome-card p{margin:0;color:var(--color-muted);font-size:var(--font-body)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome .v3-wa-welcome-ic{width:46px;height:46px;margin:0;background:var(--color-surface);border-radius:var(--room-pill);border:1px solid var(--color-line);color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome .v3-wa-welcome-ic svg{width:23px;height:23px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome .v3-wa-welcome-depts{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome-actions button{min-height:44px;border-radius:var(--radius-control)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner{display:flex;min-width:0;min-height:0;position:relative;flex:1 1 100%;height:100%;max-height:100%;flex-direction:column;overflow:hidden;background:var(--room-back)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner>.v3-wa-chat-head{display:flex;align-items:center;justify-content:start;min-height:var(--room-height);height:var(--room-height);flex:0 0 var(--room-height);padding:0 14px;gap:10px;background:var(--color-surface);border-bottom:1px solid var(--color-line);isolation:initial;overflow:visible;z-index:7}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-head :is(.portal-avatar,.v3-wa-dept-ava){width:40px;height:40px;flex:0 0 40px;border-radius:var(--room-pill);font-size:var(--font-body);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-head .v3-wa-chat-title{display:flex;min-width:0;align-items:start;justify-content:center;flex-direction:column;gap:2px;flex:1;text-align:left;line-height:1.24}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-title :is(h2,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;max-width:100%;margin:0;color:var(--color-muted);font-size:var(--font-support)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-title h2{font-size:var(--room-head);font-weight:var(--weight-semibold);color:var(--color-navy);letter-spacing:-.012em}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-title small[data-is-typing]{color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-head .v3-wa-head-actions{display:flex;gap:0;min-width:auto;align-items:center;justify-content:flex-end;flex:0 0 auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat .v3-wa-back-btn{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-messages#v3-wa-messages.is-draft-stage {
+ padding-block:var(--space-3);justify-content:flex-start;align-items:center;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-messages#v3-wa-messages.is-draft-stage > .v3-wa-draft-banner {
+ margin:auto;flex:0 0 auto;box-sizing:border-box;min-width:0;width:min(100%,460px);overflow-wrap:anywhere;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-messages#v3-wa-messages {
+ min-width:0;min-height:0;width:100%;flex:1 1 auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ display:flex;flex-direction:column;align-items:stretch;scrollbar-width:thin;gap:0;padding:0 clamp(15px,4%,60px) 16px;
+ background:var(--room-back);scroll-padding-block:46px 18px
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages::before,html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages::after{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-day-sep{flex:none;align-self:center;position:sticky;top:5px;z-index:4;padding:0;margin:9px auto;pointer-events:none;color:var(--color-muted);font-size:var(--font-caption);text-transform:none;letter-spacing:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-day-sep span{padding:5px 10px;background:var(--color-surface);color:var(--color-muted);font-size:var(--font-caption);font-weight:var(--weight-semibold);letter-spacing:0;text-transform:none;border:0;border-radius:var(--radius-control);box-shadow:var(--room-shadow)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .wa-unread-divider{position:relative;top:auto;color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .wa-unread-divider span{color:var(--color-blue);border:1px solid var(--color-line)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg{
+ display:flex;align-items:center;gap:6px;width:100%;min-width:0;height:auto;min-height:0;flex:0 0 auto;margin:0;padding:0;
+ touch-action:pan-y;position:relative;color:var(--color-text)
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out{justify-content:flex-end}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-in{justify-content:flex-start}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg+.v3-wa-msg{margin-top:12px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg+.v3-wa-msg.is-grouped{margin-top:2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .v3-wa-bubble{
+ --room-fill:var(--color-surface);
+ position:relative;display:flex;flex-direction:column;width:fit-content;height:auto;max-width:var(--room-max);min-width:min(84px,var(--room-max));min-height:0;
+ margin:0;padding:6px 9px;gap:1px;box-shadow:var(--room-shadow);background:var(--room-fill);border:0;
+ border-radius:var(--wa-radius-bubble);isolation:isolate;line-height:1.4;font-size:var(--room-text);color:var(--color-text);word-break:normal;overflow-wrap:anywhere;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out .v3-wa-bubble{--room-fill:var(--room-out)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .v3-wa-bubble::before,html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .v3-wa-bubble::after{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-group-start .v3-wa-bubble::before{
+ display:block;content:"";width:9px;height:10px;position:absolute;left:-6px;right:auto;top:0;bottom:auto;
+ background:var(--room-fill);border:0;clip-path:polygon(0 0,100% 0,100% 100%);transform:none
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-in.is-group-start .v3-wa-bubble{border-top-left-radius:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out.is-group-start .v3-wa-bubble{border-top-right-radius:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out.is-group-start .v3-wa-bubble::before{left:auto;right:-6px;transform:scaleX(-1)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-bubble>p{margin:0;padding:0;width:auto;min-width:0;max-width:100%;font-size:inherit;font-weight:var(--weight-regular);line-height:1.38;overflow-wrap:anywhere;word-break:normal;white-space:pre-wrap;color:var(--color-text)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-bubble a{color:var(--color-blue);text-underline-offset:2px;text-decoration:underline;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;align-self:flex-end;width:auto;margin:0;padding:0;background:var(--tom-transparente);border:0;gap:4px;min-height:14px;font-size:var(--wa-font-meta);line-height:1.15;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg-meta time{font-size:inherit;color:var(--color-muted);font-weight:var(--weight-regular)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-ticks{display:inline-flex;width:18px;height:14px;align-items:center;color:var(--color-muted);position:relative;overflow:visible}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-ticks svg{position:static;width:14px;height:14px;stroke:currentColor;stroke-width:2.4;flex:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-ticks svg+svg{margin-left:-9px;clip-path:polygon(50% 10%,100% 10%,100% 100%,10% 100%,21% 60%)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-ticks[data-state=seen]{color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg-author{font-size:var(--font-support);font-weight:var(--weight-semibold);color:var(--color-blue);margin:0;padding:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .wa-message-more{position:absolute;z-index:3;right:0;top:0;width:44px;height:min(100%,44px);min-width:44px;min-height:44px;border-radius:var(--radius-control);display:grid;place-items:center;padding:0;border:0;color:var(--color-muted);background:var(--room-fill);opacity:0;pointer-events:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .wa-message-more::before{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .wa-message-more svg{width:19px;height:19px;position:static}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .wa-quick-reply{border:0;min-width:44px;min-height:44px;box-shadow:none;background:var(--color-surface);color:var(--color-blue);border-radius:var(--room-pill);opacity:0;pointer-events:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .is-out .wa-quick-reply{order:-1}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg:is(:hover,:focus-within) :is(.wa-message-more,.wa-quick-reply){opacity:1;pointer-events:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out .wa-message-more{right:auto;left:-1px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-event{flex:none;align-self:center;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:6px;max-width:90%;background:var(--color-surface);font-size:var(--font-support);padding:8px 12px;border-radius:var(--radius-control);margin:8px auto;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-event.room-note{align-self:flex-start;margin-inline-start:2%;background:var(--color-yellow-soft);color:var(--color-yellow-ink);border-left:3px solid var(--color-yellow);display:grid;white-space:pre-wrap;max-width:var(--room-max)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-event small{font-size:var(--font-caption);color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell[data-room-size=large]{--room-text:18px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell[data-room-size=small]{--room-text:14px}
+
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide]){--room-max:80%;--room-sm:16px;--room-height:60px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"back" "content"}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide])>.v3-wa-panel-return{grid-area:back}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide])>.v3-wa-sidebar{grid-area:content;display:flex;flex-flow:column nowrap;width:100%;min-height:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide]) .v3-wa-mode-tabs{display:grid;position:static;width:100%;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 auto;min-height:60px;border-top:1px solid var(--color-line);padding:5px 6px max(5px,env(safe-area-inset-bottom));gap:4px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide]) .v3-wa-mode-tabs:has([data-open-mail]){grid-template-columns:repeat(4,minmax(0,1fr))}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide]) .wa-tab-pair{display:contents}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide]) .v3-wa-chat{display:none;grid-area:content}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide]).is-mobile-chat .v3-wa-sidebar{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide]).is-mobile-chat .v3-wa-chat{display:flex}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-room-wide]) .v3-wa-chat .v3-wa-back-btn{display:flex}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-room-wide]) #wa-directory-panel .room-row .v3-wa-row-copy .v3-wa-preview{font-size:var(--font-support)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-room-wide]) .v3-wa-chat-inner>.v3-wa-chat-head{padding-inline:4px;gap:5px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-room-wide]) .v3-wa-chat-title h2{font-size:var(--wa-font-name)}
+@media(max-width:740px){html:root body #app #v3-atendimentos-view.v3-wa-shell[data-room-wide]{--room-rail:56px;--room-area:280px;--room-face:44px;--room-max:78%}}
+@media(max-width:359px){html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-room-wide]){--room-face:45px;--room-head:16px;--wa-font-title:19px}html:root body #app #v3-atendimentos-view.v3-wa-shell .room-topic{display:none}}
+@media(max-height:540px){html:root body #app #v3-atendimentos-view.v3-wa-shell{--room-height:48px}html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-room-wide]){--room-height:48px}html:root body #app #v3-atendimentos-view.v3-wa-shell [data-wa-frequent-strip]{display:none}}
+
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail])[data-room-wide]>.v3-wa-sidebar{flex-direction:row}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-side-head button.v3-wa-new-btn{background:var(--color-blue);color:var(--color-surface);border-radius:var(--room-pill);display:grid;place-items:center}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-side-head button.v3-wa-new-btn:hover{background:var(--color-navy)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-search-box{flex:0 0 46px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel input#v3-wa-search{min-height:44px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg{max-width:100%;flex-direction:row;align-self:stretch}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .wa-quick-reply{flex:0 0 44px;position:static;padding:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-row:focus-within .room-row-action:not(:focus-visible){opacity:0;pointer-events:none}
+@media(hover:hover){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-row:hover .room-row-action:not(:focus-visible){opacity:1;pointer-events:auto}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-row:is(:hover,:has(.room-row-action:focus-visible)) time{visibility:hidden}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-row:is(:hover,:has(.room-row-action:focus-visible)) .v3-wa-row-bottom{padding-right:30px}
+}
+@media(pointer:coarse){html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel input#v3-wa-search{font-size:var(--wa-font-name)}}
+@media(max-height:545px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel.wa-directory-pane{overflow-y:auto;overscroll-behavior:contain}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-list{flex:1 0 98px;min-height:98px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .room-chips-wrap{flex-shrink:0}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-side-head{min-height:46px;height:46px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-side-brand small{display:none}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-search-box{margin-block:2px}
+}
+@media(max-height:345px) and (min-width:570px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel.wa-directory-pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:50px auto auto minmax(72px,1fr)}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel.wa-directory-pane>:not(.v3-wa-side-head,.v3-wa-search-box){grid-column:1/-1}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel .v3-wa-list{min-height:72px}
+}
+/* Campo, menus e confirmações */
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat .v3-wa-composer#v3-wa-compose-form{
+ display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;position:relative;flex:0 0 auto;gap:0 8px;
+ margin:0;padding:8px 12px max(8px,env(safe-area-inset-bottom));width:100%;min-height:62px;height:auto;
+ border:0;border-top:1px solid var(--color-line);background:var(--color-surface);box-shadow:none;border-radius:0
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form>.wa-write-surface{position:relative;flex:1 1 0;display:flex;align-items:flex-end;min-height:44px;height:auto;min-width:0;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);background:var(--color-surface);padding:0;box-shadow:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .wa-write-surface:focus-within{border-color:var(--color-blue);box-shadow:0 0 0 2px rgba(var(--color-blue-rgb),.12)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-compose-tools{display:flex;gap:0;min-height:44px;flex:0 0 auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-compose-tools :is(button,summary){color:var(--color-muted);box-shadow:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-compose-tools :is(button,summary):hover{background:var(--color-bg);color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .wa-write-surface .v3-wa-compose-field{display:block;position:relative;flex:1 1 0;min-width:0;min-height:44px;margin:0;padding:0;border:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form textarea#v3-wa-compose-input{
+ display:block;width:100%;max-height:148px;min-height:44px;height:44px;line-height:21px;box-sizing:border-box;
+ padding:11px 10px 10px 6px;margin:0;border:0;outline:0;font-size:var(--wa-font-name);
+ resize:none;background:var(--tom-transparente);box-shadow:none;border-radius:var(--radius-control)
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form button.v3-wa-send-btn[type=submit]{
+ border:0;border-radius:var(--room-pill);color:var(--color-surface);display:grid;place-items:center;min-width:44px;width:44px;min-height:44px;height:44px;
+ padding:0;flex:0 0 44px;margin:0 0 1px;background:var(--color-blue);box-shadow:none
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form button.v3-wa-send-btn[type=submit]:hover{background:var(--color-navy)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form button.v3-wa-send-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form:has(#v3-wa-compose-input:placeholder-shown):not(:has(.v3-wa-pending-chip,[data-room-retry])) .v3-wa-send-btn[type=submit]{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form :is(.v3-wa-upload-progress,.v3-wa-pending-files,.wa-reply-preview,.room-outbox){flex:0 0 100%;max-width:100%}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-upload-progress:empty{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .wa-ask-icon{width:20px;height:20px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-attachments-bar{z-index:8;max-width:min(270px,calc(100vw - 24px));max-height:min(340px,55vh);overflow-y:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat.room-drop::after{
+ content:'Solte para enviar';position:absolute;inset:10px;z-index:11;display:grid;place-items:center;
+ background:rgba(var(--color-navy-rgb),.82);border-radius:var(--radius);border:2px dashed var(--color-surface);
+ font-size:var(--font-number);font-weight:var(--weight-semibold);color:var(--color-surface);pointer-events:none
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-connection{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--color-yellow-soft);color:var(--color-yellow-ink);font-size:var(--font-support);padding:5px 12px;line-height:1.4;font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-connection svg{width:18px;height:18px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-connection button{min-height:44px;background:var(--tom-transparente);border:0;text-decoration:underline;padding:0 4px;color:inherit}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-menu,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog{
+ position:fixed;inset:0;margin:auto;background:var(--color-surface);padding:0;color:var(--color-text);
+ width:min(460px,calc(100% - 20px));max-width:calc(100% - 16px);max-height:calc(100% - 16px);
+ overscroll-behavior:contain;border:1px solid var(--color-line);border-radius:var(--radius);box-shadow:var(--shadow-overlay)
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog::backdrop{background:var(--overlay)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-menu{inset:auto;width:max-content;min-width:min(220px,92vw);max-width:min(360px,94vw);margin:0;padding:6px;max-height:min(70vh,520px);scrollbar-width:thin;overflow:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-menu::backdrop{background:var(--tom-transparente)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-menu button{width:100%;padding:6px 12px;display:flex;align-items:center;text-align:left;gap:12px;min-height:44px;background:var(--tom-transparente);color:var(--color-text);box-shadow:none;border:0;border-radius:var(--radius-control);font-size:var(--font-body);font-weight:var(--weight-regular)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-menu svg{width:19px;height:19px;flex:0 0 auto;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-menu [data-room-action=discard],html:root body #app #v3-atendimentos-view.v3-wa-shell .room-menu [data-room-action=discard] svg{color:var(--color-red)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-menu button:hover{background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-dialog>form{display:flex;max-height:calc(100dvh - 20px);overflow:hidden;flex-flow:column;gap:0;margin:0;background:var(--color-surface);padding:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog :is(header,footer){display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding:10px 18px;gap:8px;border:0;margin:0;background:var(--color-surface);border-radius:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog header{border-bottom:1px solid var(--color-line);padding-right:10px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog header h2{font-size:var(--font-section);line-height:1.3;margin:0;overflow-wrap:anywhere;color:var(--color-navy);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog .room-dialog-content{padding:17px;display:grid;gap:16px;min-height:0;overflow:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog .room-dialog-content label{display:grid;gap:6px;font-size:var(--font-support);font-weight:var(--weight-semibold);color:var(--color-text)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog :is(p,small){font-size:var(--room-sm);color:var(--color-muted);line-height:1.5;margin:0;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog p:empty{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog p[role=alert]{padding:10px 16px;color:var(--color-red);background:var(--color-red-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog :is(select,input,textarea){display:block;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);max-width:100%;width:100%;font-size:var(--wa-font-name);font-weight:var(--weight-regular);background:var(--color-surface);color:var(--color-text)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog footer{border-top:1px solid var(--color-line);justify-content:flex-end}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog footer button{min-height:44px;padding:7px 14px;color:var(--color-navy);border-radius:var(--radius-control);background:var(--color-surface);border:1px solid var(--color-line-strong);font-size:var(--font-body);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog footer .room-primary{color:var(--color-surface);background:var(--color-blue);border-color:var(--color-blue)}
+@media(max-width:520px){html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat .v3-wa-composer#v3-wa-compose-form{padding-inline:8px;gap:0 6px}}
+
+/* Painel de itens e busca. Reduz a área da conversa só quando há espaço real. */
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail])[data-room-wide][data-room-split]:has(>.room-contact){grid-template-areas:"sidebar chat details";grid-template-columns:calc(var(--room-rail) + var(--room-area)) minmax(0,1fr) var(--room-detail)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell :is(.room-contact,.room-pane-closing){position:absolute;inset:0 0 0 auto;width:min(100%,370px);z-index:54;display:flex;flex-direction:column;isolation:isolate;min-width:0;min-height:0;background:var(--color-surface);color:var(--color-navy);border-left:1px solid var(--color-line-strong);box-shadow:var(--shadow-overlay);overscroll-behavior:contain}
+html:root body #app #v3-atendimentos-view.v3-wa-shell[data-room-split]>.room-contact{position:relative;grid-area:details;width:100%;box-shadow:none;z-index:4}
+html:root body #app #v3-atendimentos-view.v3-wa-shell[data-channel-open]>.room-contact{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-contact>header,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-pane-closing>header{flex:0 0 var(--room-height);display:flex;align-items:center;justify-content:space-between;gap:6px;padding-inline:18px 8px;border-bottom:1px solid var(--color-line);font-size:var(--room-head);letter-spacing:-.02em}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content{display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;min-width:0;padding-bottom:max(env(safe-area-inset-bottom),12px);scrollbar-width:thin}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-title[role=button]{padding-block:3px;min-height:44px;border-radius:var(--radius-control)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-live{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-status{display:none;background:var(--color-blue-soft);color:var(--color-blue);font-size:var(--font-caption);font-weight:var(--weight-semibold);padding:5px 9px;border-radius:var(--room-pill);white-space:nowrap}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-status.closed{color:var(--color-muted);background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner:not([hidden]){position:relative}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-head .support-menu-items{overflow-y:auto;max-height:calc(100dvh - var(--room-height) - 16px);scrollbar-width:thin;overscroll-behavior:contain}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-head [data-room=clear]{color:var(--color-red)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell button.room-latest{position:absolute;right:16px;z-index:4;width:44px;height:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--color-line);color:var(--color-blue);background:var(--color-surface);box-shadow:var(--shadow-overlay);border-radius:var(--room-pill)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell button.room-latest small:not(:empty){position:absolute;min-width:20px;line-height:20px;top:-8px;right:1px;padding:0 4px;color:var(--color-surface);background:var(--color-blue);font-size:var(--font-caption);border-radius:var(--room-pill)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-profile{display:grid;justify-items:center;gap:5px;line-height:1.32;padding:24px 16px 12px;text-align:center}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-profile strong{font-size:var(--room-head);font-weight:var(--weight-semibold);margin-top:6px;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content small{font-size:var(--font-support);color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-profile>:is(.portal-avatar,.v3-wa-dept-ava){width:78px;height:78px;display:grid;place-items:center;border-radius:var(--room-pill);font-size:var(--font-number)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content button,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lookup button{display:flex;align-items:center;justify-content:flex-start;gap:10px;background:var(--tom-transparente);color:var(--color-text);line-height:1.28;min-height:44px;border:0;box-shadow:none;border-radius:var(--radius-control);font-family:inherit;font-size:var(--font-support);font-weight:var(--weight-semibold);text-align:left;padding:8px 12px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content button:hover,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lookup button:hover{background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content svg,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lookup svg{height:19px;width:19px;flex:0 0 19px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-inline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 10px 14px;border-bottom:1px solid var(--color-line);gap:2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-inline button{flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:66px;padding:7px 2px;text-align:center;color:var(--color-blue);font-size:var(--font-caption);white-space:normal}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-shelves{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;margin:10px 0 0;padding-inline:10px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-shelves button{gap:6px;flex:0 0 auto;white-space:nowrap;font-size:var(--font-support);font-weight:var(--weight-semibold);padding:7px 9px;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-shelves button[aria-pressed=true]{color:var(--color-blue);background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-shelves span{font-variant-numeric:tabular-nums}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content [data-items]{padding:8px 10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content [data-items] p{font-size:var(--font-support);color:var(--color-muted);margin:8px;padding:0;line-height:1.5}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content [data-items] :is([data-room=panel-retry],[data-room=panel-more]){color:var(--color-blue);justify-content:center;background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content [data-items] button[data-room-hit]{gap:10px;min-width:0;max-width:100%;padding:10px;line-height:1.35;white-space:normal}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-room-hit]>span{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-room-hit] strong{font-weight:var(--weight-semibold);white-space:pre-line;font-size:var(--room-text);color:var(--color-navy);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-room-hit]>svg{color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-room-hit]>img{width:62px;height:62px;flex:0 0 62px;object-fit:cover;border-radius:var(--radius-control);background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-room-hit] small{font-size:var(--font-caption);font-weight:var(--weight-regular)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-room-hit] mark{background:var(--color-yellow);color:var(--color-navy)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lookup{padding:12px 14px 0;flex:0 0 auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lookup label{display:flex;align-items:center;gap:8px;height:46px;position:relative;border-radius:var(--radius);background:var(--color-bg);padding:0 10px;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lookup label:focus-within{box-shadow:inset 0 0 0 2px var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lookup input{margin:0;flex:1;min-width:0;height:44px;color:var(--color-navy);background:none;border:0;box-shadow:none;outline:none;font-size:var(--font-field);font-weight:var(--weight-regular);padding:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lookup button{color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-archive-tools{border-block:1px solid var(--color-line);padding:10px;display:grid;gap:1px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-archive-tools svg{color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-archive-tools [data-room=clear],html:root body #app #v3-atendimentos-view.v3-wa-shell .room-archive-tools [data-room=clear] svg{color:var(--color-red)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-registry{padding:4px 20px;line-height:1.5;font-size:var(--font-support)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-registry summary{padding:12px 0;min-height:44px;font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-registry dl{margin:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-registry :is(dt,dd){margin:0;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-registry dd{color:var(--color-muted);margin-bottom:10px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-pane-closing{pointer-events:none;position:absolute}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out .wa-message-more{left:-46px;right:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-in .wa-message-more{left:auto;right:-46px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .wa-message-more{background:var(--color-surface);color:var(--color-muted);box-shadow:var(--shadow);border:1px solid var(--color-line);border-radius:var(--room-pill)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .wa-quick-reply{margin-inline:45px}
+@media(max-width:680px){html:root body #app #v3-atendimentos-view.v3-wa-shell .room-contact{width:100%;max-width:100%;border:0;box-shadow:none}html:root body #app #v3-atendimentos-view.v3-wa-shell .room-pane-closing{border:0}}
+@media(min-width:1040px){html:root body #app #v3-atendimentos-view.v3-wa-shell .room-status:not([hidden]){display:block}}
+@media(max-width:910px){html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .wa-quick-reply{display:none}}
+html:root body #app #v3-atendimentos-view.v3-wa-shell[data-room-split] #v3-wa-messages .v3-wa-msg .wa-quick-reply{display:none}
+@media(prefers-reduced-motion:no-preference){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell>.room-contact{animation:room-drawer-enter .2s var(--room-ease)}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell button.room-latest{animation:room-rise .16s var(--room-ease)}
+}
+@keyframes room-drawer-enter{from{opacity:.4;transform:translateX(100%)}to{opacity:1;transform:none}}
+@keyframes room-rise{from{opacity:.4;transform:translateY(5px) scale(.86)}to{opacity:1;transform:none}}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner[hidden],html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-welcome[hidden],html:root body #app #v3-atendimentos-view.v3-wa-shell [data-people][hidden]{display:none}
+
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner:has(.room-multiple)>.v3-wa-chat-head{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple{display:flex;align-items:center;gap:2px;padding:4px 10px;flex:0 0 var(--room-height);background:var(--color-surface);border-bottom:1px solid var(--color-line)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple strong{flex:1;font-size:var(--font-support);color:var(--color-navy);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-erase]{color:var(--color-red)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner:has(.room-multiple) .v3-wa-msg{cursor:pointer}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner:has(.room-multiple) .v3-wa-msg :is(button,a){pointer-events:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages [data-room-chosen] .v3-wa-bubble{outline:2px solid var(--color-blue);outline-offset:1px;background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .room-saved svg{color:var(--color-blue);height:15px;width:15px;fill:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .v3-wa-bubble button[data-room-votes]{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-start;max-width:100%;min-height:44px;min-width:44px;border:none;background:none;border-radius:var(--radius-control);box-shadow:none;padding:2px;margin:0;font-size:var(--font-caption);color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg button[data-room-votes] span{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-variant-numeric:tabular-nums;font-weight:var(--weight-semibold);border-radius:var(--room-pill);border:1px solid var(--color-line-strong);background:var(--color-surface);padding:4px 8px;height:30px;min-width:42px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg button[data-room-votes] [data-own]{color:var(--color-blue);border-color:var(--color-blue);background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg button[data-room-votes] svg{height:17px;width:17px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages p a{color:var(--color-blue);text-decoration:underline;text-underline-offset:.17em;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog .room-link-snapshot:not([hidden]){display:grid;gap:4px;background:var(--color-blue-soft);border-radius:var(--radius-control);padding:12px;color:var(--color-navy);line-height:1.35}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-link-snapshot small{color:var(--color-muted);font-size:var(--font-support)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-dialog blockquote{border-left:3px solid var(--color-blue);padding:8px 12px;overflow-wrap:anywhere;white-space:pre-line;color:var(--color-text);background:var(--color-bg);margin:0}
+@media(max-width:370px){html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple{padding-inline:4px;gap:0}}
+
+/* Arquivos, fotos e legenda */
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form:has(.v3-wa-pending-chip:not(:empty)) #v3-wa-compose-input::placeholder{color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form>.v3-wa-pending-files{display:flex;align-items:center;gap:8px;overflow-x:auto;flex-wrap:nowrap;overscroll-behavior:contain;padding:3px 0 7px;scrollbar-width:thin}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-pending-chip{display:flex;align-items:center;gap:8px;background:var(--color-blue-soft);color:var(--color-blue);border:1px solid var(--color-line);border-radius:var(--radius-control);min-height:48px;width:min(100%,254px);flex:0 0 min(100%,254px);padding:4px 5px 4px 8px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-pending-chip .room-up-label{display:grid;min-width:0;flex:1;gap:2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-pending-chip .room-up-label strong{font-size:var(--font-support);font-weight:var(--weight-semibold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-navy)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-pending-chip small{font-size:var(--font-caption);color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-pending-chip button{width:44px;height:44px;flex:0 0 44px;padding:0;display:grid;place-items:center;border:0;box-shadow:none;background:var(--tom-transparente);color:var(--color-navy)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .room-upload-image img{width:44px;height:44px;object-fit:cover;border-radius:var(--radius-inner)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-pending-chip svg{width:19px;height:19px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-clip .v3-wa-attachments-bar{border:1px solid var(--color-line-strong);background:var(--color-surface);color:var(--color-text);border-radius:var(--radius);box-shadow:var(--shadow-overlay);width:234px;max-height:min(300px,calc(100dvh - 108px));padding:6px;scrollbar-width:thin}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-clip[open] .v3-wa-attachments-bar{display:flex;flex-direction:column;gap:2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-clip .v3-wa-attachments-bar button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:8px 10px;gap:12px;min-height:44px;flex:0 0 44px;width:100%;box-shadow:none;white-space:nowrap;background:var(--tom-transparente);color:var(--color-navy);border:0;border-radius:var(--radius-control);font-size:var(--font-support);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-clip .v3-wa-attachments-bar button:is(:focus-visible,:hover){background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-clip .v3-wa-attachments-bar svg{width:20px;height:20px;color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-compose-tools summary svg{width:24px;height:24px;stroke-width:2}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .room-file{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:100%;max-width:306px;padding:0;min-width:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file [data-room-image]{display:grid;place-items:center;width:100%;max-width:100%;min-height:62px;border:0;background:var(--color-bg);border-radius:var(--radius-inner);overflow:hidden;padding:0;box-shadow:none;color:var(--color-blue);cursor:zoom-in}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file [data-room-image]:has(img){height:clamp(132px,28vh,234px)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file [data-room-image] img{display:block;object-fit:contain;width:100%;max-height:100%;height:100%;min-height:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file :is(.visual-preview,[data-room-image]){min-width:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .v3-wa-bubble:has(.room-file){min-width:0;width:min(306px,var(--room-max));max-width:var(--room-max);padding:5px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file a.v3-wa-file-chip{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:46px;border:0;box-shadow:none;justify-content:start;padding:4px 7px;text-decoration:none;background:var(--tom-transparente);border-radius:var(--radius-inner)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file a.v3-wa-file-chip:hover{background:var(--room-wash)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file .v3-wa-file-chip svg{width:20px;height:20px;flex:0 0 20px;color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file .v3-wa-file-chip span{display:grid;flex:1;gap:3px;line-height:1.18;min-width:0;text-align:left}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file .v3-wa-file-chip strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--color-navy);font-size:var(--font-support);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-file .v3-wa-file-chip small{color:var(--color-muted);font-size:var(--font-caption);font-weight:var(--weight-regular)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album{display:grid;position:relative;flex:0 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-block:9px;width:min(500px,var(--room-max))}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album.is-out{margin-left:auto;align-self:flex-end}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album.is-in{margin-right:auto;align-self:flex-start}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-msg{width:100%;min-width:0;margin:0;--room-max:100%;align-items:stretch}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-msg .wa-quick-reply{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-msg .wa-message-more{top:0;right:0;left:auto;z-index:2}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .room-file [data-room-image]:has(img){height:clamp(84px,18vh,170px)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-bubble{width:100%}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-bubble .v3-wa-msg-meta{margin-top:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-lightbox[open]{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;box-sizing:border-box;min-width:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:none;background:var(--color-navy);color:var(--color-surface);border-radius:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lightbox :is(header,footer){display:flex;align-items:center;justify-content:center;padding:8px 12px;gap:12px;max-width:100%;min-width:0;box-sizing:border-box;background:rgba(var(--color-navy-rgb),.85)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lightbox footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lightbox header>div{flex:1;min-width:0;display:grid;gap:2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lightbox strong{font-size:var(--font-body);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-lightbox small{font-size:var(--font-caption)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-lightbox[open] :is(button.room-icon,a[download]):not([hidden]){border:0;border-radius:var(--room-pill);flex:0 0 44px;display:grid;place-items:center;padding:0;width:44px;height:44px;color:var(--color-surface);background:var(--tom-transparente);box-shadow:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-lightbox[open] :is(button.room-icon,a[download]):is(:hover,:focus-visible){background:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-lightbox[open] svg{width:23px;height:23px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-picture{overflow:auto;min-height:0;min-width:0;display:flex;overscroll-behavior:contain;padding-inline:8px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-picture img:not([hidden]){width:100%;height:100%;object-fit:contain;cursor:zoom-in;margin:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-picture img.large{min-width:185%;height:auto;flex-shrink:0;cursor:zoom-out}
+@media(max-width:430px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-file-chip{gap:3px;padding:4px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-file-chip svg:first-child{display:none}
+}
+@media(max-height:470px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form textarea#v3-wa-compose-input{max-height:clamp(44px,18dvh,84px)}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-pending-chip{min-height:44px;padding:1px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form>.v3-wa-pending-files{padding-block:0}
+}
+
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg article.v3-wa-bubble{flex-wrap:nowrap}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-msg article.v3-wa-bubble{align-self:flex-start;flex:0 0 auto;min-height:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg article.v3-wa-bubble>.v3-wa-msg-meta{flex-shrink:0;min-width:0;max-width:100%;margin-block-start:0;flex-wrap:wrap}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form [data-info-open] svg.wa-ask-icon{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-clip .v3-wa-attachments-bar button svg{background:var(--tom-transparente);border:none;box-shadow:none;padding:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .v3-wa-clip .v3-wa-attachments-bar button::before{content:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-day-sep.wa-unread-divider{position:static}
+
+/* Preferências de Atendimentos */
+html:root body #app #v3-atendimentos-view.v3-wa-shell[data-chat-compact=true] #wa-directory-panel .room-row{height:60px;--room-face:41px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell[data-chat-preview=false] .room-row .v3-wa-preview{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]:not([hidden],[data-history]){display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:hidden;background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]:not([data-history])>header{flex:none;align-items:center;min-height:var(--room-height);background:var(--color-surface);padding:8px clamp(14px,3vw,36px);border-bottom:1px solid var(--color-line)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]:not([data-history])>header h2{font-size:var(--wa-font-title);color:var(--color-navy);margin:0;font-weight:var(--weight-bold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]>header [data-close]{min-width:60px;min-height:44px;background:var(--color-surface);color:var(--color-blue);border:1px solid var(--color-line-strong);border-radius:var(--radius-control);box-shadow:none;padding:8px 16px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]:not([data-history]) .channel-body{display:flex;flex:1;min-height:0;width:100%;max-width:1112px;align-self:center;padding:clamp(16px,2vw,24px);overflow:auto;box-sizing:border-box}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]:not([data-history])>[role=status]{flex:none;display:flex;justify-content:center;align-items:center;min-height:32px;margin:0;padding:0 12px;color:var(--color-blue);font-size:var(--room-sm);font-weight:var(--weight-semibold);background:var(--tom-transparente)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]:not([data-history])>[role=status][data-error=true]{color:var(--color-red)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options{display:grid;width:100%;grid-template-columns:minmax(285px,32%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:22px;min-width:0;color:var(--color-text)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options>:is(nav,section){margin:0;border:1px solid var(--color-line);border-radius:var(--panel-lg);background:var(--color-surface);box-shadow:var(--shadow);min-width:0;overscroll-behavior:contain;overflow-y:auto;overflow-x:hidden;padding:10px;scrollbar-gutter:stable}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options>nav{display:block;height:auto;position:static}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options button,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-quick>button{display:flex;align-items:center;min-height:46px;height:auto;gap:13px;width:100%;min-width:0;max-width:none;box-sizing:border-box;justify-content:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere;color:var(--color-blue);line-height:1.32;padding:9px 14px;border:0;border-radius:var(--radius-control);background:var(--tom-transparente);box-shadow:none;font-size:var(--font-body);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options button:hover,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options button:active,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-quick>button:hover{background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options button[aria-current=true],html:root body #app #v3-atendimentos-view.v3-wa-shell .room-quick>button[aria-selected=true]{background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options button svg,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-fact>svg{flex:none;width:21px;height:21px;color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options>nav button[data-pref-section]>svg:last-child{width:16px;margin-left:auto;color:var(--color-muted)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options>nav button[data-pref-section][aria-current=true] strong{color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options :is(strong,small,span,p){min-width:0;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options :is(strong,small){display:block;text-align:left}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options strong{font-size:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-navy);line-height:1.36}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options :is(small,p){margin:3px 0 0;line-height:1.42;color:var(--color-muted);font-size:var(--room-sm);font-weight:var(--weight-regular)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-settings-tasks{padding-top:9px;margin-top:10px;border-top:1px solid var(--color-line)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-settings-tasks button{font-size:var(--room-sm);min-height:44px;gap:12px;line-height:1.4}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-settings-tasks button svg{width:18px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options>section{padding:0 26px 24px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-title{display:flex;align-items:center;position:sticky;top:0;z-index:1;gap:8px;min-height:62px;background:var(--color-surface);border-bottom:1px solid var(--color-line)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-title h3{font-size:var(--room-head);font-weight:var(--weight-bold);color:var(--color-navy);margin:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-title button{display:none;width:44px;height:44px;padding:0;justify-content:center;min-width:44px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-body{display:flex;flex-direction:column;gap:12px;padding:18px 0 8px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options :is(.room-option,.room-account,.room-fact,.room-space-row){display:flex;flex-direction:row;align-items:center;gap:14px;min-width:0;margin:0;line-height:1.4;text-align:left;color:var(--color-text);padding:10px 0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options :is(.room-option,.room-space-row){justify-content:space-between;flex-wrap:wrap;gap:8px 14px;border-bottom:1px solid var(--color-line);padding-bottom:15px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-option>span{flex:1 0 min(100%,146px)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options :is(input,select,textarea){box-sizing:border-box;min-width:0;width:100%;max-width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);font-size:var(--wa-font-name);color:var(--color-navy);font-weight:var(--weight-regular);resize:vertical;background-color:var(--color-surface)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-option>select{flex:0 1 194px;padding-right:32px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-account{padding:0 0 10px;gap:16px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-account strong,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-space strong{font-size:var(--room-head)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-fact{align-items:start;gap:16px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-body button{background:var(--color-bg);max-width:100%;width:max-content}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-body button:hover{background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-body [data-edit-reply]{width:100%}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-body [data-edit-reply] small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-space-row button{color:var(--color-red);background:var(--color-red-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options details summary{display:list-item;min-height:44px;cursor:pointer;padding-block:12px;color:var(--color-navy);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-tags{display:flex;flex-wrap:wrap;gap:8px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-tags span{border-radius:var(--radius-control);padding:6px 10px;color:var(--color-blue);background:var(--color-blue-soft);font-size:var(--room-sm)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-tags [data-tag=resolved]{color:var(--color-green);background:var(--color-green-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-tags [data-tag=waiting]{color:var(--color-orange-ink);background:var(--color-orange-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-tags [data-tag=pending]{color:var(--color-red);background:var(--color-red-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .room-quick{position:absolute;display:block;z-index:8;bottom:calc(100% + 2px);left:10px;right:10px;background:var(--color-surface);box-shadow:var(--shadow);padding:5px;border:1px solid var(--color-line);border-radius:var(--radius);max-height:min(36dvh,278px);overflow:auto;overscroll-behavior:contain}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-quick>button :is(strong,span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-quick>button strong{flex:none;max-width:44%}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-quick>button span{color:var(--color-muted);font-weight:var(--weight-regular)}
+@media(max-width:899.98px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]:not([data-history]) .channel-body{padding:0;overflow:hidden}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options{grid-template-columns:minmax(0,1fr);gap:0}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options>:is(nav,section){padding:8px 12px 18px;border:0;border-radius:0;box-shadow:none;scrollbar-gutter:auto}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options:not([data-section])>section,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options[data-section]>nav{display:none}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-title button{display:flex}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options>section{padding:0 18px 18px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-title{margin:0 -6px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-pref-title h3{max-width:calc(100% - 58px)}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options>nav button[data-pref-section]{padding:10px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell [data-panel=settings]:not([data-history])>[role=status]:empty{display:none}
+}
+@media(max-width:492px){html:root body #app #v3-atendimentos-view.v3-wa-shell .room-options .room-option>select{flex-basis:100%}}
+@media(prefers-reduced-motion:no-preference){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-pref-body>*{animation:room-settings-in .15s var(--room-ease) both}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-quick{animation:room-settings-in .15s var(--room-ease) both}
+ @keyframes room-settings-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}
+
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice:not([hidden]){position:absolute;right:12px;top:auto;bottom:84px;max-width:calc(100% - 24px);width:315px;min-height:58px;background:var(--color-navy);color:var(--color-surface);border-radius:var(--radius);box-shadow:var(--shadow-overlay);display:flex;align-items:center;z-index:10;overflow:hidden}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice>button{min-width:44px;min-height:48px;height:auto;border:0;background:var(--tom-transparente);box-shadow:none;color:inherit;text-align:left;display:block;max-width:none;padding:8px 12px;font-size:var(--room-sm)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice>button:first-child{flex:1;min-width:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice>button:hover{background:rgba(var(--color-surface-rgb),.1)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice :is(strong,span){display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:inherit}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice strong{font-size:var(--font-body);font-weight:var(--weight-bold);margin-bottom:2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice span{font-weight:var(--weight-regular)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice svg{width:20px;height:20px}
+@media(prefers-reduced-motion:no-preference){html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice:not([hidden]){animation:room-settings-in .16s var(--room-ease) both}}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice:has([data-notice-go]:focus-visible){outline:2px solid var(--color-blue);outline-offset:2px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice:not([hidden]):has([data-notice-go])>button{border-radius:0;background:var(--tom-transparente);box-shadow:none;display:block;padding:10px 12px;text-align:left}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice:not([hidden]):has([data-notice-go])>button:hover{background:rgba(var(--color-surface-rgb),.08)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:has(#v3-wa-compose-input:focus,.room-quick) .room-notice:not([hidden]){top:calc(var(--room-height) + 8px);bottom:auto}
+@media(min-width:900px){html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice:not([hidden]){bottom:16px;left:calc(var(--room-rail) + 12px);max-width:calc(var(--room-area) - 24px)}}
+@media(max-height:410px){html:root body #app #v3-atendimentos-view.v3-wa-shell .room-notice:not([hidden]){bottom:70px;max-width:270px}}
+
+/* Toque, estados de rede e movimento. */
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-tip,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-pull{position:absolute;z-index:70;pointer-events:none;display:block;width:max-content;max-width:min(290px,calc(100% - 16px));overflow-wrap:anywhere;background:var(--color-navy);color:var(--color-surface);font-size:var(--room-sm);font-weight:var(--weight-medium);padding:6px 10px;border-radius:var(--radius-inner);line-height:1.38}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-pull{left:50%;transform:translateX(-50%);padding:10px 14px;border-radius:var(--room-pill)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #wa-directory-panel{position:relative}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-face,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row [data-wa-chat],html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages [data-wa-message-id] .v3-wa-bubble{-webkit-touch-callout:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row [data-wa-chat]{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-ticks.room-seen-before{margin-right:-18px;pointer-events:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading{box-sizing:border-box;align-self:stretch;display:grid;min-width:0;align-content:start;overflow:hidden;gap:20px;padding:16px;width:100%;opacity:.84;pointer-events:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.list i{display:flex;align-items:center;height:48px;gap:12px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.list i:before,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.list i:after{content:"";display:block;background:var(--room-stroke);border-radius:var(--room-pill)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.list i:before{width:48px;height:48px;flex:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.list i:after{height:12px;width:63%;transform:translateY(-11px);box-shadow:0 21px 0 var(--room-wash)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.list i:nth-child(2n):after{width:45%}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.thread{align-content:end;min-height:min(320px,100%);margin-top:auto;gap:10px;padding:12px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.thread i{display:block;width:min(240px,66%);height:48px;background:var(--room-stroke);border-radius:var(--radius-control)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading.thread i:nth-child(2n){justify-self:end;width:min(175px,54%);background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-load-failure{display:grid;place-items:center;align-self:stretch;flex:1}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-load-failure button{color:var(--color-blue);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-control);padding:9px 16px;min-height:44px;font-weight:var(--weight-semibold)}
+@media(prefers-reduced-motion:no-preference){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-loading{animation:room-load 1.4s ease-in-out infinite}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-tip{animation:room-hint-in .12s ease-out}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-menu[open],html:root body #app #v3-atendimentos-view.v3-wa-shell details[open]>.support-menu-items{animation:room-option-in .15s var(--room-ease);transform-origin:top right}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell [data-is-typing] span{animation:room-writing 1.08s ease-in-out infinite}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell [data-is-typing] span:nth-of-type(2){animation-delay:.14s}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell [data-is-typing] span:nth-of-type(3){animation-delay:.28s}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .wa-reply-preview:not([hidden]){animation:room-reply-in .15s var(--room-ease)}
+}
+@keyframes room-hint-in{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+@keyframes room-option-in{from{opacity:.3;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes room-reply-in{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes room-writing{0%,70%,100%{opacity:.62;transform:none}27%{opacity:1;transform:translateY(-2px)}}
+@keyframes room-load{0%,100%{opacity:.9}50%{opacity:.5}}
+
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content [data-step]{color:var(--color-muted);line-height:1.35;font-weight:var(--weight-medium);font-size:var(--room-sm)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-content [data-step=current]{color:var(--color-blue);font-weight:var(--weight-semibold)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-connection[data-mode=error]{background:var(--color-red-soft);color:var(--color-red)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-connection{flex:0 0 auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-connection>svg{flex:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-connection button{flex:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-connection[data-mode=error]~.v3-wa-error{display:none}
+
+
+/* Conversas • leitura, ações e reações. */
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-menu { --room-menu-cap:min(70dvh,520px) }
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-menu button[role=menuitem] { justify-content:flex-start }
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-menu button[role=menuitem] svg { display:block;position:static }
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not([data-chat-preview=false]) .room-row .v3-wa-row-copy .v3-wa-preview[data-wa-file-preview]{
+ display:flex;align-items:center;gap:4px;text-align:left;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-preview[data-wa-file-preview]>svg {position:static;display:block;flex:none;width:15px;height:15px;margin:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-preview [data-wa-file-name] {min-width:0;display:flex;align-items:baseline;white-space:nowrap}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-preview [data-wa-file-name]>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .room-file-ext{flex:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-row .v3-wa-row-bottom:is(:has([data-wa-draft-label]:not([hidden])),:has([data-is-typing])) [data-wa-file-preview]{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg article.v3-wa-bubble {
+  align-items:stretch;justify-content:flex-start;text-align:left;overflow:visible;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg article.v3-wa-bubble>:is(p,.v3-wa-msg-author){
+  text-align:left;align-self:stretch;justify-content:start;width:auto;min-width:0;max-width:100%;margin-inline:0;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg article.v3-wa-bubble>.v3-wa-msg-meta {align-self:flex-end;justify-content:flex-end;text-align:right}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .wa-reply-text,html:root body #app #v3-atendimentos-view.v3-wa-shell .wa-reply-text>:is(strong,span) {min-width:0;text-align:left;justify-content:start}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg article.v3-wa-bubble>.wa-message-quote{
+  box-sizing:border-box;align-self:stretch;align-items:start;justify-items:start;text-align:left;
+  min-height:44px;width:100%;padding:7px 10px;margin:1px 0 4px;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .wa-reply-preview:not([hidden]){
+ box-sizing:border-box;margin:0;gap:4px;padding:6px 8px 0;align-items:center
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-compose-form .wa-reply-preview>.wa-reply-card{
+ background:var(--color-bg);border-radius:var(--radius-control);padding:7px 10px;min-width:0;text-align:left;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg :is(.wa-message-more,.wa-quick-react,.wa-quick-reply){
+ width:44px;height:44px;min-width:44px;min-height:44px;box-sizing:border-box;
+ place-items:center;align-content:center;justify-content:center;
+ padding:0;border:0;box-shadow:none;border-radius:var(--room-pill);
+ color:var(--color-muted);background:radial-gradient(circle,var(--color-surface) 53%,var(--tom-transparente) 56%);
+ transform:none;cursor:pointer;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg :is(.wa-message-more,.wa-quick-react,.wa-quick-reply)>svg{
+ display:block;position:static;inset:auto;width:20px;height:20px;min-width:0;min-height:0;transform:none;padding:0;margin:0;pointer-events:none;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg :is(.wa-message-more,.wa-quick-react,.wa-quick-reply):is(:hover,:focus-visible){
+ color:var(--color-blue);background:radial-gradient(circle,var(--color-surface) 61%,var(--tom-transparente) 64%)
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .wa-quick-react{display:none;flex:0 0 44px;opacity:0;pointer-events:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg>.wa-quick-reply{margin:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-in>.wa-quick-reply{margin-left:42px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out>.wa-quick-reply{margin-right:42px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out>.wa-quick-react{order:-2}
+@media(min-width:911px) and (hover:hover) and (pointer:fine) {
+ html:root body #app #v3-atendimentos-view.v3-wa-shell[data-room-wide]:not([data-room-split]) #v3-wa-messages>.v3-wa-msg>.wa-quick-react{display:inline-grid}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell[data-room-wide]:not([data-room-split]) #v3-wa-messages>.v3-wa-msg:has(>.wa-quick-react){
+  --room-max:min(65%,max(84px,calc(100% - 150px)));gap:2px
+ }
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg:is(:hover,:focus-within,[data-menu-open])>.wa-quick-react{opacity:1;pointer-events:auto}
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg:has(>article>[data-room-votes]){padding-block-end:22px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg article.v3-wa-bubble>button[data-room-votes]{
+  position:absolute;z-index:2;inset:auto auto -29px 2px;height:44px;flex-wrap:nowrap;max-width:none;
+  justify-content:flex-start;padding:0;background:var(--tom-transparente);line-height:1;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out article.v3-wa-bubble>button[data-room-votes]{
+ left:auto;right:2px;justify-content:flex-end;
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg button[data-room-votes]>.room-vote-pill{
+ display:inline-flex;height:24px;min-height:0;min-width:0;min-inline-size:26px;padding:0 5px;
+ border:1px solid var(--color-line);box-sizing:border-box;gap:2px;
+ background:var(--color-surface);box-shadow:var(--room-shadow);
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg button[data-room-votes]:is(:hover,:focus-visible)>.room-vote-pill{border-color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg button[data-room-votes] .room-emoji{
+ min-width:0;min-height:0;display:block;height:auto;width:auto;background:none;border:0;box-shadow:none;
+ padding:0;line-height:1.2;font-size:var(--room-vote-size,15px);font-family:var(--room-emojis,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif)
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg button[data-room-votes] small{font-size:var(--font-caption);line-height:1;margin-inline:2px}
+@media(prefers-reduced-motion:no-preference){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg>.wa-quick-react{transition:opacity .12s ease}
+}
+
+/* A seleção não altera a medida dos balões. */
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-files][hidden],html:root body #app #v3-atendimentos-view.v3-wa-shell .fw-list button[hidden]{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-files][aria-pressed=true]{background:var(--color-blue-soft);color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-forward]:enabled{color:var(--color-surface);background:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple strong{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:start}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple button:disabled{cursor:default;opacity:.45}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-msg .fw-origin{display:flex;align-items:center;gap:5px;color:var(--color-muted);font-size:var(--font-support);font-style:italic;line-height:1.4;margin:0 20px 3px 0;text-align:start}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-msg .fw-origin svg{width:15px;height:15px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward{width:min(462px,calc(100vw - 20px))}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .room-dialog-content{gap:10px;padding:12px 16px;grid-template-columns:minmax(0,1fr);text-align:start}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-overview{padding:0 12px;background:var(--color-blue-soft);border-radius:var(--radius-control);color:var(--color-navy);font-size:var(--font-support)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:var(--weight-semibold);overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward summary span{margin-inline-start:8px;color:var(--color-blue);font-weight:var(--weight-medium)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward ul{list-style:none;max-height:22dvh;overflow:auto;margin:0 0 8px;padding:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward li{display:flex;align-items:center;gap:9px;padding:7px 0;overflow-wrap:anywhere;line-height:1.45}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward li svg,html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-search svg{width:18px;height:18px;flex:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-search{position:relative;display:flex;align-items:center}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-search svg{position:absolute;left:12px;color:var(--color-muted);pointer-events:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-search input{padding-left:39px;width:100%;font-size:var(--wa-font-name)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-list{display:grid;gap:3px;align-content:start;min-height:min-content}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-list button{width:100%;background:var(--tom-transparente);min-height:62px;border-radius:var(--radius-control);border:1px solid var(--tom-transparente);color:var(--color-navy);display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:10px;text-align:start;align-items:center;padding:9px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-list button:is(:hover,:focus-visible){background:var(--color-bg)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-list button[aria-pressed=true]{border-color:var(--color-blue);background:var(--color-blue-soft)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .fw-label{display:grid;min-width:0;gap:3px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .fw-label strong{overflow-wrap:anywhere;line-height:1.3;font-size:var(--font-body);font-weight:var(--weight-semibold);color:var(--color-navy)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-label small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--font-support)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-tick{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--color-line-strong);color:var(--tom-transparente);border-radius:var(--room-pill)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-tick svg{width:16px;height:16px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward button[aria-pressed=true] .fw-tick{background:var(--color-blue);border-color:var(--color-blue);color:var(--color-surface)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-note{color:var(--color-muted);font-size:var(--font-support)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .room-dialog-content .fw-draft{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-draft input{width:19px;min-height:19px;height:19px;flex:none;accent-color:var(--color-blue)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .room-primary:disabled{color:var(--color-muted);background:var(--color-bg);border-color:var(--color-line);cursor:default}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward[aria-busy=true] footer .room-primary{cursor:wait}
+@media (min-width:740px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-files]:not([hidden]){display:flex;gap:6px;align-items:center;width:auto;padding:0 12px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-files]::after{content:"Arquivos";font-size:var(--font-support);font-weight:var(--weight-semibold)}
+}
+@media (max-width:375px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple strong{font-size:var(--font-support);overflow:hidden;text-overflow:ellipsis}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .room-dialog-content{padding:10px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward footer{padding:7px;gap:5px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward footer button{padding-inline:9px}
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .fw-selected-check{position:absolute;inset-block-start:5px;inset-inline-end:-26px;display:grid;place-items:center;inline-size:21px;block-size:21px;background:var(--color-blue);color:var(--color-surface);border-radius:var(--room-pill);pointer-events:none;z-index:2}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg.is-out .fw-selected-check{inset-inline-start:-26px;inset-inline-end:auto}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .room-album .v3-wa-msg .fw-selected-check{inset-block-start:-3px;inset-inline-end:3px;inset-inline-start:auto;box-shadow:var(--shadow)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages .v3-wa-msg .fw-selected-check svg{inline-size:15px;block-size:15px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner:has(.room-multiple) #v3-wa-messages .v3-wa-msg :is([data-wa-quick-reply],[data-message-menu],[data-quick-react]){visibility:hidden;opacity:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell .room-forward .fw-search{position:sticky;top:-1px;z-index:2;background:var(--color-surface)}
+@media(min-width:368px) and (max-width:739px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-files]:not([hidden]){display:flex;align-items:center;width:auto;gap:5px;padding-inline:7px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-files] svg{width:19px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .room-multiple [data-room=select-files]::after{content:"Arquivos";font-size:var(--font-support);font-weight:var(--weight-semibold)}
+}
+#v3-acessos-view details[data-portal-builds]{padding:var(--space-3);min-width:0;box-sizing:border-box}
+#v3-acessos-view [data-portal-builds] summary{min-height:var(--control-touch);align-content:center;color:var(--navy);font-weight:var(--weight-semibold);cursor:pointer}
+#v3-acessos-view [data-portal-builds] :is(p,small){display:block;font-size:var(--font-support);color:var(--color-muted);line-height:1.4;margin-block:var(--space-1)}
+#v3-acessos-view .delivery-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2);margin-block:var(--space-3)}
+#v3-acessos-view .delivery-choices button{min-width:0;background:var(--surface);color:var(--navy);border:1px solid var(--color-line);border-radius:var(--radius-control);padding:var(--space-2);font-size:var(--font-support);line-height:1.2;overflow-wrap:anywhere;cursor:pointer}
+#v3-acessos-view .delivery-choices button[aria-pressed=true]{color:var(--surface);background:var(--navy);border-color:var(--navy)}
+#v3-acessos-view .delivery-choices strong{display:block;font-size:var(--font-section);font-weight:var(--weight-bold);font-variant-numeric:tabular-nums}
+#v3-acessos-view .delivery-find{display:flex;align-items:center;gap:var(--space-2)}
+#v3-acessos-view .delivery-find input{flex:1;min-width:0;min-height:var(--control-touch);font-size:var(--font-field)}
+#v3-acessos-view [data-revision-list]{list-style:none;margin:0;padding:0;max-height:min(46dvh,24rem);overflow:auto;overscroll-behavior:contain}
+#v3-acessos-view [data-revision-list] li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);border-bottom:1px solid var(--color-line);padding-block:var(--space-2);flex-wrap:wrap;overflow-wrap:anywhere}
+#v3-acessos-view [data-revision-list] li span:first-child{min-width:0;flex:1 1 10rem}
+#v3-acessos-view [data-revision-list] .v3-status-pill{display:inline-flex;max-width:100%;white-space:normal}
+@media(max-width:680px){#v3-acessos-view .delivery-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Ações por toque. Preservar a rolagem, a ampliação e a seleção de texto com o mouse. */
+@media (pointer:coarse) {
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages [data-wa-message-id] {
+   touch-action:pan-y pinch-zoom;
+ }
+ #v3-atendimentos-view #v3-wa-messages [data-wa-message-id] :is(.v3-wa-bubble,.v3-wa-bubble *):not(input,textarea,[contenteditable],a:not([download])){
+   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+ }
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages [data-menu-open] .v3-wa-bubble {
+ outline:2px solid var(--color-blue);outline-offset:1px;
+}
+
+/* Ao abrir o teclado, o centro do diálogo rola como uma lista contínua.
+   A busca tem fundo próprio e os contatos reservam sua altura real. */
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward[open]{max-height:calc(100dvh - 16px);overflow:hidden}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward[open]>form{max-height:calc(100dvh - 20px);min-height:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .room-dialog-content{
+ display:flex;flex-direction:column;min-width:0;min-height:0;flex:1 1 auto;
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-block:58px 10px;align-items:stretch
+}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .room-dialog-content>*{flex:0 0 auto;min-width:0}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .room-dialog-content [hidden]{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .fw-list{display:flex;flex-flow:column;min-height:auto;gap:3px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .fw-list>button{flex:none;height:auto;text-align:start;scroll-margin-block:3px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .fw-list:empty{display:none}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .fw-search{top:0;isolation:isolate;padding:4px 3px;background:var(--color-surface)}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .fw-search input{--campo-encaminhar:max(var(--font-field),var(--wa-font-name));font-size:var(--campo-encaminhar);min-height:44px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .fw-note{display:block;line-height:1.42;margin:0;overflow-wrap:anywhere}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .room-dialog-content .fw-draft{height:auto;line-height:1.4;white-space:normal;margin:0;padding-block:6px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward footer button{min-height:44px;line-height:1.25}
+@media(max-height:490px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward[open]>form{max-height:calc(100dvh - 13px)}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward[open]{max-height:calc(100dvh - 9px)}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward[open] :is(header,footer){padding-block:3px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .room-dialog-content{padding-block:6px;gap:5px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell dialog.room-forward .fw-list>button{min-height:55px}
+}
+/* A lateral usa o cabeçalho da própria página para voltar ao trabalho. */
+html:root[data-wa-lateral] body #app #v3-atendimentos-view.v3-wa-shell>.v3-wa-panel-return{display:none}
+html:root[data-wa-lateral] body #app #v3-atendimentos-view.v3-wa-shell{height:100%;max-height:100%;min-height:0;padding-top:0;border-radius:0;border:0}
+html:root[data-wa-lateral] body #app #v3-atendimentos-view.v3-wa-shell:not([data-channel-open=mail]):not([data-room-wide]){grid-template-rows:0 minmax(0,1fr)}
+html:root[data-wa-lateral] body #app #v3-atendimentos-view.v3-wa-shell[data-channel-open=mail]{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+html:root[data-wa-lateral] body #app #v3-atendimentos-view.v3-wa-shell[data-channel-open=mail]>.v3-wa-sidebar{grid-column:1;grid-row:1;min-height:0;height:100%}
+
+/* Imagem fixa ao centro apenas do histórico da conversa. */
+@media screen {
+ html:root body #app #v3-atendimentos-view.v3-wa-shell .v3-wa-chat-inner .v3-wa-messages#v3-wa-messages,
+ html:root body #app #v3-atendimentos-view.v3-wa-shell #v3-wa-messages.v3-wa-messages{
+  --wa-veil:color-mix(in srgb,var(--color-bg) 93%,transparent);
+  background-color:var(--color-bg);
+  background-image:linear-gradient(var(--wa-veil),var(--wa-veil)),url("/assets/logo-oficial.svg");
+  background-position:center;background-size:cover,min(80%,58rem) auto;background-repeat:no-repeat;background-attachment:scroll
+ }
+}

@@ -1,0 +1,15 @@
+/* Transição leve, sem deslocar a área de trabalho. */
+html:root[data-portal-transition=soft] body #portal-wait:not([hidden]) .portal-wait-card{display:flex;align-items:center;justify-content:center;gap:5px;margin:10px auto;width:52px;height:26px;border-radius:var(--radius-card);border:1px solid var(--color-line);background:var(--color-surface);box-shadow:var(--shadow-float)}
+html:root[data-portal-transition=soft] #portal-wait .portal-wait-card::before{content:"";width:6px;height:6px;border-radius:var(--radius-pill);background:var(--color-blue);box-shadow:-11px 0 var(--color-blue),11px 0 var(--color-blue)}
+html:root[data-portal-transition=soft] #portal-wait .portal-wait-card::after{content:none}
+@media(prefers-reduced-motion:no-preference){
+ html:root[data-portal-transition=soft] #portal-wait .portal-wait-card::before{animation:rm-wait .68s ease-in-out infinite alternate}
+ html:root[data-portal-transition=soft][data-portal-shown=ready] body #main{animation:rm-show .18s ease-out}
+ body :is(.sidebar,.mkt-tabs-v3,.ff-strip,.dw-inbox-nav,.rt-tabs,.rm-teams,.ff-toggle,.wp-tools,.topbar,.department-grid) :is(button,a):active{filter:brightness(.91);transition:filter 70ms ease-out}
+ body :is(.request-column-allowed,.request-column-over,.rm-fin-drop span,.rm-teams button){transition:background-color .14s ease-out,box-shadow .14s ease-out}
+ body .rm-arrived{animation:rm-arrival 1.15s ease-out}
+}
+@keyframes rm-show{from{opacity:.86}to{opacity:1}}
+@keyframes rm-wait{from{opacity:.45}to{opacity:1}}
+@keyframes rm-arrival{from{box-shadow:0 0 0 3px var(--color-blue)}to{box-shadow:var(--shadow-card)}}
+body .notice-item:has(.rm-notice-actor){height:auto;max-height:none}body .notice-item .rm-notice-actor{min-width:0;white-space:normal;overflow-wrap:anywhere;margin:4px 0;line-height:1.35;color:var(--color-blue);font-size:var(--font-support);font-weight:var(--weight-670)}

@@ -1,0 +1,53 @@
+
+/* Envio de arquivos e imagens: área tracejada com ícone; aceita arrastar e soltar. */
+:is(html) input[type=file]:not([hidden]):not(.p3-drop-input){box-sizing:border-box;width:100%;max-width:100%;min-height:72px;padding:var(--space-4);border:1.5px dashed rgba(var(--color-blue-rgb),.38);border-radius:var(--radius-card);background:rgba(var(--color-blue-rgb),.04);color:var(--muted);font-size:var(--type-size-support);cursor:pointer;transition:border-color var(--fast) var(--ease-std),background var(--fast) var(--ease-std)}
+
+:is(html) input[type=file]:not([hidden]):not(.p3-drop-input):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+:is(html) input[type=file]::file-selector-button{min-height:40px;margin-inline-end:var(--space-3);padding:0 var(--space-4) 0 calc(var(--space-4) + 22px);border:0;border-radius:var(--radius-control);background:var(--navy) url("/assets/p3-upload-white.svg") no-repeat var(--space-3) 50%/16px 16px;color:var(--on-color);font:inherit;font-weight:var(--weight-semibold);cursor:pointer;box-shadow:var(--shadow-primary);transition:transform var(--fast) var(--ease-back)}
+
+:is(html) input[type=file]::file-selector-button:active{transform:scale(.97)}
+
+
+/* ===== Envio de arquivos: área única com ícone (p3-pick.js) ===== */
+label.p3-drop{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-3);min-height:84px;margin:var(--space-2) 0;padding:var(--space-4);border:1.5px dashed rgba(var(--color-blue-rgb),.35);border-radius:var(--radius-card);background:rgba(var(--color-blue-rgb),.035);color:var(--text);cursor:pointer;transition:border-color var(--fast) var(--ease-std),background var(--fast) var(--ease-std),transform var(--fast) var(--ease-back)}
+
+label.p3-drop:hover,label.p3-drop.p3-drop-over{border-color:var(--blue);background:rgba(var(--color-blue-rgb),.08)}
+
+label.p3-drop.p3-drop-over{transform:scale(1.01)}
+
+label.p3-drop:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+label.p3-drop.p3-drop-has{border-style:solid;border-color:rgba(var(--color-green-rgb),.5);background:rgba(var(--color-green-rgb),.05)}
+
+.p3-drop-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--radius-control);background:var(--blue-soft);color:var(--blue)}
+
+.p3-drop-icon .icon{width:var(--icon-size);height:var(--icon-size)}
+
+.p3-drop-has .p3-drop-icon{background:var(--green-soft);color:var(--green)}
+
+.p3-drop-copy{display:grid;gap:2px;min-width:0}
+
+.p3-drop-copy strong{font-size:var(--type-size-body);font-weight:var(--weight-bold);color:var(--navy)}
+
+.p3-drop-copy small{font-size:var(--type-size-caption);color:var(--muted);line-height:var(--leading-tight)}
+
+.p3-drop-files{font-size:var(--type-size-caption);font-weight:var(--weight-semibold);color:var(--green);overflow-wrap:anywhere}
+
+.p3-drop-files:empty{display:none}
+
+.p3-drop-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-control);background:var(--navy);color:var(--on-color);font-size:var(--type-size-support);font-weight:var(--weight-semibold);white-space:nowrap;box-shadow:var(--shadow-primary)}
+
+label.p3-drop input.p3-drop-input{position:absolute;inset:auto auto 0 50%;width:1px;height:1px;min-height:0;margin:0;padding:0;border:0;opacity:0;pointer-events:none}
+
+label.p3-drop>.dica{grid-column:2/-1}
+
+.p3-drop-cam{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);width:100%;min-height:44px;margin:0 0 var(--space-2);border:1px solid var(--line);border-radius:var(--radius-control);background:var(--surface);color:var(--navy);font-weight:var(--weight-semibold);cursor:pointer}
+
+.p3-drop-cam .icon{width:var(--icon-size-sm);height:var(--icon-size-sm)}
+
+:is(html) :is(.upload-area,.manual-drop){border:1.5px dashed rgba(var(--color-blue-rgb),.35);border-radius:var(--radius-card);background:rgba(var(--color-blue-rgb),.035);transition:border-color var(--fast) var(--ease-std),background var(--fast) var(--ease-std)}
+
+:is(html) :is(.upload-area,.manual-drop):hover{border-color:var(--blue);background:rgba(var(--color-blue-rgb),.08)}
+
+:is(html) .upload-area>.icon{width:44px;height:44px;padding:10px;border-radius:var(--radius-control);background:var(--blue-soft);color:var(--blue)}
