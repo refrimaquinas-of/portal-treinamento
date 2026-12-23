@@ -9,10 +9,13 @@
  const LOJAS='.dash-unit-progress>span:first-child,.dash-bars li>span,.mkt-stock-locations li>span,.mkt-branch-schedules summary,#marketing-calendar :is(.cal-linha,.calendar-event) span,#marketing-gifts td,.v3-sector-card';
  const CIDADES=[/^(matriz( [-–·]? ?araguaina)?|araguaina)( ?[-–·\/].*)?$/,/^maraba( ?[-–·\/].*)?$/,/^parauapebas( ?[-–·\/].*)?$/,/^canaa( dos carajas)?( ?[-–·\/].*)?$/,/^(imperatriz|refrinorte)( ?[-–·\/].*)?$/];
  const qualLoja=t=>{if(t.length>60)return -1;const s=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();return CIDADES.findIndex(r=>r.test(s))};
+ // Ícone do título nas áreas que não são departamento.
+ const AREA={'melhoria-continua':'trend-up'};
  let fila=false;
  function passa(){fila=false;
   const pinta=desenho();if(pinta)for(const a of document.querySelectorAll(ABAS)){if(a.querySelector('svg,img'))continue;const n=TIPO[a.dataset.financeTopic]||(NOME.find(x=>x[0].test(a.textContent.trim()))||[])[1];if(!n)continue;const i=document.createElement('span');i.className='ru-ic';i.setAttribute('aria-hidden','true');i.innerHTML=pinta(n);a.prepend(i)}
   for(const x of document.querySelectorAll(LOJAS)){if(x.closest('.po-tags,[data-unit-tone]'))continue;const t=x.classList.contains('v3-sector-card')?x.querySelector('strong')?.textContent:x.textContent,n=qualLoja(t||'');if(n<0)delete x.dataset.loja;else if(x.dataset.loja!==String(n))x.dataset.loja=n}
+  if(pinta&&parent===window){const rota=location.hash.slice(1).split(/[/?]/)[0],h=document.querySelector('#main .portal-page-title>h1');if(h){const n=AREA[rota],m=h.querySelector(':scope>.area-ic');if(n&&!m&&!h.querySelector('.setor-ic')){const i=document.createElement('span');i.className='area-ic';i.setAttribute('aria-hidden','true');i.innerHTML=pinta(n);h.prepend(i)}else if(!n&&m)m.remove()}}
   for(const b of document.querySelectorAll('.md-stat b,.dash-kpi>strong,.v3-kpi-card strong,.cards>.card dd')){const z=/^0([.,]0+)?%?$/.test(b.textContent.trim());if(b.classList.contains('ru-zero')!==z)b.classList.toggle('ru-zero',z)}
  }
  const pede=()=>{if(!fila){fila=true;requestAnimationFrame(passa)}};
