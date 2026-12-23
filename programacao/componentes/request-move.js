@@ -35,6 +35,7 @@ function mosaicMediaBadge(r){
  const raw=[r.material,(typeof materialOptions!=='undefined'&&materialOptions[r.material])||''].join(' ');
  if(!r.material)return '';
  const chip=(kind,path,label)=>`<span class="v3-media-chip" data-media-kind="${kind}"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${label}</span>`;
+ if(r.material==='arte_interna')return chip('interna','M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M8 6v8','Arte interna');
  if(/video|reels|gravac|film|motion|anim/i.test(raw))return chip('video','M8 5l11 7-11 7z','Vídeo');
  if(/planilha|excel|tabela|xlsx|csv/i.test(raw))return chip('sheet','M3 5h18v14H3z M3 10h18 M9 10v9 M15 10v9','Planilha');
  if(/pdf|catalog|manual|apresent|doc|impresso|folder|relatorio/i.test(raw))return chip('pdf','M14 2H4v20h16V8z M14 2v6h6 M8 13h8 M8 17h5','PDF');
