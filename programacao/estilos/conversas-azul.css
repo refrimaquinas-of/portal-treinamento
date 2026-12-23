@@ -172,3 +172,23 @@ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .support-chann
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .support-channels[data-panel=mail] .mail-row .g-cb[data-inicial] input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 }
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .support-channels[data-panel=mail] .mail-desk,html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x):is([data-panel=mail]) .mail-desk{--menu:216px}
+
+/* ---- Publicação 36: conferência das Conversas ---- */
+/* referência legível no balão azul e botão com folga */
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .wa-info-reference{color:#fff}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-in .wa-info-reference{color:#4a5a70}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .wa-info-actions button:not([hidden]){min-height:40px;padding:6px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-in .wa-info-actions button:not([hidden]){background:#e7effa;color:#134a93}
+/* citação só com fundo, sem filete ao lado */
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) :is(.wa-message-quote,.wa-reply-card){border:0!important;border-inline-start:0!important}
+/* botão de descer numa faixa própria: não cobre hora, tique nem texto. A lista não muda de altura, para a leitura não pular. */
+@media(max-width:760px){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .v3-wa-chat-inner>button.room-latest{border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .v3-wa-chat-inner>button.room-latest::before{content:"";position:absolute;z-index:-1;inset:auto -16px -10px auto;width:100vw;height:58px;background:#dce8f8;pointer-events:none}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .v3-wa-chat-inner>button.room-latest svg{box-sizing:border-box;width:42px!important;height:42px!important;padding:10px;border:1px solid #c5d3e6;border-radius:50%;background:#fff}
+}
+/* protocolo inteiro na mesma linha */
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .rm-order-card .rm-linked-protocol{display:block;white-space:nowrap}
+/* nome da pasta inteiro */
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #support-channel-content[data-panel=mail] .mail-folders [data-folder]{padding-inline:16px 12px;gap:10px}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #support-channel-content[data-panel=mail] .mail-folders{padding-inline-end:8px}

@@ -3,11 +3,16 @@
 (()=>{
  const TIPO={todos:'stack','autorizacoes-faturamento':'seal',cadastro:'user','liberacao-boleto':'check',depositos:'wallet','segunda-via':'copy','link-cartao':'chain',cancelamentos:'close',premiacao:'star','sem-tef':'calculator',descontos:'label'};
  const NOME=[[/^modelos/i,'file'],[/^enviad[ao]s/i,'send'],[/^para conferir/i,'check'],[/^recebid[ao]s/i,'inbox'],[/^agora/i,'play'],[/^próximas/i,'calendar'],[/^histórico/i,'clock'],[/^colaboradores/i,'users'],[/^conformidade/i,'store'],[/^departamentos/i,'grid'],[/^procedimentos/i,'file'],[/^com você/i,'user'],[/^visão geral/i,'grid'],[/^datas/i,'calendar'],[/^eventos/i,'megaphone'],[/^gestão/i,'settings'],[/^solicitar/i,'plus'],[/^minhas/i,'user'],[/^aprovar/i,'check'],[/^separação/i,'box'],[/^estoque/i,'stack'],[/^entrega|^envios/i,'truck'],[/^relatório/i,'trend-up']];
- const ABAS='.manual-nav>a,.manual-nav>button,#manual-app nav.tabs>a,#manual-app nav.panel-nav>a,#manual-app>nav>a,.finance-process-tabs>.tab,.dw-inbox-nav>button,.st-inbox-nav>button,.toolbar>.tabs>[role=tab],[role=tablist]>button.tab,[role=tablist]>button[id^=meeting-tab],.mkt-subnav>.tab,.catalog-tabs>button,.manual-tabs>button,#manual-app nav>button[aria-pressed],#manual-app [role=tablist]>button';
+ const ABAS='.manual-nav>a,.manual-nav>button,#manual-app nav.tabs>a,#manual-app nav.panel-nav>a,#manual-app>nav>a,.finance-process-tabs>.tab,.dw-inbox-nav>button,.st-inbox-nav>button,.toolbar>.tabs>[role=tab],[role=tablist]>button.tab,[role=tablist]>button[id^=meeting-tab],.mkt-subnav>.tab,.catalog-tabs>button,.manual-tabs>:is(a,button),#manual-app nav>button[aria-pressed],#manual-app [role=tablist]>button';
  const desenho=()=>{if(window.portalIcon)return window.portalIcon;try{return parent.portalIcon}catch{return null}};
+ // Loja: só marca quando o texto é o nome da loja (com ou sem um complemento depois do ponto).
+ const LOJAS='.dash-unit-progress>span:first-child,.dash-bars li>span,.mkt-stock-locations li>span,.mkt-branch-schedules summary,#marketing-calendar :is(.cal-linha,.calendar-event) span,#marketing-gifts td,.v3-sector-card';
+ const CIDADES=[/^(matriz( [-–·]? ?araguaina)?|araguaina)( ?[-–·\/].*)?$/,/^maraba( ?[-–·\/].*)?$/,/^parauapebas( ?[-–·\/].*)?$/,/^canaa( dos carajas)?( ?[-–·\/].*)?$/,/^(imperatriz|refrinorte)( ?[-–·\/].*)?$/];
+ const qualLoja=t=>{if(t.length>60)return -1;const s=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();return CIDADES.findIndex(r=>r.test(s))};
  let fila=false;
  function passa(){fila=false;
   const pinta=desenho();if(pinta)for(const a of document.querySelectorAll(ABAS)){if(a.querySelector('svg,img'))continue;const n=TIPO[a.dataset.financeTopic]||(NOME.find(x=>x[0].test(a.textContent.trim()))||[])[1];if(!n)continue;const i=document.createElement('span');i.className='ru-ic';i.setAttribute('aria-hidden','true');i.innerHTML=pinta(n);a.prepend(i)}
+  for(const x of document.querySelectorAll(LOJAS)){if(x.closest('.po-tags,[data-unit-tone]'))continue;const t=x.classList.contains('v3-sector-card')?x.querySelector('strong')?.textContent:x.textContent,n=qualLoja(t||'');if(n<0)delete x.dataset.loja;else if(x.dataset.loja!==String(n))x.dataset.loja=n}
   for(const b of document.querySelectorAll('.md-stat b,.dash-kpi>strong,.v3-kpi-card strong,.cards>.card dd')){const z=/^0([.,]0+)?%?$/.test(b.textContent.trim());if(b.classList.contains('ru-zero')!==z)b.classList.toggle('ru-zero',z)}
  }
  const pede=()=>{if(!fila){fila=true;requestAnimationFrame(passa)}};

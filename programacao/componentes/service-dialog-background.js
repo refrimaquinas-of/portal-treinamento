@@ -37,7 +37,7 @@
      (route.startsWith('#real-pedido/')&&win.location.hash===boardRoute);
    const {scrollX:x,scrollY:y,innerWidth:width}=win;
    const parts=Array.from(surface.querySelectorAll('.request-board,.request-column-body,.request-list,[data-keep-scroll]'),node=>[node,node.scrollLeft,node.scrollTop]);
-   if(!parts.length&&surface.id!=='mc-app')return;
+   
    return ()=>{
     // O WebKit pode recalcular a área rolável depois de devolver o foco ao cartão.
     // Reaplicar só até o quadro estabilizar e desistir no primeiro gesto do usuário.
