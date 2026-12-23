@@ -480,3 +480,12 @@ html:root.ff-embedded body #finance-app .ff-work .ff-board .ff-card .mosaic-meta
  display:flex;flex-flow:row wrap;align-items:center;gap:4px 8px;min-width:0
 }
 html:root.ff-embedded body #finance-app .ff-work .ff-board .ff-card .po-mini>:is(.po-by,.po-tags){width:auto;max-width:100%;min-width:0}
+/* Comercial: a escolha entre os pedidos de todos e os próprios fica na mesma linha da busca. */
+html:root body #finance-app .ff-filters>.toolbar:has(>.ff-dono){grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+html:root body #finance-app .ff-filters>.toolbar>.ff-dono{width:auto;min-width:0;max-width:100%;min-height:44px;margin:0}
+html:root body #finance-app .ff-filters>.toolbar:has(>.ff-dono):has(>details[open])>details{grid-column:1/-1}
+@media(max-width:520px){
+ html:root body #finance-app .ff-filters>.toolbar:has(>.ff-dono){grid-template-columns:minmax(0,1fr) auto}
+ html:root body #finance-app .ff-filters>.toolbar:has(>.ff-dono)>:is(input,label){grid-column:1/-1}
+ html:root body #finance-app .ff-filters>.toolbar>.ff-dono{width:100%}
+}

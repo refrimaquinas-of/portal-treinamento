@@ -57,7 +57,7 @@ window.FinanceReview=(()=>{
    const sel=f.querySelector('#deposit-choice');if(!sel)return;
    showDeposit();
    try{
-     const list=confirmed??(await ctx.api('finance/requests')).filter(r=>r.type==='financeiro-confirmacao-de-deposito'&&['Confirmado','Concluído'].includes(r.status));
+     const list=confirmed??(await ctx.api('finance/requests')).filter(r=>!r.consulta&&r.type==='financeiro-confirmacao-de-deposito'&&['Confirmado','Concluído'].includes(r.status));
      if(f!==form())return;
      confirmed=list;
      for(const row of list){
