@@ -1,0 +1,59 @@
+/* Avisos e perguntas do Portal: cor cheia, ícone em círculo, sem filete. */
+.pa-aviso{--pa:#1f7a3d;box-sizing:border-box;position:fixed;z-index:2147483646;left:50%;top:var(--pa-cima,70px);translate:-50% 0;width:460px;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:13px;margin:0;border:0;border-radius:9px;padding:13px 10px 13px 14px;color:#fff;background:var(--pa);box-shadow:0 10px 28px #102d5647,0 2px 6px #102d5633;font:400 15px/1.35 Barlow,BarlowPortal,"Segoe UI",Arial,sans-serif;text-align:left;animation:pa-entra .2s ease-out}
+.pa-aviso *,.pa-janela *{box-sizing:border-box}
+.pa-aviso[data-tipo=fora]{--pa:#29425f}.pa-aviso[data-tipo=erro]{--pa:#b3261e}.pa-aviso[data-tipo=andamento]{--pa:#1856a9}.pa-aviso[data-tipo=atencao]{--pa:#ffe31a;color:#102d56}
+.pa-aviso>.pa-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--pa)}.pa-aviso[data-tipo=atencao]>.pa-ic{background:#102d56;color:#ffe31a}
+.pa-ic svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.pa-aviso[data-tipo=atencao]>.pa-ic svg{stroke-width:2.2}
+.pa-texto{flex:1;min-width:0;overflow-wrap:anywhere}.pa-texto b{display:block;font-size:16.5px;font-weight:700;line-height:1.25;color:inherit}.pa-texto small{display:block;margin-top:1px;font-size:14.5px;line-height:1.35;color:inherit}
+.pa-aviso button{font:inherit;color:inherit;background:none;margin:0;cursor:pointer;min-width:0;box-shadow:none}
+.pa-aviso .pa-acao{flex:none;min-height:40px;padding:0 13px;border:1px solid currentColor!important;overflow:visible;border-radius:5px;font-weight:700;white-space:nowrap}.pa-aviso .pa-acao:hover{background:#ffffff26}
+.pa-aviso .pa-fechar{flex:none;display:grid;place-items:center;width:36px;height:40px;min-height:40px;padding:0;border:0;border-radius:5px}.pa-fechar svg{width:20px;height:20px;stroke-width:2.2}
+.pa-aviso[data-saindo]{opacity:0;translate:-50% -6px;transition:opacity .15s,translate .15s}
+.pa-barra{height:6px;margin-top:8px;border-radius:3px;background:#ffffff4d;overflow:hidden}.pa-barra i{display:block;height:100%;width:4%;border-radius:3px;background:#fff;transition:width .4s}
+@keyframes pa-entra{from{opacity:0;translate:-50% -10px}}@keyframes pa-sobe{from{opacity:0;translate:-50% 14px}}
+.pa-janela{box-sizing:border-box;width:470px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:9px;overflow:auto;background:#fff;color:#102d56;box-shadow:0 18px 50px #102d5659;font:400 15px/1.45 Barlow,BarlowPortal,"Segoe UI",Arial,sans-serif;text-align:left}
+.pa-janela::backdrop{background:#102d5673}.pa-janela .pa-titulo{margin:0;padding:18px 20px 0;font:700 20px/1.25 Barlow,BarlowPortal,"Segoe UI",Arial,sans-serif;color:#102d56;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
+.pa-corpo{display:flex;flex-direction:column;gap:13px;padding:14px 20px 4px}
+.pa-item{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid #d5dfec;border-radius:6px;padding:11px 14px;overflow-wrap:anywhere}.pa-item small{grid-row:2;color:#4f6079;font-size:14.5px}.pa-item strong{grid-row:1/3;grid-column:2;align-self:center;font-size:17px}
+.pa-janela fieldset{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;border:0;min-width:0}.pa-janela legend{padding:0 0 7px;font-weight:600}
+.pa-janela button{font:600 15px/1.2 Barlow,BarlowPortal,"Segoe UI",Arial,sans-serif;cursor:pointer;margin:0}
+.pa-janela .pa-motivo{min-height:44px;padding:8px 13px;border:1px solid #a9bcd4;border-radius:5px;background:#fff;color:#102d56;text-align:left}.pa-janela .pa-motivo[aria-pressed=true]{background:#dbe8f9;border-color:#1856a9;box-shadow:inset 0 0 0 1px #1856a9}
+.pa-rotulo{display:block;font-weight:600}.pa-janela .pa-campo{display:block;width:100%;margin:6px 0 0;padding:9px 12px;border:1px solid #a9bcd4;border-radius:5px;background:#fff;color:#102d56;font:400 16px/1.4 Barlow,BarlowPortal,"Segoe UI",Arial,sans-serif;resize:vertical}.pa-janela .pa-campo[hidden]{display:none}
+.pa-falta{display:flex;align-items:center;gap:6px;color:#b3261e;font-size:14px;font-weight:600}.pa-falta svg,.pa-nota svg{width:19px;height:19px;stroke-width:2}
+.pa-nota{display:flex;gap:9px;margin:0;color:#33475f}.pa-nota .pa-ic{flex:none;margin-top:1px}
+.pa-janela footer{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;padding:14px 20px;border-top:1px solid #d5dfec;background:#f2f5fa}
+.pa-janela .pa-bt{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 15px;border:1px solid #bdcde0;border-radius:5px;background:#fff;color:#102d56;text-align:center}.pa-janela .pa-bt:hover{border-color:#1856a9}
+.pa-janela .pa-bt.vermelho{background:#b3261e;border-color:#b3261e;color:#fff}.pa-janela .pa-bt.azul{background:#1856a9;border-color:#1856a9;color:#fff}
+.pa-ok{padding:26px 20px 22px;background:#1f7a3d;color:#fff;text-align:center}.pa-ok .pa-ic{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:#fff;color:#1f7a3d}.pa-ok svg{width:34px;height:34px}.pa-janela .pa-ok .pa-titulo{padding:0;color:#fff;font-size:25px}.pa-ok p{margin:4px 0 0}
+.pa-comprovante dl{margin:0;padding:8px 20px 0}.pa-comprovante dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0}.pa-comprovante dl div+div{border-top:1px solid #e6ecf4}.pa-comprovante dt{color:#4f6079}.pa-comprovante dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+:is(.pa-aviso,.pa-janela) :is(button,textarea):focus-visible{outline:3px solid #ffb800;outline-offset:1px}
+@media(max-width:767px){
+ .pa-aviso{top:auto;bottom:calc(var(--pa-baixo,74px) + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);gap:11px;padding:12px 6px 12px 12px;animation-name:pa-sobe}
+ .pa-aviso .pa-acao{min-height:44px;padding:0 11px}
+ .pa-aviso:is([data-tipo=erro],[data-tipo=atencao]){display:grid;grid-template-columns:38px minmax(0,1fr) 36px}.pa-aviso:is([data-tipo=erro],[data-tipo=atencao]) .pa-fechar{grid-area:1/3}.pa-aviso:is([data-tipo=erro],[data-tipo=atencao]) .pa-acao{grid-area:2/2/3/3;text-align:center}
+ .pa-janela{width:100%;max-width:none;margin:auto 0 0;border-radius:14px 14px 0 0;max-height:92dvh}.pa-janela footer{padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px))}.pa-janela .pa-bt{flex:1;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.pa-aviso,.pa-janela{animation:none!important}.pa-aviso[data-saindo],.pa-barra i{transition:none!important}}
+
+/* os botões da caixinha ficam na cor dela, mesmo onde a tela tem regra geral de botão */
+.pa-aviso button.pa-fechar,.pa-aviso button.pa-acao{background:transparent!important;color:inherit!important;box-shadow:none!important}.pa-aviso button.pa-fechar{border:0!important;margin:0!important;width:36px!important;min-width:36px!important}.pa-aviso button:hover{background:#ffffff26!important}.pa-aviso[data-tipo=atencao] button:hover{background:#102d5618!important}
+
+/* Tamanho pedido pelo Gilda em 23/12: a caixa acompanha o texto. */
+.pa-aviso{width:max-content;max-width:min(340px,calc(100vw - 24px));min-height:48px;gap:10px;padding:8px 6px 8px 12px;border-radius:8px;font-size:14px;line-height:1.3}
+.pa-aviso:has(.pa-acao){max-width:min(380px,calc(100vw - 24px))}
+.pa-aviso[data-tipo=andamento]{min-width:220px}
+.pa-aviso>.pa-ic{width:22px;height:22px}.pa-aviso>.pa-ic svg{width:14px;height:14px;stroke-width:3.4}
+.pa-aviso .pa-texto b{font-size:14px;line-height:1.3}.pa-aviso .pa-texto small{font-size:12.5px;line-height:1.3}
+.pa-aviso .pa-acao{position:relative;min-height:30px;padding:0 10px;font-size:14px}
+.pa-aviso button.pa-fechar{position:relative;width:28px!important;min-width:28px!important;height:30px;min-height:30px}.pa-aviso .pa-fechar svg{width:16px;height:16px}
+.pa-aviso :is(.pa-acao,.pa-fechar)::after{content:"";position:absolute;inset:-7px -3px}
+.pa-janela{width:400px;font-size:14.5px}.pa-janela .pa-titulo{padding:14px 16px 0;font-size:18px}.pa-corpo{gap:10px;padding:10px 16px 2px}.pa-janela footer{gap:8px;margin-top:12px;padding:10px 16px}
+.pa-ok{padding:16px 16px 14px}.pa-ok .pa-ic{width:42px;height:42px;margin-bottom:8px}.pa-ok svg{width:24px;height:24px}.pa-janela .pa-ok .pa-titulo{font-size:20px}.pa-comprovante dl{padding:4px 16px 0}.pa-comprovante dl div{padding:9px 0}
+@media(max-width:767px){
+ .pa-aviso{width:max-content;max-width:min(300px,calc(100vw - 24px));min-height:44px;gap:9px;padding:6px 5px 6px 10px}
+ .pa-aviso:has(.pa-acao){max-width:min(340px,calc(100vw - 24px))}
+ .pa-aviso:is([data-tipo=erro],[data-tipo=atencao]){display:flex}
+ .pa-aviso .pa-acao{min-height:30px;padding:0 9px}
+ .pa-aviso>.pa-ic{width:20px;height:20px}.pa-aviso>.pa-ic svg{width:13px;height:13px}
+ dialog.pa-janela.pa-janela:not(#x){inset:0!important;width:min(340px,calc(100vw - 32px))!important;height:fit-content;margin:auto!important;border-radius:10px!important}.pa-janela .pa-titulo{font-size:17px}.pa-janela footer{padding:10px 12px 12px}
+}
