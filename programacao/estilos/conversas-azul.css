@@ -192,3 +192,16 @@ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .rm-order-card
 /* nome da pasta inteiro */
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #support-channel-content[data-panel=mail] .mail-folders [data-folder]{padding-inline:16px 12px;gap:10px}
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #support-channel-content[data-panel=mail] .mail-folders{padding-inline-end:8px}
+
+/* ===== Publicação 41: botão da mensagem pequeno e menus baixos no computador ===== */
+@media(pointer:fine){
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .v3-wa-msg :is(.wa-message-more,.wa-quick-react,.wa-quick-reply){width:34px;height:34px;min-width:34px;min-height:34px;flex-basis:34px;border:0;box-shadow:none;color:#4f6079;background:radial-gradient(circle 12px,#fff 94%,transparent)}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .v3-wa-msg :is(.wa-message-more,.wa-quick-react,.wa-quick-reply):is(:hover,:focus-visible){color:#1856a9;background:radial-gradient(circle 14px,#fff 94%,transparent)}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .v3-wa-msg :is(.wa-message-more,.wa-quick-react,.wa-quick-reply)>svg{width:15px;height:15px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .v3-wa-msg.is-out .wa-message-more{left:-35px;right:auto}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .v3-wa-msg.is-in .wa-message-more{right:-35px;left:auto}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) dialog.room-menu{padding:4px 0;min-width:200px;border-radius:8px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) dialog.room-menu button{min-height:34px;height:auto;padding:4px 14px;gap:11px;font-size:14px;border-radius:0}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) dialog.room-menu svg{width:16px;height:16px}
+ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) .support-menu-items button{min-height:34px;padding-block:4px;font-size:14px}
+}

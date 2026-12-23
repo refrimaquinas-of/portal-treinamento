@@ -108,6 +108,7 @@ filterHistory=function(){
  if(requestView==='board')syncMobileBoard();else requestColumnRoute='lista';
  alignRequestView();
  if(window!==parent)parent.DepartmentHeader?.syncMode?.(window.frameElement,requestView);
+ faixaDeEtapas();
 };
 function clearRequestDrag(){movingRequest=null;window.requestMoveInProgress=false;document.querySelectorAll('.request-card-dragging,.request-column-over,.request-column-allowed').forEach(e=>e.classList.remove('request-card-dragging','request-column-over','request-column-allowed'));}
 document.addEventListener('dragstart',e=>{
@@ -262,7 +263,7 @@ function syncMobileBoard(){
    if(i<columns.length-1)next.setAttribute('aria-label','Ver '+moveStages[columns[i+1].dataset.boardStage]);
    side.hidden=b.scrollWidth<=b.clientWidth+2;
    const seen=window.requestBoardStage();
-   if(seen!==told){told=seen;if(window!==parent)parent.DepartmentHeader?.syncMode?.(window.frameElement,'board');}
+   if(seen!==told){told=seen;if(window!==parent)parent.DepartmentHeader?.syncMode?.(window.frameElement,'board');faixaDeEtapas();}
  };
  function go(i,slide=false){
   i=Math.max(0,Math.min(i,columns.length-1));
@@ -307,5 +308,36 @@ matchMedia('(max-width:899px)').addEventListener('change',syncRequestViewport);
 document.addEventListener('close',event=>{
  if(event.target.id==='dialog')requestAnimationFrame(()=>requestAnimationFrame(syncRequestViewport));
 },true);
-
-
+// Faixa de etapas junto dos pedidos: na Lista do computador e, no celular, no Quadro e na Lista.
+// No Quadro inteiro do computador as colunas já mostram nome e quantidade.
+function faixaDeEtapas(){
+ const lista=document.querySelector('#history-results');let faixa=document.querySelector('#mkt-etapas');
+ const vista=requestView==='board'?window.requestBoardStage():null;
+ if(!lista||!canShowMoves()||requestView==='board'&&!vista){faixa?.remove();return}
+ const tudo=requestView==='list'?window.requestListAll():null,rota=location.hash.slice(1);
+ let nomes=Object.entries(requestColumnSlugs).map(([k,slug])=>[slug,moveStages[k],k]);
+ try{const abas=[...parent.document.querySelectorAll('.mkt-tabs-stages [data-mkt-stage]')].map(x=>x.dataset.mktStage);if(window!==parent&&abas.length)nomes=nomes.filter(x=>abas.includes(x[0]))}catch{}
+ if(tudo!==null)nomes.unshift(['todas','Todas']);
+ const conta=data?.page?.etapas,quanto=([slug,,k])=>{
+  if(conta)return k?conta[k]||0:Object.values(requestColumnSlugs).reduce((n,_,i)=>n+(conta[Object.keys(requestColumnSlugs)[i]]||0),0);
+  try{return parent.document.querySelector(slug==='todas'?'[data-mkt-all] .mkt-cnt':'[data-mkt-cnt="'+slug+'"]')?.textContent??''}catch{return ''}
+ };
+ if(!faixa){faixa=document.createElement('div');faixa.id='mkt-etapas';faixa.setAttribute('role','group');faixa.setAttribute('aria-label','Etapas');}
+ if(faixa.nextElementSibling!==lista)lista.before(faixa);
+ const jogo=nomes.map(x=>x[0]).join();
+ if(faixa.dataset.jogo!==jogo){
+  faixa.dataset.jogo=jogo;
+  faixa.innerHTML=nomes.map(([slug,nome])=>'<button type="button" data-etapa="'+slug+'"><i aria-hidden="true"></i><span>'+nome+'</span><b></b></button>').join('');
+ }
+ nomes.forEach((x,i)=>{
+  const b=faixa.children[i],n=String(quanto(x)),sim=String(tudo?x[0]==='todas':x[0]===(vista||rota));
+  if(b.lastChild.textContent!==n)b.lastChild.textContent=n;
+  if(b.getAttribute('aria-pressed')!==sim)b.setAttribute('aria-pressed',sim);
+ });
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#mkt-etapas [data-etapa]');if(!b)return;
+ if(requestView==='board'){window.requestBoardShow(b.dataset.etapa);return}
+ if(b.getAttribute('aria-pressed')==='true')return;
+ parent.DepartmentHeader?.etapa?.(b.dataset.etapa);
+});
