@@ -182,7 +182,7 @@
     draw()
   }
   function recurring(models,me,scope={}){
-    const templates=new Map(models.templates.filter(t=>t.status==='active').map(t=>[t.id,t.data.title]));
+    const templates=new Map([...models.templates.filter(t=>t.status==='active').map(t=>[t.id,t.data.title]),...models.assignments.filter(a=>a.templateTitle).map(a=>[a.template_id,a.templateTitle])]);
     const freq={daily:'Diário',weekly:'Semanal',selected:'Dias definidos'};
     const now=local(new Date().toISOString());
     return models.assignments.filter(a=>a.author===me&&templates.has(a.template_id)&&['active','paused'].includes(a.status)&&Object.hasOwn(freq,a.data.frequency)&&
