@@ -191,5 +191,32 @@
        info:[a.data.branch,a.recipientNames?.join(', ')||a.department].filter(Boolean).join(' · '),
        status:freq[a.data.frequency]+' · '+(a.status==='active'?'Ativo':'Pausado')}));
   }
-  window.PortalWorkSelection={toolbar,pick,schedules,recurring};
+  // Lista comum de Checklists e Tarefas: caixinhas que filtram e menus de linha. Uma peça só para as telas ficarem iguais.
+  const listIcons={late:'M12 3.5L2.5 20h19z M12 10v4.5 M12 17.3h.01',todo:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18 M12 7v5l3 2',doing:'M20 6v5h-5 M4 18v-5h5 M18.5 9A7 7 0 0 0 6 7l-2 2 M5.5 15A7 7 0 0 0 18 17l2-2',done:'M5 12.5l4.5 4.5L19 7.5'};
+  const lista={
+    mais:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+    caixas:(names,total,chosen)=>'<div class="ck-caixas" role="group" aria-label="Filtrar por situação">'+Object.entries(names).map(([key,name])=>
+      '<button type="button" class="ck-caixa is-'+key+'" data-ck-filter="'+key+'" aria-pressed="'+(chosen===key)+'"><span class="ck-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+listIcons[key]+'"/></svg></span><span>'+esc(name)+'</span><b>'+(total[key]||0)+'</b></button>').join('')+'</div>',
+    // Os menus fecham com Esc, com um clique fora ou quando outro abre; sem espaço embaixo, abrem para cima.
+    menus(root,blocked){
+      document.addEventListener('pointerdown',e=>{for(const m of root.querySelectorAll('.ck-menu[open]'))if(!m.contains(e.target))m.open=false});
+      document.addEventListener('keydown',e=>{
+        const m=e.key==='Escape'&&!blocked()&&root.querySelector('.ck-menu[open]');
+        if(m){e.preventDefault();e.stopPropagation();m.open=false;m.querySelector('summary').focus()}
+      },true);
+      root.addEventListener('toggle',e=>{
+        const m=e.target;
+        if(!m.matches?.('.ck-menu'))return;
+        if(!root.querySelector('.ck-menu[open]'))root.style.removeProperty('padding-bottom');
+        if(!m.open)return;
+        const panel=m.querySelector('.ck-painel');panel.classList.remove('para-cima');
+        const box=panel.getBoundingClientRect(),frame=window.frameElement?.getBoundingClientRect(),area=root.getBoundingClientRect();
+        const end=Math.min(area.bottom,frame?parent.innerHeight-frame.top:innerHeight),start=frame?Math.max(0,64-frame.top):0;
+        if(box.bottom<=end-4)return;
+        if(box.top-box.height-48>=start)panel.classList.add('para-cima');
+        else root.style.paddingBottom=Math.ceil(parseFloat(getComputedStyle(root).paddingBottom)+Math.max(0,box.bottom-area.bottom)+12)+'px'
+      },true)
+    }
+  };
+  window.PortalWorkSelection={toolbar,pick,schedules,recurring,lista};
 })();

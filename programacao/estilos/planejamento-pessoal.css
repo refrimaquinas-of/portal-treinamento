@@ -104,3 +104,48 @@ body.plan-grid main{max-width:78rem;margin-inline:auto;padding:14px 18px}
  .plan-grid #editor .fields input,.plan-grid #editor .fields select{min-width:0;max-width:100%}
 }
 @media(max-width:400px){.plan-grid #editor .fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Calendário grande com os itens dentro do dia; o dia escolhido ao lado */
+.plan-grid .item[data-task]{border-left:0;padding-inline:4px}
+.stats div{border-left:0;padding:10px 14px;border:1px solid var(--color-line);border-radius:10px;box-sizing:border-box}
+.plan-grid .controls{align-items:center}
+.plan-grid .controls #scope-label{display:flex;align-items:center;gap:8px;margin-left:auto;flex:0 1 auto}
+.plan-grid .controls #scope-label[hidden]{display:none}
+.plan-grid .controls #scope{width:auto;min-width:0}
+.plan-grid #scope-label[hidden]+#new{margin-left:auto}
+html:root.planner-in-panel body main>header{display:none}
+html:root.planner-in-panel body.plan-grid main .toolbar.controls{margin:0 0 10px;padding:0}
+.plan-grid .period h2:first-letter{text-transform:uppercase}
+.plan-grid #calendar[data-mes] button[data-day]{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:2px;height:var(--cel,84px);min-height:0;padding:4px 5px;overflow:hidden;background:#fff;color:#102d56;border:1px solid var(--color-line);text-align:left;font-weight:400}
+.plan-grid #calendar[data-mes] button[data-day]>b{font-size:14px;line-height:18px;flex:none}
+.plan-grid #calendar[data-mes] button[data-day]:hover{border-color:#1856a9}
+.plan-grid #calendar[data-mes] button[aria-current=date]{outline:0}
+.plan-grid #calendar[data-mes] button[aria-current=date]>b{align-self:flex-start;min-width:24px;box-sizing:border-box;padding:0 5px;border-radius:9px;background:#1856a9;color:#fff;text-align:center}
+.plan-grid #calendar[data-mes] button[aria-pressed=true]{background:#e8f1fc;color:#102d56;border-color:#1856a9;box-shadow:inset 0 0 0 1px #1856a9}
+.plan-ev{display:block;flex:none;padding:0 5px;border-radius:4px;background:color-mix(in srgb,var(--tone) 13%,white);color:#102d56;font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-ev.feito{color:#52677e;text-decoration:line-through}
+.plan-mais{position:absolute;top:4px;right:6px;font-size:12px;line-height:18px;font-weight:600;color:#1856a9}
+html:root body.plan-grid:has(.plan-passar) #new:not(#x#x){background:#fff;color:#102d56;border-color:var(--color-line-strong,#b9c7d6)}
+.plan-pontos{display:none}
+.plan-dia{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.plan-dia h3{margin:0;font-size:17px}.plan-dia h3:first-letter{text-transform:uppercase}.plan-grid .plan-dia #mes-todo{min-height:36px;padding:0 10px;font-size:14px}
+.plan-vazio{margin:8px 0 12px;color:#52677e}
+html:root body #content>.plan-passar:not(#x){width:100%;margin:12px 0 0;min-height:40px;position:sticky;bottom:0;box-shadow:0 0 0 6px #fff}
+@media(min-width:800px){
+ .plan-grid .sheet:has(#calendar[data-mes]:not(:empty)){grid-template-columns:minmax(0,1fr) minmax(280px,330px)}
+ .plan-grid .sheet:has(#calendar[data-mes]:not(:empty)) #calendar{grid-row:2}
+ .plan-grid .sheet:has(#calendar[data-mes]:not(:empty)) #content{grid-row:2;margin-top:10px;padding:12px;border:1px solid var(--color-line);border-radius:10px;box-sizing:border-box;max-height:var(--lado,60dvh)}
+}
+@media(max-width:799px){
+ .plan-grid #calendar[data-mes] button[data-day]{height:46px;align-items:center;justify-content:center;padding:2px 0}
+ .plan-grid #calendar[data-mes] button[aria-current=date]>b{align-self:center}
+ .plan-ev,.plan-mais{display:none}
+ .plan-pontos{display:block;width:6px;height:6px;border-radius:50%;background:#1856a9}
+ #content>.plan-passar{min-height:44px}
+}
+@media(max-width:560px){.plan-grid .controls #scope-label{margin-left:0;flex:1 1 100%}.plan-grid .controls #scope{flex:1}.plan-grid .controls #new{width:100%;min-height:44px}}
+/* Lojas com a cor oficial; os outros locais com cores que não se confundem com elas */
+.plan-grid [data-tone="0"]{--tone:#566172}.plan-grid [data-tone="1"]{--tone:#8a6d3b}.plan-grid [data-tone="2"]{--tone:#a3471c}.plan-grid [data-tone="3"]{--tone:#0e7c93}.plan-grid [data-tone="4"]{--tone:#ffda00}.plan-grid [data-tone="5"]{--tone:#0c55b7}.plan-grid [data-tone="6"]{--tone:#ff8a19}.plan-grid [data-tone="7"]{--tone:#007161}.plan-grid [data-tone="8"]{--tone:#6437b5}
+html:root body.plan-grid :is(#places span,.item[data-tone] .plan-place):not(#x){color:#102d56}
+.item[data-tone] .plan-place:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--tone)}
+#places span:before{border-radius:50%}

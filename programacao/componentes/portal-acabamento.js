@@ -10,7 +10,7 @@
  const CIDADES=[/^(matriz( [-–·]? ?araguaina)?|araguaina)( ?[-–·\/].*)?$/,/^maraba( ?[-–·\/].*)?$/,/^parauapebas( ?[-–·\/].*)?$/,/^canaa( dos carajas)?( ?[-–·\/].*)?$/,/^(imperatriz|refrinorte)( ?[-–·\/].*)?$/];
  const qualLoja=t=>{if(t.length>60)return -1;const s=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();return CIDADES.findIndex(r=>r.test(s))};
  // Ícone do título nas áreas que não são departamento.
- const AREA={'melhoria-continua':'trend-up',checklists:'M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3 M9 3h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M9 13l2 2 4-4 M9 17.5h6'};
+ const AREA={tarefas:'M2 7l10-4 10 4-10 4z M2 12l10 4 10-4 M2 17l10 4 10-4','melhoria-continua':'trend-up',checklists:'M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3 M9 3h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M9 13l2 2 4-4 M9 17.5h6'};
  let fila=false;
  function passa(){fila=false;
   const pinta=desenho();if(pinta)for(const a of document.querySelectorAll(ABAS)){if(a.querySelector('svg,img'))continue;const n=TIPO[a.dataset.financeTopic]||(NOME.find(x=>x[0].test(a.textContent.trim()))||[])[1];if(!n)continue;const i=document.createElement('span');i.className='ru-ic';i.setAttribute('aria-hidden','true');i.innerHTML=pinta(n);a.prepend(i)}
