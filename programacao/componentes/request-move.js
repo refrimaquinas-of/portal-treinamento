@@ -188,7 +188,7 @@ async function moveRequest(id,stage){
  await api('request/status',{id,version:row.version,status:stage,note:'Movida para '+moveStages[stage]+' pelo Marketing.'});
  if(document.querySelector('.move-choice-dialog'))document.querySelector('#dialog').close();
  await render();toast('Solicitação movida para '+moveStages[stage]+'.');
- }catch(err){if(document.querySelector('.move-choice-dialog'))document.querySelector('#form-error').textContent=err.message;else toast(err.message);}
+ }catch(err){if(document.querySelector('.move-choice-dialog'))document.querySelector('#form-error').textContent=err.message;else toast(err.message,true);}
  finally{moveBusy=false;window.requestMoveInProgress=false;document.querySelectorAll('[data-move-choice]').forEach(b=>b.disabled=false);}
 }
 

@@ -46,7 +46,7 @@ document.addEventListener('click',async ev=>{
    if(draft)return;
    if(host?.open&&host.dataset.orderRef===id)host.close();
    else if(!host)box.close();
-  }catch(err){toast(err.message||'Não foi possível abrir a agenda. Tente novamente.')}
+  }catch(err){toast(err.message||'Não foi possível abrir a agenda. Tente novamente.',true)}
   finally{if(button.isConnected)button.disabled=false}
 });
 const beforeAgendaTitle=requestTitle;

@@ -53,7 +53,7 @@ document.addEventListener('click',event=>{const b=event.target.closest('[data-ac
  if(action==='delivery-new')deliveryNew();if(action==='delivery-open')deliveryOpen(id);if(action==='delivery-record')deliveryRecord(id);if(action==='delivery-issue')deliveryRecord(id,true);
  if(action==='delivery-start'){if(commit(s=>RefriLogistics.record(s,{job:id,type:'Saída'},logisticsActor(),crypto.randomUUID(),new Date().toISOString()))){render();deliveryOpen(id);}}
  if(action==='delivery-export'){const jobs=filteredDeliveries(),ids=new Set(jobs.map(j=>j.id)),events=state.logistics.events.filter(e=>ids.has(e.job)).map(({request,...e})=>e);const blob=new Blob([JSON.stringify({format:'refri-logistics-demo-v1',exportedAt:new Date().toISOString(),jobs,events},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='entregas-demonstracao.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
- }catch(e){toast(e.message)}},true);
+ }catch(e){toast(e.message,true)}},true);
 document.addEventListener('submit',event=>{const f=event.target;if(!['delivery-new-form','delivery-record-form','delivery-filter'].includes(f.id))return;event.preventDefault();event.stopImmediatePropagation();if(!logisticsAccess()||!moduleAllowed('logistica'))return;const d=Object.fromEntries(new FormData(f));try{
  if(f.id==='delivery-filter'){deliverySearch=d.search;deliveryRegion=d.region;deliveryStatus=d.status;deliveryFrom=d.from;deliveryTo=d.to;render();return;}
  let id=f.dataset.id;f.dataset.operation??=crypto.randomUUID();const at=new Date().toISOString();

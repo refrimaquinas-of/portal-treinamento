@@ -121,7 +121,7 @@ window.DepartmentFlowUI=(()=>{
  async function mutate(button,payload,after){
   if(button.disabled)return;button.disabled=true;
   try{await context.api('flow',payload);await refresh();if(after)await after();context.notify('Alteração salva.');}
-  catch(e){context.notify(e.message);if(e.status===409){await refresh();if(after)await after();}}
+  catch(e){context.notify(e.message,true);if(e.status===409){await refresh();if(after)await after();}}
   finally{button.disabled=false;}
  }
  function onSubmit(ev){
@@ -133,7 +133,7 @@ window.DepartmentFlowUI=(()=>{
  }
  function onClick(ev){
   const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.flowTask){context.show(b.dataset.flowTask).catch(e=>context.notify(e.message));return;}
+  if(b.dataset.flowTask){context.show(b.dataset.flowTask).catch(e=>context.notify(e.message,true));return;}
   if(b.dataset.flowRemove){void mutate(b,{action:'remove',task:b.dataset.flowRemove,sprint:model.current.id,version:model.current.version});return;}
   if(b.dataset.flow==='board'){context.openBoard();}
  }

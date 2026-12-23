@@ -17,7 +17,7 @@ const visibleRequests=()=>state.requests.filter(r=>(!r.target||r.target==='marke
 const status=(s)=>`<span class="status ${({'Em revisão':'purple','Em produção':'blue','Aguardando materiais':'amber','Entregue':'green','Recebido':'blue','Ajustes solicitados':'amber','Cancelado':'red','Em avaliação':'amber','Recebimento parcial':'blue','Aprovada':'green'})[s]||''}">${esc(s)}</span>`;
 let avatar=(name,cls='')=>`<span class="avatar ${cls}">${esc(name.split(' ').map(s=>s[0]).slice(0,2).join(''))}</span>`;
 function commit(change){const {departmentHistory,...business}=state;const next=structuredClone(business);next.departmentHistory=(departmentHistory||[]).slice();change(next);try{localStorage.setItem(KEY,JSON.stringify(next));state=next;return true}catch{toast('Não foi possível salvar. Libere espaço no navegador ou remova um anexo.');return false}}
-let toastTimer;function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000)}
+function toast(text,erro=false,acao){window.PortalAviso?.dizer(text,{erro:!!erro,acao})}
 const button=(text,action,cls='',ico='')=>`<button type="button" class="btn ${cls}" data-action="${action}">${ico?icon(ico):''}${text}</button>`;
 const nav=(id,label,ico,extra='')=>`<a class="nav-item ${route===id?'active':''}" href="#${id}">${icon(ico)}${label}${extra}</a>`;
 let route='inicio', routeId='',filter='Todas',searchQuery='',taskTab='hoje';
