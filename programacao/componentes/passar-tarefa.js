@@ -45,6 +45,11 @@
  const falha=(j,t,campo)=>{let p=j.d.querySelector('.pt-er');if(p){p.textContent=t||'';if(t)p.scrollIntoView({block:'nearest'})}if(campo)j.d.querySelector(campo)?.focus()};
  const campo=(nome,html,classe='')=>'<label class="pt-fl '+classe+'"><span>'+nome+'</span>'+html+'</label>',grupo=(nome,html,classe='')=>'<fieldset class="pt-fl '+classe+'"><legend>'+nome+'</legend>'+html+'</fieldset>';
  const chip=(tipo,nome,valor,texto,on)=>'<label class="pt-cp"><input type="'+tipo+'" name="'+nome+'" value="'+esc(valor)+'"'+(on?' checked':'')+'><span>'+esc(texto)+'</span></label>';
+ // A loja e o tipo vêm do modelo: primeiro o que ele guarda, depois o que o nome dele diz. Sem isso, a pessoa escolhe.
+ const chaves=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+ const unico=(texto,opcoes,marcas)=>{const t=chaves(texto),a=opcoes.filter(o=>marcas(o).some(m=>t.includes(m)));return a.length===1?a[0]:null};
+ const lojaDe=(lojas,guardada,...textos)=>{if(lojas.includes(guardada))return guardada;for(const t of textos){const l=unico(t,lojas,x=>chaves(x).filter(p=>p.length>3&&p!=='carajas'));if(l)return l}return ''};
+ const tipoDe=(c,modelo,texto)=>{const t=c.tipos.find(x=>x.id===c.usados?.[modelo]);return t?t.id:unico(texto,c.tipos,x=>chaves(x.name).filter(p=>p.length>3))?.id||''};
  /* Passar tarefa */
  async function abrir(o={}){
   if(doc.querySelector('.pt-jan.pt-passar'))return;
@@ -52,12 +57,13 @@
   let c;try{c=await api('opcoes')}catch(e){j.co.innerHTML='<p class="pt-esp" role="alert">'+esc(e.message)+'</p>';return}
   if(!j.d.open)return;
   if(!c.pode||!c.pessoas.length){j.co.innerHTML='<p class="pt-esp">'+(c.pode?'Não há outra pessoa ativa na sua equipe.':'Passar tarefas depende da permissão da liderança do setor.')+'</p>';return}
+  if(o.modelo)o={...o,branch:lojaDe(c.lojas,o.branch,o.titulo,o.orientacoes),tipo:o.tipo||tipoDe(c,o.modelo,o.titulo)};
   const lista=(o.itens||[]).slice(0,60),chave={v:crypto.randomUUID()};
   j.co.innerHTML='<form data-no-draft class="pt-fr" novalidate>'+
    grupo('Para quem','<div class="pt-cps">'+c.pessoas.map(p=>chip('radio','para',p.id,p.name,p.id===o.para||c.pessoas.length===1)).join('')+'</div>')+
    campo('O que precisa ser entregue','<input name="titulo" maxlength="160" autocomplete="off" placeholder="Ex.: fotos do produto novo" value="'+esc(o.titulo||'')+'">')+
    grupo('Tipo','<div class="pt-cps">'+c.tipos.map(t=>chip('radio','tipo',t.id,t.name,t.id===o.tipo)).join('')+'</div>')+
-   '<div class="pt-tr">'+campo('Prazo','<input name="due" type="date" min="'+c.hoje+'" value="'+esc(o.due&&o.due>=c.hoje?o.due:'')+'">')+campo('Hora','<input name="hora" type="time" value="'+esc(o.hora||'18:00')+'">')+campo('Loja','<select name="branch"><option value="">Escolha a loja</option>'+c.lojas.map(l=>'<option'+(l===o.branch?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>')+'</div>'+
+   '<div class="pt-tr">'+campo('Prazo','<input name="due" type="date" min="'+c.hoje+'" value="'+esc(o.due&&o.due>=c.hoje?o.due:'')+'">')+campo('Hora','<input name="hora" type="time" value="'+esc(o.hora||'18:00')+'">')+campo('Loja','<select name="branch"'+(o.modelo?' data-loja-livre':'')+'><option value="">Escolha a loja</option>'+c.lojas.map(l=>'<option'+(l===o.branch?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>')+'</div>'+
    grupo('Como entregar','<div class="pt-cps">'+c.entregas.map(t=>chip('radio','entrega',t.id,t.name,t.id==='marcar')).join('')+'</div>')+
    grupo('Itens <em>opcional, para conferir um por um</em>','<ul class="pt-its"></ul><div class="pt-ad"><input name="novo" maxlength="180" autocomplete="off" aria-label="Novo item" placeholder="Ex.: foto da frente">'+bt('incluir','Incluir','','mais')+'</div>')+
    campo('Orientações <em>opcional</em>','<textarea name="orientacoes" rows="3" maxlength="3000">'+esc(o.orientacoes||'')+'</textarea>')+
@@ -92,15 +98,16 @@
   if(!j.d.open)return;
   const nao=!c.pode?'Passar checklists depende da permissão da liderança do setor.':!c.pessoas.length?'Não há outra pessoa ativa na sua equipe.':!c.modelos.length?'Ainda não há modelo de checklist para passar.':'';
   if(nao){j.co.innerHTML='<p class="pt-esp">'+nao+'</p>';return}
-  const chave={v:crypto.randomUUID()};let mexeu=false,conferir=null;
+  const doModelo=id=>{const m=c.modelos.find(x=>x.id===id);return m?lojaDe(c.lojas,m.branch,m.title):''};if(o.modelo)o={...o,branch:doModelo(o.modelo)};
+  const chave={v:crypto.randomUUID()};let mexeu=false,conferir=null,lojaSua=false;
   j.co.innerHTML='<form data-no-draft class="pt-fr" novalidate>'+
    grupo('Para quem','<div class="pt-cps">'+c.pessoas.map(p=>chip('radio','para',p.id,p.name,p.id===o.para||c.pessoas.length===1)).join('')+'</div>')+
-   '<div class="pt-tr pt-meio">'+campo('Checklist','<select name="modelo"><option value="">Escolha o checklist</option>'+c.modelos.map(m=>'<option value="'+esc(m.id)+'"'+(m.id===o.modelo?' selected':'')+'>'+esc(m.title)+'</option>').join('')+'</select>')+campo('Loja','<select name="branch"><option value="">Escolha a loja</option>'+c.lojas.map(l=>'<option'+(l===o.branch?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>')+'</div>'+
+   '<div class="pt-tr pt-meio">'+campo('Checklist','<select name="modelo"><option value="">Escolha o checklist</option>'+c.modelos.map(m=>'<option value="'+esc(m.id)+'"'+(m.id===o.modelo?' selected':'')+'>'+esc(m.title)+'</option>').join('')+'</select>')+campo('Loja','<select name="branch"'+(o.modelo?' data-loja-livre':'')+'><option value="">Escolha a loja</option>'+c.lojas.map(l=>'<option'+(l===o.branch?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>')+'</div>'+
    grupo('Quando','<div class="pt-cps">'+['once','daily','weekly'].map(k=>chip('radio','quando',k,VEZES[k],k==='once')).join('')+'</div>')+
    '<div class="pt-tr pt-dois">'+campo('<span data-quando>Prazo</span>','<input name="due" type="date" min="'+c.hoje+'" value="'+esc(o.due&&o.due>=c.hoje?o.due:c.hoje)+'">')+campo('Até que horas','<input name="hora" type="time" value="'+esc(o.hora||'18:00')+'">')+'</div><p class="pt-dica" aria-live="polite"></p>'+
    '<div class="pt-fl" data-itens hidden><span></span><ol class="pt-num"></ol></div>'+
    '<label class="pt-tg"><input type="checkbox" name="conferir" checked><span><b>Quero conferir antes de encerrar</b><small>Só encerra depois do seu ok.</small></span></label>'+(o.outro?'<p class="pt-ou">'+bt('outro',o.outro.nome)+'</p>':'')+'</form>';
-  j.pe.hidden=false;j.pe.innerHTML='<p class="pt-er" role="alert"></p><p class="pt-re"></p>'+bt('fechar','Cancelar')+bt('enviar','Passar checklist','pt-vd','envia');
+  j.pe.hidden=false;j.pe.innerHTML='<p class="pt-er" role="alert"></p><p class="pt-re"></p>'+bt('fechar','Cancelar')+bt('enviar','Passar checklist','pt-az','envia');
   const f=j.co.querySelector('form'),e=f.elements,v=n=>f.querySelector('[name='+n+']:checked')?.value||'',quem=()=>c.pessoas.find(p=>p.id===v('para')),qual=()=>c.modelos.find(m=>m.id===e.modelo.value);
   const pinta=()=>{
    const p=quem(),m=qual(),q=v('quando'),d=e.due.value,cx=j.co.querySelector('[data-itens]');cx.hidden=!m;if(m){cx.firstElementChild.textContent=itens(m.itens.length)+' no modelo';cx.lastElementChild.innerHTML=m.itens.map(x=>'<li>'+esc(x)+'</li>').join('');if(conferir===null)e.conferir.checked=m.conferir}
@@ -110,7 +117,7 @@
    j.pe.querySelector('.pt-re').textContent=p?p.name+' recebe um aviso e vê em Meu dia.':'';j.pe.querySelector('[data-pt=enviar] span').textContent=p?'Passar para '+p.name.split(' ')[0]:'Passar checklist';
   };pinta();
   j.suja=()=>mexeu;
-  f.addEventListener('input',ev=>{mexeu=true;chave.v=crypto.randomUUID();falha(j,'');if(ev.target===e.conferir)conferir=true;pinta()});
+  f.addEventListener('input',ev=>{mexeu=true;chave.v=crypto.randomUUID();falha(j,'');if(ev.target===e.conferir)conferir=true;if(ev.target===e.branch)lojaSua=true;if(ev.target===e.modelo&&e.modelo.value&&!lojaSua)e.branch.value=doModelo(e.modelo.value);pinta()});
   f.addEventListener('submit',ev=>{ev.preventDefault();envia()});
   j.d.addEventListener('click',ev=>{const a=ev.target.closest('[data-pt]')?.dataset.pt;if(a==='enviar')envia();if(a==='outro')j.fecha().then(ok=>{if(ok)o.outro.fazer(e.modelo.value)})});
   async function envia(){

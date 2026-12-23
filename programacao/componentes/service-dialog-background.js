@@ -34,7 +34,7 @@
    const page=surface.ownerDocument, route=win.location.hash, section=page.location.href;
    const boardRoute='#marketing/'+page.location.hash.slice(1);
    const samePage=()=>route===win.location.hash||
-     (route.startsWith('#real-pedido/')&&win.location.hash===boardRoute);
+     (route.startsWith('#real-pedido/')&&(win.location.hash===boardRoute||win.location.hash==='#marketing'&&boardRoute==='#marketing/solicitacoes'));
    const {scrollX:x,scrollY:y,innerWidth:width}=win;
    const parts=Array.from(surface.querySelectorAll('.request-board,.request-column-body,.request-list,[data-keep-scroll]'),node=>[node,node.scrollLeft,node.scrollTop]);
    

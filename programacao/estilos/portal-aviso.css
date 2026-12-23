@@ -1,5 +1,5 @@
 /* Avisos e perguntas do Portal: cor cheia, ícone em círculo, sem filete. */
-.pa-aviso{--pa:#1f7a3d;box-sizing:border-box;position:fixed;z-index:2147483646;left:50%;top:var(--pa-cima,70px);translate:-50% 0;width:460px;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:13px;margin:0;border:0;border-radius:9px;padding:13px 10px 13px 14px;color:#fff;background:var(--pa);box-shadow:0 10px 28px #102d5647,0 2px 6px #102d5633;font:400 15px/1.35 Barlow,BarlowPortal,"Segoe UI",Arial,sans-serif;text-align:left;animation:pa-entra .2s ease-out}
+.pa-aviso{--pa:#1f7a3d;box-sizing:border-box;position:fixed;z-index:2147483646;left:50%;top:var(--pa-cima,70px);translate:-50% 0;width:max-content;max-width:min(340px,calc(100vw - 24px));display:flex;align-items:center;gap:13px;margin:0;border:0;border-radius:9px;padding:13px 10px 13px 14px;color:#fff;background:var(--pa);box-shadow:0 10px 28px #102d5647,0 2px 6px #102d5633;font:400 15px/1.35 Barlow,BarlowPortal,"Segoe UI",Arial,sans-serif;text-align:left;animation:pa-entra .2s ease-out}
 .pa-aviso *,.pa-janela *{box-sizing:border-box}
 .pa-aviso[data-tipo=fora]{--pa:#29425f}.pa-aviso[data-tipo=erro]{--pa:#b3261e}.pa-aviso[data-tipo=andamento]{--pa:#1856a9}.pa-aviso[data-tipo=atencao]{--pa:#ffe31a;color:#102d56}
 .pa-aviso>.pa-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--pa)}.pa-aviso[data-tipo=atencao]>.pa-ic{background:#102d56;color:#ffe31a}
@@ -28,7 +28,7 @@
 .pa-comprovante dl{margin:0;padding:8px 20px 0}.pa-comprovante dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0}.pa-comprovante dl div+div{border-top:1px solid #e6ecf4}.pa-comprovante dt{color:#4f6079}.pa-comprovante dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
 :is(.pa-aviso,.pa-janela) :is(button,textarea):focus-visible{outline:3px solid #ffb800;outline-offset:1px}
 @media(max-width:767px){
- .pa-aviso{top:auto;bottom:calc(var(--pa-baixo,74px) + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);gap:11px;padding:12px 6px 12px 12px;animation-name:pa-sobe}
+ .pa-aviso{top:auto;bottom:calc(var(--pa-baixo,74px) + env(safe-area-inset-bottom,0px));gap:11px;padding:12px 6px 12px 12px;animation-name:pa-sobe}
  .pa-aviso .pa-acao{min-height:44px;padding:0 11px}
  .pa-aviso:is([data-tipo=erro],[data-tipo=atencao]){display:grid;grid-template-columns:38px minmax(0,1fr) 36px}.pa-aviso:is([data-tipo=erro],[data-tipo=atencao]) .pa-fechar{grid-area:1/3}.pa-aviso:is([data-tipo=erro],[data-tipo=atencao]) .pa-acao{grid-area:2/2/3/3;text-align:center}
  .pa-janela{width:100%;max-width:none;margin:auto 0 0;border-radius:14px 14px 0 0;max-height:92dvh}.pa-janela footer{padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px))}.pa-janela .pa-bt{flex:1;min-height:44px}
@@ -57,3 +57,7 @@
  .pa-aviso>.pa-ic{width:20px;height:20px}.pa-aviso>.pa-ic svg{width:13px;height:13px}
  dialog.pa-janela.pa-janela:not(#x){inset:0!important;width:min(340px,calc(100vw - 32px))!important;height:fit-content;margin:auto!important;border-radius:10px!important}.pa-janela .pa-titulo{font-size:17px}.pa-janela footer{padding:10px 12px 12px}
 }
+/* No toque os botões seguem a altura da caixa; a área de toque continua com 44 px pelo ::after. */
+.pa-aviso button.pa-acao.pa-acao:not(#x#x),.pa-aviso button.pa-fechar.pa-fechar:not(#x#x){min-height:30px!important;height:30px!important}
+.pa-aviso{line-height:1.25;padding-block:6px}.pa-aviso .pa-texto b,.pa-aviso .pa-texto small{line-height:1.25}.pa-aviso .pa-texto small{margin-top:0}
+@media(max-width:767px){.pa-aviso{padding-block:4px}}
