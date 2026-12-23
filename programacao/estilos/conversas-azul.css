@@ -72,7 +72,7 @@ html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-message
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .v3-wa-bubble>p a{color:#fff}
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .v3-wa-bubble>.fw-origin :is(svg,span){color:#d3e3fa}
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .v3-wa-msg-meta,html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .v3-wa-msg-meta :is(time,span),html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .v3-wa-ticks{color:#d3e3fa}
-html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .v3-wa-ticks[data-state=seen]{color:#8fd6ff}
+html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .v3-wa-ticks[data-state=seen]{color:#ffe31a}
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .wa-message-more{background:#1856a9;color:#fff}
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .wa-message-more:is(:hover,:focus-visible){background:#134a93;color:#fff}
 html:root body #app #v3-atendimentos-view.v3-wa-shell:not(#x#x#x) #v3-wa-messages .is-out .v3-wa-bubble>.wa-message-quote{background:#eef4fc;color:#12233d}
