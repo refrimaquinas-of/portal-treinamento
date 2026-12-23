@@ -25,18 +25,19 @@
   const j=janela('Registrar o dia','rd-jan');j.sub.textContent='Hoje e os dois dias úteis anteriores. Dia mais antigo, só com a liberação da liderança.';j.co.innerHTML='<p class="pt-esp" role="status">Carregando…</p>';
   j.saiu=()=>{removeEventListener('portal-work-change',relê);o.saiu?.()};
   let d=null,f=null,base='',meu=false,chave=crypto.randomUUID();
-  const inicial=()=>{const g=d.vazios[0],fim=d.dia===d.hoje?d.agora:d.janela?.[1]??1080;const a=g?g[0]:Math.max(0,fim-60),b=g?Math.min(g[1],g[0]+60):fim;return {id:'',revision:0,titulo:'',tipo:d.tipos.some(t=>t.id===o.tipo)?o.tipo:'',inicio:hm(a),fim:hm(Math.max(b,a+1)),loja:d.loja,inteira:true,ligado:'',ligadoId:''}};
+  // Sugere o fim do último horário vazio. Sem horário vazio, a pessoa informa.
+  const inicial=()=>{const g=d.vazios.at(-1);return {id:'',revision:0,titulo:'',tipo:d.tipos.some(t=>t.id===o.tipo)?o.tipo:'',inicio:g?hm(Math.max(g[0],g[1]-60)):'',fim:g?hm(g[1]):'',loja:d.loja,inteira:true,ligado:'',ligadoId:''}};
   const lê=()=>{const F=j.co.querySelector('form.rd-fo');if(!F||!f)return;for(const k of ['titulo','inicio','fim','loja'])if(F.elements[k])f[k]=F.elements[k].value;const t=F.querySelector('[name=tipo]:checked');if(t)f.tipo=t.value};
   const marca=()=>JSON.stringify(f),limpa=x=>{f=x||inicial();base=marca();chave=crypto.randomUUID()};
   j.suja=()=>{lê();return !!f&&marca()!==base&&(!!f.id||!!f.titulo.trim())};
   async function traz(dia,manter){
    const n=await api('/registro-dia'+(dia?'?dia='+encodeURIComponent(dia):''));if(!j.d.open)return;lê();d=n;
-   const antes=manter&&f;if(!antes)limpa();else if(f.id&&!d.atividades.some(a=>a.id===f.id&&a.revision===f.revision))limpa();pinta();
+   const antes=manter&&f;if(!antes)limpa();else if(f.id&&![...d.atividades,...d.virou].some(a=>a.id===f.id&&a.revision===f.revision))limpa();pinta();
   }
   // Algo mudou em outra tela: busca de novo sem mexer no que está sendo escrito.
   const relê=()=>{if(meu||j.ocupada||!d)return;traz(d.dia,true).catch(()=>{})};
   function aviso(){
-   lê();if(!f.inicio||!f.fim)return ['er','Informe quando começou e quando terminou.'];const a=mh(f.inicio),b=mh(f.fim);if(b<=a)return ['er','O fim precisa ser depois do início.'];
+   lê();if(!f.inicio||!f.fim)return ['er','Informe quando começou e quando terminou.'];const a=mh(f.inicio),b=mh(f.fim);if(b<=a)return ['er','O fim precisa ser depois do início.'];if(f.dia&&f.dia!==d.dia)return ['',''];
    if(d.dia===d.hoje&&b>d.agora)return ['er','Esse horário ainda não chegou. Agora são '+hm(d.agora)+'.'];
    const l=[],s=d.atividades.find(x=>x.id!==f.id&&x.ini<b&&x.fim>a);if(s)l.push('No mesmo horário de '+s.titulo+'. A hora conta uma vez no total.');
    if(d.almoco&&a<d.almoco[1]&&b>d.almoco[0])l.push('O almoço, das '+hm(d.almoco[0])+' às '+hm(d.almoco[1])+', não entra no total.');
@@ -51,7 +52,7 @@
    }
    const J=d.janela||[480,1080],i=Math.min(J[0],...d.atividades.map(a=>Math.floor(a.ini/60)*60)),z=Math.max(J[1],...d.atividades.map(a=>Math.min(1440,Math.ceil(a.fim/60)*60))),y=m=>Math.round((m-i)*PX);
    const horas=[];for(let h=Math.ceil(i/60);h*60<=z;h++)horas.push('<u style="top:'+y(h*60)+'px"><b>'+h+'h</b></u>');
-   return '<div class="rd-tl" style="height:'+(y(z)+12)+'px">'+horas.join('')+(d.almoco?'<div class="rd-al" style="top:'+y(d.almoco[0])+'px;height:'+(y(d.almoco[1])-y(d.almoco[0]))+'px">Almoço</div>':'')+
+   return '<div class="rd-tl" style="height:'+(y(z)+12)+'px">'+horas.join('')+(d.almoco?'<div class="rd-al" style="top:'+y(d.almoco[0])+'px;height:'+(y(d.almoco[1])-y(d.almoco[0]))+'px"><b>Almoço</b></div>':'')+
     '<div class="rd-pista">'+d.vazios.map(v=>'<button type="button" class="rd-vz" data-vz="'+v.join(':')+'" style="top:'+y(v[0])+'px;height:'+Math.max(12,y(v[1])-y(v[0])-2)+'px"><span>'+ic('mais')+'Sem registro, '+hm(v[0])+' às '+hm(v[1])+'</span></button>').join('')+
     colunas(d.atividades.map(a=>({...a}))).map(a=>botao(a,'rd-ev',(y(a.fim)-y(a.ini)<46?' rd-cu':''),'top:'+y(a.ini)+'px;height:'+Math.max(28,y(a.fim)-y(a.ini)-2)+'px;left:'+(a.col/a.de*100)+'%;width:calc('+(100/a.de)+'% - 4px);--c:'+(CORES[a.base]||'#4f6079'))).join('')+'</div>'+
     (d.dia===d.hoje&&d.agora>=i&&d.agora<=z?'<s style="top:'+y(d.agora)+'px" title="Agora"></s>':'')+'</div>';
@@ -66,20 +67,22 @@
    if(d.fechado&&!f.id)return '<div class="rd-fo"><h3 tabindex="-1">Dia fechado</h3><p class="pt-esp">Não aceita registro novo. Toque em uma atividade sua para corrigir.</p></div>';
    const c=!!f.id,t=d.tipos.map(x=>chip('radio','tipo',x.id,x.name,x.id===f.tipo)).join('');
    return '<form data-no-draft class="pt-fr rd-fo" novalidate><h3 tabindex="-1">'+(c?'Corrigir atividade':'O que você já fez')+'</h3>'+
-    (f.inteira?campo('Atividade','<input name="titulo" maxlength="180" autocomplete="off" placeholder="Ex.: separei as artes de janeiro" value="'+esc(f.titulo)+'">')+grupo('Tipo','<div class="pt-cps rd-tp">'+t+'</div>'):'<p class="rd-ag"><b>'+esc(f.titulo)+'</b>Veio da Agenda. Aqui muda só o horário; o resto continua por lá.</p>')+
+    (f.inteira?campo('Atividade','<input name="titulo" maxlength="180" autocomplete="off" placeholder="Ex.: separei as artes de janeiro" value="'+esc(f.titulo)+'">')+grupo('Tipo','<div class="pt-cps rd-tp">'+t+'</div>'):'<p class="rd-ag"><b>'+esc(f.titulo)+'</b>'+(f.dia?'Dia '+curto(f.dia)+'. Informe quando terminou nesse mesmo dia.':'Veio da Agenda. Aqui muda só o horário; o resto continua por lá.')+'</p>')+
     '<div class="rd-hr">'+campo('Começou','<input name="inicio" type="time" value="'+f.inicio+'">')+campo('Terminou','<input name="fim" type="time" value="'+f.fim+'">')+(f.inteira?campo('Loja','<select name="loja">'+d.lojas.map(l=>'<option'+(l===f.loja?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>'):'')+'</div>'+
     '<p class="rd-av" role="status"></p>'+(c&&depois()?'<p class="rd-de">Registrado depois, em '+quando(depois())+'.</p>':'')+
     '<div class="pt-ac">'+(c?(f.inteira?bt('excluir','Excluir','pt-vm'):'')+bt('voltar','Voltar'):'')+bt('manda-form',c?'Salvar':'Incluir no dia','pt-az')+'</div></form>'+
     (!c&&d.sugestoes.length?'<section class="rd-sg"><h3>Entregas de hoje sem horário</h3>'+d.sugestoes.map((s,i)=>'<div>'+tile(s.ligado==='checklist'?'check':d.tipos.find(t=>t.id===s.tipo)?.base)+'<p><b>'+esc(s.titulo)+'</b><small>'+s.inicio+' às '+s.fim+'</small></p>'+bt('sugestao','Incluir','','','data-i="'+i+'" aria-label="Incluir '+esc(s.titulo)+'"')+'</div>').join('')+'</section>':'');
   }
+  const curto=x=>x.split('-').reverse().slice(0,2).join('/');
+  const virou=()=>d.virou.length?'<section class="rd-vi" aria-label="Falta o horário certo"><h3>Falta o horário certo</h3><p>'+(d.virou.length===1?'Ficou aberta':'Ficaram abertas')+' de um dia para o outro. Só '+(d.virou.length===1?'conta':'contam')+' depois que você disser quando terminou.</p>'+d.virou.map(v=>'<div><p><b>'+esc(v.titulo)+'</b><small>Começou em '+curto(v.dia)+' às '+v.inicio+' e foi encerrada em '+curto(v.ateDia)+' às '+v.ate+'</small></p>'+(v.ajusta?bt('virou','Informar horário','','','data-i="'+esc(v.id)+'" aria-label="Informar horário: '+esc(v.titulo)+'"'):'<small>Feita em grupo. Corrija pela Agenda.</small>')+'</div>').join('')+'</section>':'';
   const total=()=>'<b>'+du(d.total)+'</b> '+(d.esperado?'de '+du(d.esperado):d.total===1?'registrado':'registradas');
   function pinta(){
    const y=j.co.scrollTop,tem=d.dias.map(x=>'<button type="button" class="rd-d'+(x.dia===d.dia?' rd-on':'')+'" data-dia="'+x.dia+'" aria-pressed="'+(x.dia===d.dia)+'">'+nomeDia(x.dia,d.hoje,cel())+'</button>').join('');
    j.co.innerHTML='<div class="rd-cab"><div class="rd-ds" role="group" aria-label="Dia">'+tem+'</div>'+(d.lidera?bt('liberar','Liberar um dia'):'')+'</div>'+
-    '<div class="rd-g"><section class="rd-pl"><h3>'+nomeDia(d.dia,d.hoje)+'<span>'+total()+'</span></h3>'+(d.feriado?'<p class="rd-nt">Feriado.</p>':d.folga?'<p class="rd-nt">Sua folga.</p>':'')+linha()+'</section><div class="rd-la">'+forma()+'</div></div>';
+    '<div class="rd-g"><section class="rd-pl"><h3>'+nomeDia(d.dia,d.hoje)+'<span>'+total()+'</span></h3>'+virou()+(d.feriado?'<p class="rd-nt">Feriado.</p>':d.folga?'<p class="rd-nt">Sua folga.</p>':'')+linha()+'</section><div class="rd-la">'+forma()+'</div></div>';
    j.co.scrollTop=y;recado();
   }
-  function recado(frase){const p=j.co.querySelector('.rd-av');if(!p)return;const [t,x]=frase?['er',frase]:aviso();p.className='rd-av'+(t?' rd-'+t:'');p.textContent=x}
+  function recado(frase){const p=j.co.querySelector('.rd-av');if(!p)return;lê();const [t,x]=frase?['er',frase]:(!f?.inicio||!f?.fim)&&marca()===base?['','']:aviso();p.className='rd-av'+(t?' rd-'+t:'');p.textContent=x}
   const mostra=()=>{pinta();const F=j.co.querySelector('.rd-la');if(cel())F.scrollIntoView({block:'start'});F.querySelector('h3')?.focus({preventScroll:true})};
   const larga=async()=>{if(!j.suja())return true;return !!await window.PortalAviso.perguntar({titulo:'Descartar o que você escreveu?',texto:'Ainda não foi salvo.',manter:'Continuar escrevendo',fazer:'Descartar'})};
   const edita=id=>{const a=d.atividades.find(x=>x.id===id);if(!a?.ajusta)return false;limpa({id:a.id,revision:a.revision,titulo:a.titulo,tipo:a.tipo,inicio:a.inicio,fim:a.termino,loja:a.loja,inteira:a.inteira,ligado:'',ligadoId:''});mostra();return true};
@@ -92,7 +95,7 @@
   async function enviar(botao){
    if(j.ocupada)return;const [t,m]=aviso(),e=f.inteira&&!f.titulo.trim()?['Escreva o que você fez.','titulo']:f.inteira&&!f.tipo?['Escolha o tipo da atividade.','tipo']:t==='er'?[m,'fim']:null;
    if(e){j.co.querySelector('.rd-fo [name='+e[1]+']')?.focus();recado(e[0]);return}
-   const c={dia:d.dia,inicio:f.inicio,fim:f.fim,...(f.inteira?{titulo:f.titulo.trim(),tipo:f.tipo,loja:f.loja}:{}),...(f.id?{id:f.id,revision:f.revision}:{}),...(f.ligado?{ligado:f.ligado,ligadoId:f.ligadoId}:{})},novo=!f.id;
+   const c={dia:f.dia||d.dia,inicio:f.inicio,fim:f.fim,...(f.inteira?{titulo:f.titulo.trim(),tipo:f.tipo,loja:f.loja}:{}),...(f.id?{id:f.id,revision:f.revision}:{}),...(f.ligado?{ligado:f.ligado,ligadoId:f.ligadoId}:{})},novo=!f.id;
    await manda(c,'',botao,r=>pronto(r.id,novo?'Incluída no seu dia.':'Correção salva.'));
   }
   // O resultado aparece no próprio dia, em destaque.
@@ -105,6 +108,7 @@
    if(b.dataset.dia){if(b.dataset.dia===d.dia||!await larga())return;ocupar(j,true);try{const n=b.dataset.dia;ocupar(j,false);await traz(n)}catch(x){ocupar(j,false);recado(x.message)}return}
    if(b.dataset.vz){const [a,z]=b.dataset.vz.split(':').map(Number);lê();if(f.id){if(!await larga())return;limpa()}f.inicio=hm(a);f.fim=hm(z);if(!f.titulo.trim())base=marca();mostra();j.co.querySelector('.rd-fo [name=titulo]')?.focus({preventScroll:true});return}
    if(b.dataset.ed){if(await larga())edita(b.dataset.ed);return}
+   if(q==='virou'){const v=d.virou.find(x=>x.id===b.dataset.i);if(!v||!await larga())return;limpa({id:v.id,revision:v.revision,titulo:v.titulo,tipo:v.tipo,inicio:v.inicio,fim:'',loja:v.loja,inteira:false,ligado:'',ligadoId:'',dia:v.dia});mostra();j.co.querySelector('.rd-fo [name=fim]')?.focus({preventScroll:true});return}
    if(q==='voltar'){if(await larga()){limpa();mostra()}return}
    if(q==='manda-form')return enviar(b);
    if(q==='excluir'){const id=f.id,rev=f.revision;return manda({id,revision:rev},'/excluir',b,r=>dizer('Atividade excluída do dia.',{acao:['Desfazer',async()=>{try{await api('/registro-dia/desfazer',{id,revision:r.revision});if(j.d.open)await traz(d.dia,true);avisa()}catch(x){dizer(x.message,{erro:true})}}]}))}
@@ -135,7 +139,7 @@
   const cx=el.closest('section')||el;let vez=0;const le=async()=>{const n=++vez;try{const d=await api('/registro-dia');ultimo={de:eu(),d};if(n===vez&&el.isConnected)pinta(d)}catch{if(n===vez&&!el.dataset.tem)cx.hidden=true}};
   const pinta=d=>{
    const J=d.janela||[480,1080],p=m=>(Math.max(J[0],Math.min(J[1],m))-J[0])/(J[1]-J[0])*100,b=(a,z,c,k='')=>'<i class="'+k+'" style="left:'+p(a)+'%;width:'+Math.max(0,p(z)-p(a))+'%;'+(c?'background:'+c:'')+'"></i>',v=d.vazios.map(x=>hm(x[0])+' às '+hm(x[1]));
-   cx.hidden=false;el.dataset.tem='1';el.innerHTML='<div class="rd-re" aria-hidden="true">'+(d.almoco?b(d.almoco[0],d.almoco[1],'','rd-alm'):'')+d.atividades.map(a=>b(a.ini,a.fim,CORES[a.base])).join('')+'</div><p><b>'+du(d.total)+'</b> '+(d.esperado?'registradas de '+du(d.esperado):'registradas')+'</p><p class="rd-ap">'+(d.feriado?'Hoje é feriado.':d.folga?'Hoje é sua folga.':!v.length?'Nenhum horário vazio até agora.':(v.length===1?'Um horário sem registro: ':v.length+' horários sem registro: ')+v.slice(0,3).join(', ')+(v.length>3?' e mais '+(v.length-3):'')+'.')+'</p>';
+   cx.hidden=false;el.dataset.tem='1';el.innerHTML='<div class="rd-re" aria-hidden="true">'+(d.almoco?b(d.almoco[0],d.almoco[1],'','rd-alm'):'')+d.atividades.map(a=>b(a.ini,a.fim,CORES[a.base])).join('')+'</div><p><b>'+du(d.total)+'</b> '+(d.esperado?'registradas de '+du(d.esperado):'registradas')+'</p><p class="rd-ap">'+(d.feriado?'Hoje é feriado.':d.folga?'Hoje é sua folga.':!v.length?'Nenhum horário vazio até agora.':(v.length===1?'Um horário sem registro: ':v.length+' horários sem registro: ')+v.slice(0,3).join(', ')+(v.length>3?' e mais '+(v.length-3):'')+'.')+(d.virou?.length?' Falta o horário certo de '+(d.virou.length===1?'uma atividade.':d.virou.length+' atividades.'):'')+'</p>';
   };
   const pede=()=>{if(el.isConnected)le();else solta()},solta=()=>{removeEventListener('portal-work-change',pede);clearInterval(rel)},rel=setInterval(()=>{if(!el.isConnected)solta();else if(!doc.hidden)le()},300000);addEventListener('portal-work-change',pede);if(ultimo&&ultimo.de===eu()&&ultimo.d.dia===window.PortalPassar.pecas.hoje())pinta(ultimo.d);le();
  }

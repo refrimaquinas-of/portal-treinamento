@@ -26,3 +26,12 @@ dialog.pt-jan.rd-jan{width:1080px}dialog.pt-jan.rd-jan[open]{height:fit-content}
 #md-home .rd-sd p{margin:0 0 6px;font-size:16px;line-height:1.4}#md-home .rd-sd .rd-ap{color:var(--muted);margin-bottom:12px}
 @media(max-width:900px){.rd-g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.rd-ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.rd-jan .rd-d{padding:0 4px;font-size:15px}.rd-cab>.pt-bt{width:100%}.rd-hr{grid-template-columns:1fr 1fr}.rd-hr>:nth-child(3){grid-column:1/-1}.rd-g{gap:22px}.rd-la{scroll-margin-top:0}.rd-fo .pt-ac>.pt-bt{flex:1 1 auto}}
+/* 51: atividade que ficou aberta de um dia para o outro, e o nome do almoço por cima da linha de agora */
+.rd-jan .rd-vi{margin:0 0 16px;padding:14px 16px;border:1px solid #e3c04a;border-radius:8px;background:#fff8e1}.rd-jan .rd-vi h3{margin:0 0 4px;font-size:16px}.rd-vi p{margin:0}.rd-vi>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}.rd-vi>div>p{flex:1 1 220px;min-width:0}.rd-vi b,.rd-vi p small{display:block;overflow-wrap:anywhere}.rd-vi small{font-size:15px;color:var(--pt-cz)}
+.rd-al b{position:relative;z-index:3;padding:0 10px;border-radius:5px;background:#eef2f7;font-weight:500;line-height:22px}
+/* 51: os comandos de Tarefas ficam juntos, à direita, numa linha só */
+html:root body #security-tasks .ck-topo>.st-btn:not(#x){margin-left:0}
+html:root body #security-tasks .ck-topo>nav{margin-right:auto}
+html:root body #security-tasks .ck-topo>:is(#st-quadro,#rd-abre):not(#x){border:1px solid var(--border-strong,#b9c6d8);background:#fff}
+@media (min-width:701px) and (max-width:1500px){html:root body #security-tasks .ck-topo:has(>#st-quadro){justify-content:flex-end}html:root body #security-tasks .ck-topo:has(>#st-quadro)>nav{flex:1 1 100%}}
+@media (max-width:700px){html:root body #security-tasks .ck-topo>#st-quadro:not(#x){flex:1 1 100%;width:100%}}
