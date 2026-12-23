@@ -156,7 +156,7 @@
       dialog.remove();
       const current = currentForm();
       if (current?.dataset.waContext === context) {
-        current.querySelector(applied ? '#v3-wa-compose-input' : '[data-info-open]')?.focus();
+        current.querySelector(applied ? '#v3-wa-compose-input' : '.v3-wa-clip>summary')?.focus();
       }
     }, {once:true});
     dialog.querySelector('[data-info-cancel]').onclick = () => dialog.close();
@@ -183,7 +183,7 @@
   }
   document.addEventListener('click', e => {
     const open = e.target.closest?.('[data-info-open]');
-    if (open) openRequest(open.form);
+    if (open) {const mais=open.closest('details');if(mais)mais.open=false;openRequest(open.form||mais?.closest('form'));}
     const answer = e.target.closest?.('[data-info-answer]');
     if (answer) answer.closest('[data-wa-message-id]')?.querySelector('.wa-quick-reply')?.click();
   });
