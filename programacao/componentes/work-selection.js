@@ -199,7 +199,8 @@
       '<button type="button" class="ck-caixa is-'+key+'" data-ck-filter="'+key+'" aria-pressed="'+(chosen===key)+'"><span class="ck-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+listIcons[key]+'"/></svg></span><span>'+esc(name)+'</span><b>'+(total[key]||0)+'</b></button>').join('')+'</div>',
     // Os menus fecham com Esc, com um clique fora ou quando outro abre; sem espaço embaixo, abrem para cima.
     menus(root,blocked){
-      document.addEventListener('pointerdown',e=>{for(const m of root.querySelectorAll('.ck-menu[open]'))if(!m.contains(e.target))m.open=false});
+      const fora=alvo=>{for(const m of root.querySelectorAll('.ck-menu[open]'))if(!m.contains(alvo))m.open=false};
+      if(window.PortalFlow?.fora)window.PortalFlow.fora(fora);else document.addEventListener('pointerdown',e=>fora(e.target));
       document.addEventListener('keydown',e=>{
         const m=e.key==='Escape'&&!blocked()&&root.querySelector('.ck-menu[open]');
         if(m){e.preventDefault();e.stopPropagation();m.open=false;m.querySelector('summary').focus()}

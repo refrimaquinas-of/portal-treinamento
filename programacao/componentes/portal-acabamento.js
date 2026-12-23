@@ -6,7 +6,7 @@
  const ABAS='.manual-nav>a,.manual-nav>button,#manual-app nav.tabs>a,#manual-app nav.panel-nav>a,#manual-app>nav>a,.finance-process-tabs>.tab,.dw-inbox-nav>button,.st-inbox-nav>button,.toolbar>.tabs>[role=tab],[role=tablist]>button.tab,[role=tablist]>button[id^=meeting-tab],.mkt-subnav>.tab,.catalog-tabs>button,.manual-tabs>:is(a,button),#manual-app nav>button[aria-pressed],#manual-app [role=tablist]>button';
  const desenho=()=>{if(window.portalIcon)return window.portalIcon;try{return parent.portalIcon}catch{return null}};
  // Loja: só marca quando o texto é o nome da loja (com ou sem um complemento depois do ponto).
- const LOJAS='.dash-unit-progress>span:first-child,.dash-bars li>span,.mkt-stock-locations li>span,.mkt-branch-schedules summary,#marketing-calendar :is(.cal-linha,.calendar-event) span,#marketing-gifts td,.v3-sector-card';
+ const LOJAS='.dash-unit-progress>span:first-child,.dash-bars li>span,.mkt-stock-locations li>span,.mkt-branch-schedules summary,#marketing-calendar :is(.cal-linha,.calendar-event) span,#marketing-gifts td,.v3-sector-card,[data-loja-nome],.room-label,#branch-table td>strong,#branch-detail .box-blue-head h2,.st-value dd';
  const CIDADES=[/^(matriz( [-–·]? ?araguaina)?|araguaina)( ?[-–·\/].*)?$/,/^maraba( ?[-–·\/].*)?$/,/^parauapebas( ?[-–·\/].*)?$/,/^canaa( dos carajas)?( ?[-–·\/].*)?$/,/^(imperatriz|refrinorte)( ?[-–·\/].*)?$/];
  const qualLoja=t=>{if(t.length>60)return -1;const s=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();return CIDADES.findIndex(r=>r.test(s))};
  // Ícone do título nas áreas que não são departamento.

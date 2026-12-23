@@ -9,3 +9,7 @@ html body .rotas-tabs button{font-size:14px!important}
 @media (max-width:760px){html body .rotas-tabs.rotas-tabs:has(button:nth-child(7)){display:flex;flex-wrap:wrap}html body .rotas-tabs.rotas-tabs:has(button:nth-child(7)) button{flex:1 1 auto;padding:6px 9px!important;white-space:nowrap}}
 /* Número no centro do contador. */
 span.count{display:inline-flex;align-items:center;justify-content:center;line-height:1!important;padding-block:0!important}
+/* Cores oficiais das lojas (mesma tabela de portal-acabamento.css). */
+[data-loja="0"]{--loja:#ffda00;--loja-letra:#0a254d}[data-loja="1"]{--loja:#0c55b7;--loja-letra:#fff}[data-loja="2"]{--loja:#007161;--loja-letra:#fff}[data-loja="3"]{--loja:#6437b5;--loja-letra:#fff}[data-loja="4"]{--loja:#ff8a19;--loja-letra:#291a07}
+html body :is(.branch-row,.unit-choice)[data-loja] .unit-symbol,html body .network-marker[data-loja]{background:var(--loja);color:var(--loja-letra)}
+html body .branch-row.selected{box-shadow:none}

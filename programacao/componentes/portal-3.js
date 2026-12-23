@@ -97,15 +97,19 @@
   more.addEventListener('click',e=>{
    if(e.target.closest('[data-p3-close]')){closeMore();return;}
    const quickButton=e.target.closest('[data-p3-quick]');
-   if(quickButton){const kind=quickButton.dataset.p3Quick;closeMore(false);setTimeout(()=>{const target=kind==='contact'?document.querySelector('.topbar [data-action=contact]'):kind==='search'?document.querySelector('.mobile-search-toggle'):kind==='account'?document.querySelector('.topbar [data-action=account]'):document.querySelector('#portal-navigation [data-real-logout]');target?.click();},40);return;}
-   if(e.target.closest('a.p3-item'))closeMore(false);
+   if(quickButton){const kind=quickButton.dataset.p3Quick;closeMore(false);const livre=window.PortalFlow?.livre||(fn=>fn());setTimeout(()=>livre(()=>{const target=kind==='contact'?document.querySelector('.topbar [data-action=contact]'):kind==='search'?document.querySelector('.mobile-search-toggle'):kind==='account'?document.querySelector('.topbar [data-action=account]'):document.querySelector('#portal-navigation [data-real-logout]');target?.click();}),40);return;}
+   const item=e.target.closest('a.p3-item');
+   if(item){const href=item.getAttribute('href');if(camada&&href.startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();const c=camada;camada=null;closeMore(false);c.troca(href)}else closeMore(false)}
   });
   more.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeMore();}if(e.key==='Tab'){const f=[...more.querySelectorAll('a,button')].filter(x=>x.offsetParent);const first=f[0],last=f.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
   drag(more.querySelector('.p3-more-sheet'));
   more.querySelector('[data-p3-close].icon-button').focus({preventScroll:true});mark();watch();
+  camada=window.PortalFlow?.camada?.(()=>{camada=null;closeMore()})||null;
  }
+ let camada=null;
  function closeMore(restore=true){
   if(!more)return;
+  if(camada){const c=camada;camada=null;c.solta()}
   const node=more,sheet=node.querySelector('.p3-more-sheet'),returnTo=lastFocus;
   more=null;lastFocus=null;
   document.body.style.overflow=node.dataset.beforeOverflow||'';mark();watch();
