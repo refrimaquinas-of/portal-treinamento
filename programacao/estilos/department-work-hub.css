@@ -395,3 +395,9 @@ dialog#dw-portal-modal.dw-portal-modal::backdrop {
 
 #main .dw-dept-tab-pill > svg { flex: none; width: 1rem; height: 1rem; }
 #main .dw-dept-tab-pill > span:not(.dw-open-count) { min-width: 0; }
+.dw-portal-modal-actions .dw-modal-btn.dw-x{width:40px;padding:0;justify-content:center}
+.dw-portal-modal-actions .dw-modal-btn.dw-x,.dw-portal-modal-actions .dw-modal-btn.dw-cheia{min-height:40px}
+html:root body dialog#dw-portal-modal[data-cheia][open]:not(#x#x#x){inset:0!important;margin:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important}
+dialog#dw-portal-modal[data-run] .dw-cheia{display:none!important}
+@media(min-width:2200px){html:root body dialog#dw-portal-modal[data-cheia][open]:not(#x#x#x){width:calc(100vw / 1.15)!important;max-width:calc(100vw / 1.15)!important;height:calc(100dvh / 1.15)!important;max-height:calc(100dvh / 1.15)!important}}
+@media(max-width:760px){.dw-portal-modal-actions .dw-modal-btn.dw-cheia{display:none}.dw-portal-modal-actions .dw-modal-btn.dw-x{width:44px;min-height:44px}}

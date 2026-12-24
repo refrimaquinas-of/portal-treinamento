@@ -5,10 +5,10 @@
  if(window.PortalRegistro||!window.PortalPassar)return;
  let mae=null;try{if(window.top!==window&&window.top.PortalRegistro)mae=window.top.PortalRegistro}catch{}
  const doc=document,{api,janela,ocupar,campo,grupo,chip,bt,esc,dizer,mudou,dm}=window.PortalPassar.pecas;
- const CORES={producao:'#8a5a00',reuniao:'#6b2fb0',gravacao:'#0a6f85',viagem:'#b04a00',montagem:'#1f7a3d',evento:'#b3261e',criacao:'#1856a9',escritorio:'#4f6079',ausente:'#4f6079'};
+ const TINTA={producao:'#102d56'},CORES={producao:'#f2c200',reuniao:'#6b2fb0',gravacao:'#0a6f85',viagem:'#e06a00',montagem:'#1f7a3d',evento:'#b3261e',criacao:'#1856a9',escritorio:'#4f6079',ausente:'#4f6079'};
  const T={producao:'M14 3H6v18h12V7ZM14 3v4h4M9 13h6M9 17h6',reuniao:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',gravacao:'M4 8h3l2-3h6l2 3h3v11H4ZM12 16.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z',viagem:'M5 16V11l2-5h10l2 5v5ZM5 11h14M7.5 19v-3M16.5 19v-3',montagem:'M4 10v10h16V10M3 10l2-6h14l2 6ZM9 20v-6h6v6',evento:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3l-5.5 2.9 1-6.2L3 9.6l6.2-.9Z',criacao:'M4 20h4L20 8l-4-4L4 16Z',escritorio:'M3 5h18v12H3ZM8 21h8M12 17v4',ausente:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',check:'M9 4h6v3H9ZM15 5h4v16H5V5h4M9 14l2 2 4-4',mais:'M12 5v14M5 12h14'};
  const ic=n=>'<svg class="pt-i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(T[n]||T.producao)+'"/></svg>';
- const tile=b=>'<i class="rd-ti" style="--c:'+(b==='check'?'#1f7a3d':CORES[b]||'#4f6079')+'">'+ic(b)+'</i>';
+ const tile=b=>'<i class="rd-ti" style="--c:'+(b==='check'?'#1f7a3d':CORES[b]||'#4f6079')+';--k:'+(TINTA[b]||'#fff')+'">'+ic(b)+'</i>';
  const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),mh=s=>{const [a,b]=String(s||'').split(':').map(Number);return a*60+(b||0)};
  const du=m=>{const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+String(r).padStart(2,'0')+' min':''):r+' min'};
  const nomeDia=(d,hoje,curto)=>{const s=new Date(d+'T12:00:00-03:00').toLocaleDateString('pt-BR',{weekday:curto?'short':'long',timeZone:'America/Araguaina'}).replace(/-feira|\./g,'');return (d===hoje?'Hoje':s[0].toUpperCase()+s.slice(1))+(curto?' ':', ')+dm(d)};
@@ -120,7 +120,7 @@
   });
   let l=cel();const tam=()=>{if(d&&l!==cel()){l=cel();lê();pinta()}};addEventListener('resize',tam);j.d.addEventListener('close',()=>removeEventListener('resize',tam));
   try{await traz(o.dia)}catch(e){if(o.dia&&e.status===403)try{await traz()}catch(x){e=x}if(!d){j.co.innerHTML='<p class="pt-esp" role="alert">'+esc(e.message)+'</p>'+bt('de-novo','Tentar de novo');j.co.querySelector('[data-pt=de-novo]').onclick=()=>{j.d.close();abrir(o)};return}}
-  addEventListener('portal-work-change',relê);if(o.id)edita(o.id);
+  addEventListener('portal-work-change',relê);if(o.id)edita(o.id);else if(o.vazio&&!d.fechado){f.inicio=hm(o.vazio[0]);f.fim=hm(o.vazio[1]);base=marca();mostra();j.co.querySelector('.rd-fo [name=titulo]')?.focus({preventScroll:true})}
  }
  /* Liderança libera um dia mais antigo para uma pessoa */
  async function liberar(feito){
@@ -133,15 +133,38 @@
   j.d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||j.ocupada)return;if(b.dataset.pt==='manda-form')manda();if(b.dataset.pt==='retirar'){const x=c.dias[+b.dataset.i];faz({pessoa:x.id,dia:x.dia,liberar:false},b)}});
   try{c=await api('/registro-dia/liberados');if(j.d.open)pinta()}catch(e){j.co.innerHTML='<p class="pt-esp" role="alert">'+esc(e.message)+'</p>'}
  }
- /* Seu dia, em Meu dia: quanto já está registrado e o que falta */
- let ultimo=null;const eu=()=>window.PortalAccount?.user?.id||'';
+ /* Seu dia, em Meu dia: a linha do dia, com um bloco por atividade e o que falta registrar */
+ let ultimo=null,entrou=false;const eu=()=>window.PortalAccount?.user?.id||'',hr=m=>Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
+ const nq=(n,u,v)=>n+' '+(n===1?u:v),junta=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' e '+l.at(-1);
  function quadro(el){
-  const cx=el.closest('section')||el;let vez=0;const le=async()=>{const n=++vez;try{const d=await api('/registro-dia');ultimo={de:eu(),d};if(n===vez&&el.isConnected)pinta(d)}catch{if(n===vez&&!el.dataset.tem)cx.hidden=true}};
-  const pinta=d=>{
-   const J=d.janela||[480,1080],p=m=>(Math.max(J[0],Math.min(J[1],m))-J[0])/(J[1]-J[0])*100,b=(a,z,c,k='')=>'<i class="'+k+'" style="left:'+p(a)+'%;width:'+Math.max(0,p(z)-p(a))+'%;'+(c?'background:'+c:'')+'"></i>',v=d.vazios.map(x=>hm(x[0])+' às '+hm(x[1]));
-   cx.hidden=false;el.dataset.tem='1';el.innerHTML='<div class="rd-re" aria-hidden="true">'+(d.almoco?b(d.almoco[0],d.almoco[1],'','rd-alm'):'')+d.atividades.map(a=>b(a.ini,a.fim,CORES[a.base])).join('')+'</div><p><b>'+du(d.total)+'</b> '+(d.esperado?'registradas de '+du(d.esperado):'registradas')+'</p><p class="rd-ap">'+(d.feriado?'Hoje é feriado.':d.folga?'Hoje é sua folga.':!v.length?'Nenhum horário vazio até agora.':(v.length===1?'Um horário sem registro: ':v.length+' horários sem registro: ')+v.slice(0,3).join(', ')+(v.length>3?' e mais '+(v.length-3):'')+'.')+(d.virou?.length?' Falta o horário certo de '+(d.virou.length===1?'uma atividade.':d.virou.length+' atividades.'):'')+'</p>';
-  };
-  const pede=()=>{if(el.isConnected)le();else solta()},solta=()=>{removeEventListener('portal-work-change',pede);clearInterval(rel)},rel=setInterval(()=>{if(!el.isConnected)solta();else if(!doc.hidden)le()},300000);addEventListener('portal-work-change',pede);if(ultimo&&ultimo.de===eu()&&ultimo.d.dia===window.PortalPassar.pecas.hoje())pinta(ultimo.d);le();
+  const cx=el.closest('section')||el;let vez=0,d=null;const le=async()=>{const n=++vez;try{const x=await api('/registro-dia');ultimo={de:eu(),d:x};if(n===vez&&el.isConnected)pinta(x)}catch{if(n===vez&&!el.dataset.tem)cx.hidden=true}};
+  const ficou=id=>{try{return sessionStorage.getItem('rd-segue')===d.dia+id}catch{return false}},horas=a=>hr(a.ini)+(a.status==='em_andamento'?' até agora':' às '+hr(a.fim));
+  function pinta(x){
+   d=x;const J=d.janela||[480,1080],i=Math.min(J[0],...d.atividades.map(a=>Math.floor(a.ini/60)*60)),z=Math.max(J[1],...d.atividades.map(a=>Math.min(1440,Math.ceil(a.fim/60)*60))),p=m=>(Math.max(i,Math.min(z,m))-i)/(z-i)*100;
+   const larg=el.clientWidth||300,cabe=(a,b)=>(p(b)-p(a))/100*larg,st=(a,b)=>'left:'+p(a).toFixed(2)+'%;width:'+Math.max(0,p(b)-p(a)).toFixed(2)+'%;';
+   const longa=d.atividades.find(a=>a.status==='em_andamento'&&d.agora-a.ini>=240&&!ficou(a.id)),at=colunas(d.atividades.map(a=>({...a}))),passo=larg<460?120:60,hs=[];
+   for(let h=Math.ceil(i/passo)*passo;h<=z;h+=passo)hs.push('<u style="left:'+p(h).toFixed(2)+'%"'+(p(h)>94?' class="rd-ult"':p(h)<2?' class="rd-pri"':'')+'>'+h/60+'h</u>');
+   const v=d.vazios.map(q=>'das '+hr(q[0])+' às '+hr(q[1])),feitas=d.atividades.filter(a=>a.status==='concluida').length,n=d.atividades.length,so=d.folga||d.feriado;
+   cx.hidden=false;el.dataset.tem='1';
+   el.innerHTML=(so&&!n?'':'<div class="rd-re'+(entrou?'':' rd-ani')+'" role="group" aria-label="Linha do dia">'+(d.almoco?'<div class="rd-alm" style="'+st(...d.almoco)+'"><b>'+(cabe(...d.almoco)>52&&!d.atividades.some(a=>a.ini<d.almoco[1]&&a.fim>d.almoco[0])?'Almoço':'')+'</b></div>':'')+
+    d.vazios.map(q=>'<button type="button" class="rd-va" data-vz="'+q.join(':')+'" style="'+st(...q)+'" aria-label="Sem registro das '+hr(q[0])+' às '+hr(q[1])+'. Registrar">'+(cabe(...q)>22?ic('mais'):'')+'</button>').join('')+
+    at.map((a,k)=>'<button type="button" class="rd-at'+(a===at.find(y=>longa&&y.id===longa.id)?' rd-longa':'')+'" data-k="'+k+'" style="'+st(a.ini,a.fim)+'top:'+(a.col/a.de*100)+'%;height:'+(100/a.de)+'%;--c:'+(CORES[a.base]||'#4f6079')+';--k:'+(TINTA[a.base]||'#fff')+';--n:'+k+'" aria-label="'+esc(a.titulo)+', '+horas(a)+'">'+(cabe(a.ini,a.fim)>64&&a.de<3?'<span>'+esc(a.titulo)+'</span>':'')+'</button>').join('')+
+    (d.agora>=i&&d.agora<=z?'<s style="left:'+p(d.agora).toFixed(2)+'%" title="Agora, '+hr(d.agora)+'"></s>':'')+'</div><div class="rd-es" aria-hidden="true">'+hs.join('')+'</div><p class="rd-qm" role="status">'+(n?'Toque em um bloco para ver a atividade.':'Nenhuma atividade registrada até agora.')+'</p>')+
+    (longa?'<div class="rd-per"><p><b>'+esc(longa.titulo)+'</b> está aberta desde as '+hr(longa.ini)+'. Já terminou?</p><div><button type="button" class="btn" data-rd="segue">Ainda estou fazendo</button><button type="button" class="btn" data-rd="agenda">Abrir a Agenda</button></div></div>':'')+
+    '<p class="rd-co">'+(d.feriado?'Hoje é feriado.':d.folga?'Hoje é sua folga.':'')+(n?(so?' ':'')+(feitas===n?'<b>'+nq(n,'atividade concluída','atividades concluídas')+'</b>':'<b>'+nq(n,'atividade','atividades')+'</b>, '+nq(feitas,'concluída','concluídas')):'')+'</p>'+
+    (so?'':'<p class="rd-ap">'+(v.length?'Falta registrar '+junta(v.slice(0,3))+(v.length>3?', e mais '+(v.length-3):'')+'.':n?'Nenhum horário vazio até agora.':'')+'</p>')+
+    (d.virou?.length?'<p class="rd-ap">Falta o horário certo de '+nq(d.virou.length,'atividade','atividades')+' de outro dia.</p>':'')+(d.total?'<p class="rd-pq">'+du(d.total)+' de trabalho registrado</p>':'');
+   entrou=true;el._at=at;
+  }
+  const mostra=a=>{const q=el.querySelector('.rd-qm');if(!q||!a)return;q.innerHTML='<i style="--c:'+(CORES[a.base]||'#4f6079')+'"></i><span><b>'+esc(a.titulo)+'</b> '+horas(a)+'</span><button type="button" class="rd-ab" data-rd="abre">Abrir</button>';q._a=a};
+  const abre=a=>{if(a.ajusta)window.PortalRegistro.abrir({id:a.id});else location.hash='marketing/agenda'};
+  if(!el.dataset.liga){el.dataset.liga='1';
+   el.addEventListener('pointerover',e=>{const b=e.target.closest('.rd-at');if(b&&e.pointerType==='mouse')mostra(el._at[+b.dataset.k])});el.addEventListener('focusin',e=>{const b=e.target.closest('.rd-at');if(b)mostra(el._at[+b.dataset.k])});
+   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.dataset.vz)return window.PortalRegistro.abrir({vazio:b.dataset.vz.split(':').map(Number)});
+    if(b.dataset.k){const a=el._at[+b.dataset.k];return e.pointerType==='touch'?mostra(a):abre(a)}
+    if(b.dataset.rd==='abre')return abre(el.querySelector('.rd-qm')._a);if(b.dataset.rd==='agenda'){location.hash='marketing/agenda';return}
+    if(b.dataset.rd==='segue'){const a=d.atividades.find(y=>y.status==='em_andamento'&&d.agora-y.ini>=240);try{sessionStorage.setItem('rd-segue',d.dia+a.id)}catch{}el.querySelector('.rd-per').remove();el.querySelector('.rd-longa')?.classList.remove('rd-longa')}})}
+  const pede=()=>{if(el.isConnected)le();else solta()},solta=()=>{removeEventListener('portal-work-change',pede);clearInterval(rel)},rel=setInterval(()=>{if(!el.isConnected)solta();else if(!doc.hidden&&!el.contains(doc.activeElement))le()},300000);addEventListener('portal-work-change',pede);if(ultimo&&ultimo.de===eu()&&ultimo.d.dia===window.PortalPassar.pecas.hoje())pinta(ultimo.d);le();
  }
  window.PortalRegistro=Object.freeze({abrir:mae?mae.abrir:abrir,quadro,pode});
 })();

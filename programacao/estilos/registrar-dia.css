@@ -22,8 +22,22 @@ dialog.pt-jan.rd-jan{width:1080px}dialog.pt-jan.rd-jan[open]{height:fit-content}
 /* Botão em Tarefas e chave do lembrete na Agenda */
 #rd-abre{margin-left:auto}@container ck (max-width:640px){html:root body #security-tasks .ck-topo #rd-abre{width:100%;margin:0;justify-content:center}}#rd-abre+#pt-nova:not(#x){margin-left:0}.agenda-lembrete .btn{margin-top:12px}
 /* Seu dia, em Meu dia */
-.rd-re{position:relative;height:18px;margin:10px 0 10px;border-radius:5px;background:#e6ecf4;overflow:hidden}.rd-re i{position:absolute;top:0;bottom:0}.rd-re .rd-alm{background:repeating-linear-gradient(135deg,#d3dce8 0 5px,#e6ecf4 5px 10px)}
-#md-home .rd-sd p{margin:0 0 6px;font-size:16px;line-height:1.4}#md-home .rd-sd .rd-ap{color:var(--muted);margin-bottom:12px}
+.rd-re{position:relative;height:56px;margin:12px 0 0;border:1px solid #d5deea;border-radius:7px;background:#f4f7fb;overflow:hidden}
+.rd-re>*{position:absolute;top:0;bottom:0;box-sizing:border-box}
+.rd-re .rd-alm{display:grid;place-items:center;background:#e3e8f0;color:#44536b;font-size:12px;overflow:hidden}.rd-re .rd-alm b{font-weight:500;white-space:nowrap}
+#md-home .rd-re button{min-height:0;max-height:none;height:100%;min-width:0;margin:0;padding:0;border-radius:4px;box-shadow:none;cursor:pointer}
+#md-home .rd-re .rd-va{display:grid;place-items:center;border:1px dashed #9db2cd;background:#fff;color:#1856a9}#md-home .rd-re .rd-va:hover{background:#eaf2fc;border-color:#1856a9}.rd-va svg{width:15px;height:15px}
+#md-home .rd-re .rd-at{min-width:8px;bottom:auto;min-height:0;border:1px solid #fff;background:var(--c);color:var(--k);font:600 13px/1.15 Barlow,BarlowPortal,"Segoe UI",Arial,sans-serif;text-align:left;overflow:hidden}
+.rd-at span{display:block;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#md-home .rd-re .rd-at:hover{filter:brightness(1.08)}#md-home .rd-re button:focus-visible{outline:3px solid #102d56;outline-offset:-3px}
+#md-home .rd-re .rd-longa{border:2px dashed var(--c);background:color-mix(in srgb,var(--c) 22%,#fff);color:#102d56}
+.rd-re>s{width:0;border-left:2px solid #c62828;text-decoration:none;pointer-events:none;z-index:2}.rd-re>s::before{content:"";position:absolute;left:-5px;top:-1px;width:8px;height:8px;border-radius:50%;background:#c62828}
+.rd-es{position:relative;height:20px;margin:3px 0 0}.rd-es u{position:absolute;top:0;transform:translateX(-50%);text-decoration:none;font-size:12px;line-height:18px;color:#4f6079}.rd-es .rd-pri{transform:none}.rd-es .rd-ult{transform:translateX(-100%)}
+#md-home .rd-sd p{margin:0 0 4px;font-size:15px;line-height:1.35}#md-home .rd-sd .rd-qm{display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 6px;color:var(--muted)}.rd-qm i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--c)}.rd-qm span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.rd-qm b{color:#102d56}
+#md-home .rd-qm .rd-ab{flex:none;min-height:40px;padding:0 12px;border:1px solid #b9c6d8;border-radius:6px;background:#fff;color:#1856a9;font-weight:600}#md-home .rd-sd .rd-ap{color:#102d56}#md-home .rd-sd .rd-pq{color:var(--muted);font-size:13px}#md-home .rd-sd .md-reg{margin-top:10px}
+.rd-per{margin:0 0 10px;padding:10px 12px;border-radius:7px;background:#fff6cf}.rd-per>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#md-home .rd-per .btn{min-height:40px;background:#fff}
+@media(prefers-reduced-motion:no-preference){.rd-ani .rd-at{transform-origin:left;animation:rd-abre .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*70ms + 80ms)}.rd-ani>s{animation:rd-some .3s .5s backwards}@keyframes rd-abre{from{transform:scaleX(0);opacity:.3}}@keyframes rd-some{from{opacity:0}}}
+.rd-ti{color:var(--k,#fff)}
+html:root body #md-home .rd-re button:not(#x#x){min-height:0!important;min-width:0!important}html:root body #md-home .rd-re .rd-at:not(#x#x){min-width:8px!important}
 @media(max-width:900px){.rd-g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.rd-ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.rd-jan .rd-d{padding:0 4px;font-size:15px}.rd-cab>.pt-bt{width:100%}.rd-hr{grid-template-columns:1fr 1fr}.rd-hr>:nth-child(3){grid-column:1/-1}.rd-g{gap:22px}.rd-la{scroll-margin-top:0}.rd-fo .pt-ac>.pt-bt{flex:1 1 auto}}
 /* 51: atividade que ficou aberta de um dia para o outro, e o nome do almoço por cima da linha de agora */
