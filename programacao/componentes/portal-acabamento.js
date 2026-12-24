@@ -1,5 +1,6 @@
 'use strict';
 // Regra única: ícone nas abas (uma tabela só) e zero em cinza nas caixinhas. Só aparência, sem tocar em eventos nem dados.
+window.PortalParado={amarelo:3,vermelho:8,cor(n){return n>=this.vermelho?'late':n>=this.amarelo?'hoje':'conf'}};
 (()=>{
  const TIPO={todos:'stack','autorizacoes-faturamento':'seal',cadastro:'user','liberacao-boleto':'check',depositos:'wallet','segunda-via':'copy','link-cartao':'chain',cancelamentos:'close',premiacao:'star','sem-tef':'calculator',descontos:'label'};
  const NOME=[[/^modelos/i,'file'],[/^enviad[ao]s/i,'send'],[/^para conferir/i,'check'],[/^recebid[ao]s/i,'inbox'],[/^agora/i,'play'],[/^próximas/i,'calendar'],[/^histórico/i,'clock'],[/^colaboradores/i,'users'],[/^conformidade/i,'store'],[/^departamentos/i,'grid'],[/^procedimentos/i,'file'],[/^com você/i,'user'],[/^visão geral/i,'grid'],[/^datas/i,'calendar'],[/^eventos/i,'megaphone'],[/^gestão/i,'settings'],[/^solicitar/i,'plus'],[/^minhas/i,'user'],[/^aprovar/i,'check'],[/^separação/i,'box'],[/^estoque/i,'stack'],[/^entrega|^envios/i,'truck'],[/^relatório/i,'trend-up']];
